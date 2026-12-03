@@ -6,9 +6,8 @@ on:
       - main
     paths:
       - '**.html'
+      - '!updates.html'
       - '.github/workflows/sync-manual-posts.yml'
-    paths-ignore:
-      - 'updates.html'
   workflow_dispatch:
 
 permissions:
