@@ -43,7 +43,7 @@
         "description": "Verified career alerts, tech tools, and practical guides.",
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://workinflow.ccwu.cc/?q={search_term_string}",
+          "target": "https://workinflow.ccwu.cc/updates.html?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       },
@@ -224,6 +224,11 @@
       color: var(--text-primary);
     }
 
+    .desktop-nav a.highlight-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     @media (min-width: 900px) {
       .desktop-nav {
         display: flex;
@@ -355,6 +360,13 @@
     .drawer-links a.active {
       background: var(--accent-glow);
       color: var(--text-primary);
+    }
+
+    .drawer-links a.featured-drawer-link {
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-weight: 600;
+      border: 1px solid rgba(59, 130, 246, 0.25);
     }
 
     .drawer-contact-box {
@@ -508,6 +520,11 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 1rem;
+      transition: border-color var(--transition);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--accent);
     }
 
     .kpi-label {
@@ -606,12 +623,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
       margin-bottom: 1rem;
     }
 
     .section-head h2 {
       font-size: 1.15rem;
       font-weight: 700;
+    }
+
+    .view-all-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .view-all-link:hover {
+      text-decoration: underline;
     }
 
     .feed-grid {
@@ -809,11 +840,11 @@
 
       <!-- Desktop Quick Links -->
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#feed">Updates</a>
+        <a href="updates.html" class="highlight-link">All Updates</a>
         <a href="Contact-us.html">Contact Us</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="disclaimer.html">Disclaimer</a>
-        <a href="termsandcondition.html">Terms</a>
+        <a href="termsandconditions.html">Terms</a>
       </nav>
 
       <!-- Theme Switcher + Hamburger Button -->
@@ -850,6 +881,7 @@
       <p class="drawer-section-title">Explore Dashboard</p>
       <ul class="drawer-links">
         <li><a href="index.html" class="active"><span>🏠 Home Dashboard</span> <span>→</span></a></li>
+        <li><a href="updates.html" class="featured-drawer-link"><span>📂 All Published Pages</span> <span>→</span></a></li>
         <li><a href="#feed" class="drawer-nav-item"><span>💼 Career &amp; Job Alerts</span> <span>→</span></a></li>
         <li><a href="#feed" class="drawer-nav-item"><span>⚡ Tech &amp; Web Utilities</span> <span>→</span></a></li>
         <li><a href="#feed" class="drawer-nav-item"><span>📘 Exam &amp; Study Guides</span> <span>→</span></a></li>
@@ -860,7 +892,7 @@
         <li><a href="Contact-us.html"><span>📩 Contact Us</span> <span>↗</span></a></li>
         <li><a href="privacy-policy.html"><span>🔒 Privacy Policy</span> <span>↗</span></a></li>
         <li><a href="disclaimer.html"><span>⚖️ Disclaimer</span> <span>↗</span></a></li>
-        <li><a href="termsandcondition.html"><span>📄 Terms &amp; Conditions</span> <span>↗</span></a></li>
+        <li><a href="termsandconditions.html"><span>📄 Terms &amp; Conditions</span> <span>↗</span></a></li>
       </ul>
     </div>
 
@@ -886,7 +918,7 @@
           Skip the clutter. WorkInFlow brings verified job notifications, exam timelines, browser utilities, and concise learning resources into one fast, distraction-free dashboard.
         </p>
         <div class="hero-cta-row">
-          <a href="#feed" class="btn-primary">Explore Latest Feed ↓</a>
+          <a href="updates.html" class="btn-primary">View All Updates →</a>
           <a href="https://t.me/RootModArena" target="_blank" rel="noopener noreferrer" class="btn-secondary">
             Telegram: @RootModArena
           </a>
@@ -894,11 +926,11 @@
       </div>
 
       <div class="kpi-grid" aria-label="Platform Highlights">
-        <div class="kpi-card">
-          <div class="kpi-label">Career &amp; Exams</div>
-          <div class="kpi-value">Verified</div>
-          <div class="kpi-sub">● Direct official links</div>
-        </div>
+        <a href="updates.html" class="kpi-card">
+          <div class="kpi-label">Live Directory</div>
+          <div class="kpi-value">All Pages</div>
+          <div class="kpi-sub">● Auto-updated index</div>
+        </a>
         <div class="kpi-card">
           <div class="kpi-label">Web Utilities</div>
           <div class="kpi-value">100% Free</div>
@@ -920,7 +952,7 @@
     <!-- Interactive Category Filter & Live Search -->
     <section class="toolbar" aria-label="Filter and Search Updates">
       <div class="filter-pills" role="tablist">
-        <button class="pill-btn active" type="button" data-filter="all">All Updates</button>
+        <button class="pill-btn active" type="button" data-filter="all">All Categories</button>
         <button class="pill-btn" type="button" data-filter="career">Careers &amp; Jobs</button>
         <button class="pill-btn" type="button" data-filter="tools">Tech &amp; Tools</button>
         <button class="pill-btn" type="button" data-filter="guides">Study &amp; Guides</button>
@@ -935,7 +967,8 @@
     <!-- Content Feed Grid -->
     <section id="feed" aria-labelledby="feedHeading">
       <div class="section-head">
-        <h2 id="feedHeading">Latest Dashboard Feed</h2>
+        <h2 id="feedHeading">Featured Dashboard Sections</h2>
+        <a href="updates.html" class="view-all-link">Browse All Published Pages →</a>
       </div>
 
       <div class="feed-grid" id="feedGrid">
@@ -949,8 +982,8 @@
             <h3>Latest Recruitment &amp; Off-Campus Openings Tracker</h3>
             <p>Check eligibility criteria, application deadlines, exam dates, and direct official apply links without misleading redirects.</p>
           </div>
-          <a href="Contact-us.html" class="card-footer">
-            <span>View Details &amp; Request Alert</span>
+          <a href="updates.html" class="card-footer">
+            <span>Open All Updates Directory</span>
             <span>→</span>
           </a>
         </article>
@@ -965,9 +998,9 @@
             <h3>Fast Browser Tools &amp; Developer Utilities</h3>
             <p>Lightweight online calculators, file helpers, and productivity tools built to run directly in your browser with zero signup.</p>
           </div>
-          <a href="https://t.me/RootModArena" target="_blank" rel="noopener noreferrer" class="card-footer">
-            <span>Get Tool Releases on Telegram</span>
-            <span>↗</span>
+          <a href="updates.html" class="card-footer">
+            <span>Explore Published Utilities</span>
+            <span>→</span>
           </a>
         </article>
 
@@ -981,14 +1014,14 @@
             <h3>Concise Revision Notes, Roadmaps &amp; Cheat Sheets</h3>
             <p>Structured, easy-to-scan study playbooks and technical reference sheets curated for students and self-learners.</p>
           </div>
-          <a href="Contact-us.html" class="card-footer">
-            <span>Explore Learning Resources</span>
+          <a href="updates.html" class="card-footer">
+            <span>View All Study Guides</span>
             <span>→</span>
           </a>
         </article>
 
         <div class="empty-state" id="emptyState">
-          No matching updates found. Try clearing your search filter or join <strong>@RootModArena</strong> on Telegram for the latest posts.
+          No matching updates found on the homepage. Check <a href="updates.html" style="color: var(--accent); text-decoration: underline;">All Published Pages</a> or join <strong>@RootModArena</strong> on Telegram.
         </div>
       </div>
     </section>
@@ -1020,10 +1053,11 @@
       </div>
       <nav class="footer-links" aria-label="Footer Legal Links">
         <a href="index.html">Home</a>
+        <a href="updates.html">All Updates</a>
         <a href="Contact-us.html">Contact Us</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="disclaimer.html">Disclaimer</a>
-        <a href="termsandcondition.html">Terms &amp; Conditions</a>
+        <a href="termsandconditions.html">Terms &amp; Conditions</a>
       </nav>
     </div>
   </footer>
