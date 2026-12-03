@@ -1,0 +1,90 @@
+name: Auto Update Sitemap
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - '.github/workflows/sitemap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate sitemap.xml and robots.txt
+        run: |
+          python3 -c '
+          import os, subprocess
+          from datetime import datetime, timezone
+          from xml.sax.saxutils import escape
+
+          BASE_URL = "https://workinflow.ccwu.cc"
+          urls = []
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if not d.startswith(".")]
+              for file in sorted(files):
+                  if file.endswith(".html"):
+                      rel_path = os.path.relpath(os.path.join(root, file), ".").replace("\\", "/")
+                      try:
+                          lastmod = subprocess.check_output(
+                              ["git", "log", "-1", "--format=%cs", "--", rel_path],
+                              text=True
+                          ).strip()
+                      except Exception:
+                          lastmod = ""
+                      if not lastmod:
+                          lastmod = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+                      if rel_path == "index.html":
+                          loc = f"{BASE_URL}/"
+                          priority = "1.0"
+                      elif rel_path.endswith("/index.html"):
+                          loc = f"{BASE_URL}/{rel_path[:-10]}"
+                          priority = "0.8"
+                      else:
+                          loc = f"{BASE_URL}/{rel_path}"
+                          priority = "0.8"
+
+                      urls.append((escape(loc), lastmod, priority))
+
+          xml_lines = [
+              "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+              "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"
+          ]
+          for loc, lastmod, priority in urls:
+              xml_lines.append("  <url>")
+              xml_lines.append(f"    <loc>{loc}</loc>")
+              xml_lines.append(f"    <lastmod>{lastmod}</lastmod>")
+              xml_lines.append(f"    <priority>{priority}</priority>")
+              xml_lines.append("  </url>")
+          xml_lines.append("</urlset>")
+
+          with open("sitemap.xml", "w", encoding="utf-8") as f:
+              f.write("\n".join(xml_lines) + "\n")
+
+          if not os.path.exists("robots.txt"):
+              with open("robots.txt", "w", encoding="utf-8") as f:
+                  f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n")
+          '
+
+      - name: Commit and push updated sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          if [ -f robots.txt ]; then git add robots.txt; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update sitemap.xml [skip ci]"
+            git push
+          fi
