@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disclaimer — MySite</title>
+  <style>
+    /* ---------- Base ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4f46e5;
+      --text: #1f2937;
+      --text-light: #6b7280;
+      --bg: #f9fafb;
+      --white: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .nav a.back {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .nav a.back:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ---------- Content ---------- */
+    main {
+      flex: 1;
+      padding: 56px 0 80px;
+    }
+
+    .page-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin: 28px 0 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .card h2:first-child {
+      margin-top: 0;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      margin: 0 0 14px 20px;
+    }
+
+    .card li {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .card strong {
+      color: var(--text);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .footer-inner a {
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 20px;
+      }
+      .nav a.back {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">MySite</a>
+      <a href="#" class="back">&larr; Back to Home</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      <h1 class="page-title">Disclaimer</h1>
+      <p class="updated">Last updated: December 3, 2026</p>
+
+      <div class="card">
+
+        <h2>1. General Information</h2>
+        <p>
+          The information provided on <strong>MySite</strong> is for general
+          informational purposes only. All information is provided in good
+          faith; however, we make no representation or warranty of any kind,
+          express or implied, regarding the accuracy, adequacy, validity,
+          reliability, or completeness of any information on this site.
+        </p>
+
+        <h2>2. No Professional Advice</h2>
+        <p>
+          The content on this website does not constitute professional advice
+          of any kind. You should not rely solely on this information when
+          making decisions. Always consult a qualified professional before
+          taking action based on anything you read here.
+        </p>
+
+        <h2>3. External Links Disclaimer</h2>
+        <p>
+          This website may contain links to other websites or content
+          belonging to third parties. Such links are provided for convenience
+          only. We do not investigate, monitor, or guarantee the accuracy or
+          reliability of any third-party content.
+        </p>
+
+        <h2>4. Limitation of Liability</h2>
+        <p>
+          Under no circumstances shall we be liable for any loss or damage of
+          any kind incurred as a result of the use of this site or reliance on
+          any information provided. Your use of the site and reliance on any
+          information is solely at your own risk.
+        </p>
+
+        <h2>5. Changes to This Disclaimer</h2>
+        <p>
+          We may update this disclaimer from time to time. Any changes will be
+          posted on this page with an updated revision date. We encourage you
+          to review this page periodically.
+        </p>
+
+        <h2>6. Contact</h2>
+        <p>
+          If you have any questions about this disclaimer, please contact us
+          at <a href="mailto:hello@example.com">hello@example.com</a>.
+        </p>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 MySite. All rights reserved.</p>
+      <p>
+        <a href="#">Privacy</a> &nbsp;·&nbsp;
+        <a href="#">Terms</a> &nbsp;·&nbsp;
+        <a href="#">Disclaimer</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
