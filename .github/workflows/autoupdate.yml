@@ -255,9 +255,10 @@ jobs:
           {cards_html}
               </section>
             </main>
-            <footer>
-              © {datetime.now(timezone.utc).year} WorkInFlow · <a href="privacy-policy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="termsandcondition.html">Terms</a>
+                        <footer>
+              © {datetime.now(timezone.utc).year} WorkInFlow · <a href="privacy-policy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="termsandconditions.html">Terms</a>
             </footer>
+
             <script>
               const input = document.getElementById("filterInput");
               const cards = document.querySelectorAll(".post-card");
