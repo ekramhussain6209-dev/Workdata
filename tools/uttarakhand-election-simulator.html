@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uttarakhand Election Live Probability Graph &amp; 70-Seat Data Model – WorkInFlow</title>
+  <meta name="description" content="Polymarket & Kalshi style live auto-updating Uttarakhand election probability chart with constituency-wise, caste-wise, religion-wise, income-wise, social media, and ground report data." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://workinflow.ccwu.cc/tools/uttarakhand-election-simulator.html" />
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: #0f1624;
+      --card: #151e30;
+      --card-2: #1b263d;
+      --border: #23304a;
+      --text: #f3f4f6;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --bjp: #f97316;
+      --inc: #0ea5e9;
+      --ukd: #10b981;
+      --oth: #a855f7;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: rgba(15, 22, 36, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 1rem; font-size: 0.86rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+
+    main {
+      max-width: 1260px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .compliance-bar {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      padding: 0.75rem 1rem;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* Market Header + Live Graph Panel (Kalshi / Polymarket Style) */
+    .market-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+    .market-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+    .market-title h1 {
+      font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .market-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .market-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.48rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-green { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .btn-green:hover { background: rgba(16, 185, 129, 0.26); }
+
+    /* Probability & Seat Odds Strip */
+    .odds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .odds-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      position: relative;
+    }
+    .odds-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .party-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .prob-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .prob-big {
+      font-size: 1.65rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .seat-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--card-2);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .odds-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Interactive Canvas Chart Container */
+    .chart-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      position: relative;
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 310px;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(8, 12, 20, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.76rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 10;
+      min-width: 175px;
+    }
+
+    /* Multi-Factor Control + Demographic Data Breakdown Grid */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+    @media (min-width: 960px) {
+      .mid-grid { grid-template-columns: 360px 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .panel h2 { font-size: 1.04rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .panel-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+
+    .slider-item { margin-bottom: 0.9rem; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .slider-num { color: var(--accent); font-family: monospace; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    /* Demographic Cards (Caste, Religion, Income, Social/Ground) */
+    .demo-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+    .demo-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.95rem;
+    }
+    .demo-box h3 {
+      font-size: 0.88rem;
+      margin-bottom: 0.65rem;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .demo-row {
+      margin-bottom: 0.6rem;
+      font-size: 0.77rem;
+    }
+    .demo-row:last-child { margin-bottom: 0; }
+    .demo-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .mini-bar {
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--bg);
+    }
+    .mini-bar span { height: 100%; transition: width 0.35s ease; }
+
+    /* Full 70-Seat Table Section */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+    .table-controls input,
+    .table-controls select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.52rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      outline: none;
+      flex: 1 1 170px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      max-height: 580px;
+      overflow-y: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th, td {
+      padding: 0.62rem 0.72rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      z-index: 2;
+    }
+    tr:hover td { background: rgba(59, 130, 246, 0.06); }
+
+    .badge {
+      padding: 0.16rem 0.48rem;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      display: inline-block;
+    }
+    .b-bjp { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
+    .b-inc { background: rgba(14, 165, 233, 0.16); color: #38bdf8; }
+    .b-ukd { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .b-oth { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="../index.html" class="brand">WorkInFlow · Election Analytics</a>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../updates.html">All Updates</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="compliance-bar">
+      <div>
+        <strong>⚠️ AI-Simulated Statistical Projection:</strong> Live probability &amp; demographic model based on weighted social media, ground report, caste, religion &amp; income metrics. Not an official ECI result.
+      </div>
+      <span class="live-badge"><span class="pulse-dot"></span> <span id="countdownBadge">Next Graph Point: 02:00</span></span>
+    </div>
+
+    <!-- Kalshi / Polymarket Style Live Chart Section -->
+    <section class="market-shell">
+      <div class="market-top">
+        <div class="market-title">
+          <h1>Uttarakhand Assembly (70 Seats) — Live Probability &amp; Trend Graph</h1>
+          <p class="market-sub">Auto-updates &amp; extends timeline every <strong>2–4 minutes</strong> with multi-factor demographic &amp; sentiment swings (Majority Mark: 36 Seats).</p>
+        </div>
+        <div class="market-controls">
+          <button class="btn active" id="int2Btn" type="button">2 Min Auto</button>
+          <button class="btn" id="int4Btn" type="button">4 Min Auto</button>
+          <button class="btn btn-green" id="addPointNowBtn" type="button">+ Add Point Now</button>
+          <button class="btn" id="clearHistoryBtn" type="button">↺ Reset Graph</button>
+        </div>
+      </div>
+
+      <!-- Party Win Probability + Seat Tally Cards -->
+      <div class="odds-grid">
+        <div class="odds-card" style="border-top: 3px solid var(--bjp);">
+          <div class="odds-top">
+            <span><span class="party-dot" style="background: var(--bjp);"></span>BJP + Allies</span>
+            <span id="chgBjp">+0.0%</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-big" id="probBjp" style="color: var(--bjp);">58.0%</span>
+            <span class="seat-pill" id="seatBjp">42 Seats</span>
+          </div>
+          <div class="odds-meta">
+            <span>Est. Vote Share: <strong id="voteBjp">44.3%</strong></span>
+            <span>Majority Prob</span>
+          </div>
+        </div>
+
+        <div class="odds-card" style="border-top: 3px solid var(--inc);">
+          <div class="odds-top">
+            <span><span class="party-dot" style="background: var(--inc);"></span>INC (Congress)</span>
+            <span id="chgInc">+0.0%</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-big" id="probInc" style="color: var(--inc);">36.5%</span>
+            <span class="seat-pill" id="seatInc">24 Seats</span>
+          </div>
+          <div class="odds-meta">
+            <span>Est. Vote Share: <strong id="voteInc">37.9%</strong></span>
+            <span>Majority Prob</span>
+          </div>
+        </div>
+
+        <div class="odds-card" style="border-top: 3px solid var(--ukd);">
+          <div class="odds-top">
+            <span><span class="party-dot" style="background: var(--ukd);"></span>UKD / Regional</span>
+            <span id="chgUkd">+0.0%</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-big" id="probUkd" style="color: var(--ukd);">3.2%</span>
+            <span class="seat-pill" id="seatUkd">1 Seat</span>
+          </div>
+          <div class="odds-meta">
+            <span>Est. Vote Share: <strong id="voteUkd">5.2%</strong></span>
+            <span>Kingmaker Odds</span>
+          </div>
+        </div>
+
+        <div class="odds-card" style="border-top: 3px solid var(--oth);">
+          <div class="odds-top">
+            <span><span class="party-dot" style="background: var(--oth);"></span>BSP / AAP / IND</span>
+            <span id="chgOth">+0.0%</span>
+          </div>
+          <div class="prob-row">
+            <span class="prob-big" id="probOth" style="color: var(--oth);">2.3%</span>
+            <span class="seat-pill" id="seatOth">3 Seats</span>
+          </div>
+          <div class="odds-meta">
+            <span>Est. Vote Share: <strong id="voteOth">12.6%</strong></span>
+            <span>Others Odds</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas Line Chart -->
+      <div class="chart-box">
+        <div class="chart-header">
+          <span>📈 Live Multi-Party Win Probability &amp; Swing Timeline (<strong id="pointCountLabel">0</strong> intervals recorded)</span>
+          <span id="lastUpdatedLabel">Last Updated: Just now</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="marketChart"></canvas>
+          <div class="chart-tooltip" id="chartTooltip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Factor Sliders + Complete Caste / Religion / Income / Social Data Breakdown -->
+    <div class="mid-grid">
+      <aside class="panel">
+        <h2>Factor Weightage Sliders</h2>
+        <p class="panel-sub">Change any ground or demographic swing to recalculate graph odds &amp; all 70 seats.</p>
+
+        <div class="slider-item">
+          <div class="slider-head"><span>📱 Social Media Trends (X / YT / Insta)</span><span class="slider-num" id="lblSocial">0.0%</span></div>
+          <input type="range" id="inSocial" min="-15" max="15" step="0.5" value="0" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head"><span>🎤 Ground Report &amp; Booth Sentiment</span><span class="slider-num" id="lblGround">0.0%</span></div>
+          <input type="range" id="inGround" min="-15" max="15" step="0.5" value="0" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head"><span>👥 Caste Equation (Rajput/Brahmin/SC/ST)</span><span class="slider-num" id="lblCaste">0.0%</span></div>
+          <input type="range" id="inCaste" min="-12" max="12" step="0.5" value="0" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head"><span>🕌🛕 Religious Demographic Shift</span><span class="slider-num" id="lblReligion">0.0%</span></div>
+          <input type="range" id="inReligion" min="-12" max="12" step="0.5" value="0" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head"><span>💰 Income &amp; Welfare / Inflation Impact</span><span class="slider-num" id="lblIncome">0.0%</span></div>
+          <input type="range" id="inIncome" min="-12" max="12" step="0.5" value="0" />
+        </div>
+      </aside>
+
+      <section class="panel">
+        <h2>Complete Demographic &amp; Sentiment Data Breakdown</h2>
+        <p class="panel-sub">Live party-wise vote split across Caste, Religion, Income Groups &amp; Media Sentiment.</p>
+
+        <div class="demo-cards" id="demoCardsContainer"></div>
+      </section>
+    </div>
+
+    <!-- All 70 Constituencies Full Data Table -->
+    <section class="panel">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+        <div>
+          <h2>Constituency-Wise Complete Data Matrix (All 70 Seats)</h2>
+          <p class="panel-sub" style="margin-bottom:0;">Full breakdown with District, Division, Category, Social/Ground Index, Party Vote %, Win Probability &amp; Margin.</p>
+        </div>
+        <button class="btn" id="exportCsvBtn" type="button">⬇ Export 70-Seat CSV</button>
+      </div>
+
+      <div class="table-controls">
+        <input type="search" id="searchSeat" placeholder="Search seat or district (e.g. Dehradun, Haldwani, Almora, Haridwar)..." />
+        <select id="filterRegion">
+          <option value="ALL">All Divisions (70 Seats)</option>
+          <option value="Garhwal">Garhwal (41 Seats)</option>
+          <option value="Kumaon">Kumaon (29 Seats)</option>
+        </select>
+        <select id="filterCategory">
+          <option value="ALL">All Categories (GEN / SC / ST)</option>
+          <option value="GEN">General (55 Seats)</option>
+          <option value="SC">SC Reserved (13 Seats)</option>
+          <option value="ST">ST Reserved (2 Seats)</option>
+        </select>
+        <select id="filterLeader">
+          <option value="ALL">All Leading Parties</option>
+          <option value="BJP">BJP Leading</option>
+          <option value="INC">INC Leading</option>
+          <option value="UKD">UKD Leading</option>
+          <option value="OTH">BSP / IND Leading</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Constituency</th>
+              <th>District</th>
+              <th>Division</th>
+              <th>Cat</th>
+              <th>Key Demographic Profile</th>
+              <th>Social/Ground</th>
+              <th>BJP %</th>
+              <th>INC %</th>
+              <th>UKD %</th>
+              <th>OTH %</th>
+              <th>Win Prob</th>
+              <th>Leader</th>
+              <th>Margin</th>
+            </tr>
+          </thead>
+          <tbody id="seatTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 WorkInFlow · Simulated Multi-Factor Election Data Model · <a href="../disclaimer.html">Disclaimer</a> · <a href="../privacy-policy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    // Complete 70 Uttarakhand Constituencies: [Name, District, Division, Cat, Profile, BaseBJP, BaseINC, BaseUKD, BaseOTH, CasteIdx, RelIdx, IncIdx]
+    const SEATS = [
+      ["Purola", "Uttarkashi", "Garhwal", "SC", "Hill Rural / SC-Rajput", 44, 43, 6, 7, 0.8, 0.3, 0.8],
+      ["Yamunotri", "Uttarkashi", "Garhwal", "GEN", "Hill Agri / OBC-Rajput", 45, 41, 7, 7, 0.8, 0.3, 0.7],
+      ["Gangotri", "Uttarkashi", "Garhwal", "GEN", "Hill / Tourism-Brahmin", 48, 39, 7, 6, 0.7, 0.4, 0.8],
+      ["Badrinath", "Chamoli", "Garhwal", "GEN", "Hill / Brahmin-Rajput", 43, 45, 6, 6, 0.8, 0.3, 0.7],
+      ["Tharali", "Chamoli", "Garhwal", "SC", "Hill / SC Majority", 46, 41, 7, 6, 0.9, 0.3, 0.8],
+      ["Karnaprayag", "Chamoli", "Garhwal", "GEN", "Hill / Semi-Urban", 49, 38, 7, 6, 0.7, 0.3, 0.7],
+      ["Kedarnath", "Rudraprayag", "Garhwal", "GEN", "Hill / Tourism-Service", 46, 41, 7, 6, 0.7, 0.4, 0.8],
+      ["Rudraprayag", "Rudraprayag", "Garhwal", "GEN", "Hill / Rajput-Brahmin", 48, 39, 7, 6, 0.8, 0.3, 0.7],
+      ["Ghansali", "Tehri Garhwal", "Garhwal", "SC", "Hill / SC Rural", 50, 36, 8, 6, 0.9, 0.2, 0.8],
+      ["Devprayag", "Tehri Garhwal", "Garhwal", "GEN", "Hill / Brahmin-Rajput", 47, 38, 9, 6, 0.8, 0.3, 0.7],
+      ["Narendranagar", "Tehri Garhwal", "Garhwal", "GEN", "Hill / Semi-Urban", 49, 39, 6, 6, 0.7, 0.3, 0.7],
+      ["Pratapnagar", "Tehri Garhwal", "Garhwal", "GEN", "Hill Rural / Rajput", 42, 46, 6, 6, 0.8, 0.2, 0.8],
+      ["Tehri", "Tehri Garhwal", "Garhwal", "GEN", "Hill Urban / Service", 46, 40, 8, 6, 0.7, 0.3, 0.7],
+      ["Dhanaulti", "Tehri Garhwal", "Garhwal", "GEN", "Hill / OBC-Rajput", 47, 39, 7, 7, 0.8, 0.3, 0.7],
+      ["Chakrata", "Dehradun", "Garhwal", "ST", "Tribal (Jaunsar-Bawar)", 41, 48, 5, 6, 0.9, 0.2, 0.8],
+      ["Vikasnagar", "Dehradun", "Garhwal", "GEN", "Plains-Hill / Minority-OBC", 46, 42, 4, 8, 0.7, 0.8, 0.7],
+      ["Sahaspur", "Dehradun", "Garhwal", "GEN", "Peri-Urban / Minority", 46, 43, 4, 7, 0.7, 0.9, 0.8],
+      ["Dharampur", "Dehradun", "Garhwal", "GEN", "Dehradun Urban / Middle", 50, 40, 4, 6, 0.6, 0.6, 0.9],
+      ["Raipur", "Dehradun", "Garhwal", "GEN", "Dehradun Urban / Service", 53, 36, 5, 6, 0.6, 0.5, 0.9],
+      ["Rajpur Road", "Dehradun", "Garhwal", "SC", "Dehradun Core / SC-Urban", 48, 42, 4, 6, 0.8, 0.5, 0.9],
+      ["Dehradun Cantt", "Dehradun", "Garhwal", "GEN", "Urban / High-Middle Income", 55, 35, 4, 6, 0.5, 0.4, 0.9],
+      ["Mussoorie", "Dehradun", "Garhwal", "GEN", "Hill-Urban / Tourism", 51, 39, 4, 6, 0.6, 0.5, 0.9],
+      ["Doiwala", "Dehradun", "Garhwal", "GEN", "Semi-Urban / Mix", 51, 38, 5, 6, 0.7, 0.6, 0.8],
+      ["Rishikesh", "Dehradun", "Garhwal", "GEN", "Urban / Religious-Traders", 52, 36, 5, 7, 0.6, 0.7, 0.8],
+      ["Haridwar", "Haridwar", "Garhwal", "GEN", "Urban / Traders-Brahmin", 54, 34, 3, 9, 0.6, 0.8, 0.9],
+      ["BHEL Ranipur", "Haridwar", "Garhwal", "GEN", "Industrial / Salaried-OBC", 51, 35, 3, 11, 0.7, 0.7, 0.9],
+      ["Jwalapur", "Haridwar", "Garhwal", "SC", "Plains / SC-Muslim", 38, 44, 2, 16, 0.9, 0.9, 0.8],
+      ["Bhagwanpur", "Haridwar", "Garhwal", "SC", "Plains / SC-Muslim", 37, 45, 2, 16, 0.9, 0.9, 0.8],
+      ["Jhabrera", "Haridwar", "Garhwal", "SC", "Plains / SC-OBC", 39, 43, 2, 16, 0.9, 0.8, 0.8],
+      ["Piran Kaliyar", "Haridwar", "Garhwal", "GEN", "Plains / High Minority", 34, 48, 2, 16, 0.7, 1.0, 0.8],
+      ["Roorkee", "Haridwar", "Garhwal", "GEN", "Urban / Traders-Minority", 47, 41, 3, 9, 0.6, 0.8, 0.9],
+      ["Khanpur", "Haridwar", "Garhwal", "GEN", "Plains / Gujjar-OBC-SC", 38, 37, 3, 22, 1.0, 0.8, 0.8],
+      ["Manglaur", "Haridwar", "Garhwal", "GEN", "Plains / High Minority", 28, 46, 2, 24, 0.8, 1.0, 0.8],
+      ["Laksar", "Haridwar", "Garhwal", "GEN", "Plains / OBC-SC", 39, 38, 2, 21, 0.9, 0.8, 0.8],
+      ["Haridwar Rural", "Haridwar", "Garhwal", "GEN", "Plains / SC-Minority", 38, 45, 2, 15, 0.9, 0.9, 0.8],
+      ["Yamkeshwar", "Pauri Garhwal", "Garhwal", "GEN", "Hill Rural / Rajput", 52, 35, 7, 6, 0.8, 0.2, 0.7],
+      ["Pauri", "Pauri Garhwal", "Garhwal", "SC", "Hill / SC-Service", 48, 39, 7, 6, 0.8, 0.2, 0.7],
+      ["Srinagar", "Pauri Garhwal", "Garhwal", "GEN", "Hill Education Hub", 46, 43, 6, 5, 0.7, 0.3, 0.8],
+      ["Chaubattakhal", "Pauri Garhwal", "Garhwal", "GEN", "Hill Rural / Rajput", 50, 37, 7, 6, 0.8, 0.2, 0.7],
+      ["Lansdowne", "Pauri Garhwal", "Garhwal", "GEN", "Hill / Cantonment", 51, 37, 6, 6, 0.8, 0.2, 0.7],
+      ["Kotdwar", "Pauri Garhwal", "Garhwal", "GEN", "Foothills / Urban Mix", 47, 42, 5, 6, 0.7, 0.6, 0.8],
+      ["Dharchula", "Pithoragarh", "Kumaon", "GEN", "Border / Tribal-Rajput", 42, 47, 6, 5, 0.8, 0.2, 0.8],
+      ["Didihat", "Pithoragarh", "Kumaon", "GEN", "Hill / Rajput-Brahmin", 48, 38, 8, 6, 0.8, 0.2, 0.7],
+      ["Pithoragarh", "Pithoragarh", "Kumaon", "GEN", "Hill Urban / Service", 44, 45, 6, 5, 0.7, 0.3, 0.8],
+      ["Gangolihat", "Pithoragarh", "Kumaon", "SC", "Hill / SC Majority", 49, 39, 6, 6, 0.9, 0.2, 0.7],
+      ["Kapkot", "Bageshwar", "Kumaon", "GEN", "Hill Rural / Rajput", 49, 39, 6, 6, 0.8, 0.2, 0.7],
+      ["Bageshwar", "Bageshwar", "Kumaon", "SC", "Hill / SC-Brahmin", 50, 38, 6, 6, 0.9, 0.2, 0.7],
+      ["Dwarahat", "Almora", "Kumaon", "GEN", "Hill / UKD Stronghold", 38, 41, 15, 6, 0.7, 0.2, 0.7],
+      ["Salt", "Almora", "Kumaon", "GEN", "Hill Rural / Rajput", 48, 40, 6, 6, 0.8, 0.2, 0.7],
+      ["Ranikhet", "Almora", "Kumaon", "GEN", "Hill / Cantonment", 48, 41, 6, 5, 0.7, 0.3, 0.7],
+      ["Someshwar", "Almora", "Kumaon", "SC", "Hill / SC-Rural", 50, 39, 6, 5, 0.9, 0.2, 0.7],
+      ["Almora", "Almora", "Kumaon", "GEN", "Hill Cultural Urban", 44, 45, 6, 5, 0.7, 0.3, 0.8],
+      ["Jageshwar", "Almora", "Kumaon", "GEN", "Hill Rural / Brahmin", 49, 40, 6, 5, 0.8, 0.2, 0.7],
+      ["Lohaghat", "Champawat", "Kumaon", "GEN", "Hill / Border-Rajput", 43, 46, 6, 5, 0.8, 0.2, 0.7],
+      ["Champawat", "Champawat", "Kumaon", "GEN", "Hill-Foothill Mix", 55, 35, 5, 5, 0.7, 0.3, 0.8],
+      ["Lalkuan", "Nainital", "Kumaon", "GEN", "Terai / Industrial-Rural", 49, 39, 4, 8, 0.7, 0.5, 0.8],
+      ["Bhimtal", "Nainital", "Kumaon", "GEN", "Hill / Tourism-Service", 48, 39, 6, 7, 0.7, 0.3, 0.8],
+      ["Nainital", "Nainital", "Kumaon", "SC", "Hill / SC-Tourism", 49, 40, 5, 6, 0.8, 0.4, 0.8],
+      ["Haldwani", "Nainital", "Kumaon", "GEN", "Urban / Traders-Minority", 43, 46, 3, 8, 0.6, 0.9, 0.9],
+      ["Kaladhungi", "Nainital", "Kumaon", "GEN", "Foothills / Agri-Urban", 50, 39, 4, 7, 0.7, 0.6, 0.8],
+      ["Ramnagar", "Nainital", "Kumaon", "GEN", "Foothills / Tourism-Mix", 47, 42, 4, 7, 0.7, 0.7, 0.8],
+      ["Jaspur", "Udham Singh Nagar", "Kumaon", "GEN", "Terai / Minority-OBC", 40, 47, 2, 11, 0.8, 0.9, 0.8],
+      ["Kashipur", "Udham Singh Nagar", "Kumaon", "GEN", "Terai Industrial / Traders", 48, 40, 2, 10, 0.7, 0.8, 0.9],
+      ["Bajpur", "Udham Singh Nagar", "Kumaon", "SC", "Terai / SC-Sikh Farmers", 43, 45, 2, 10, 0.9, 0.7, 0.8],
+      ["Gadarpur", "Udham Singh Nagar", "Kumaon", "GEN", "Terai / Bengali-Sikh", 49, 39, 2, 10, 0.8, 0.7, 0.8],
+      ["Rudrapur", "Udham Singh Nagar", "Kumaon", "GEN", "Terai Industrial Hub", 49, 40, 2, 9, 0.7, 0.7, 0.9],
+      ["Kichha", "Udham Singh Nagar", "Kumaon", "GEN", "Terai / Agri-Minority", 43, 46, 2, 9, 0.7, 0.8, 0.8],
+      ["Sitarganj", "Udham Singh Nagar", "Kumaon", "GEN", "Terai / Bengali-Tharu", 51, 37, 2, 10, 0.8, 0.6, 0.8],
+      ["Nanakmatta", "Udham Singh Nagar", "Kumaon", "ST", "Terai / Tharu Tribal", 48, 41, 2, 9, 0.9, 0.5, 0.8],
+      ["Khatima", "Udham Singh Nagar", "Kumaon", "GEN", "Terai / Tharu-Hill Mix", 44, 46, 2, 8, 0.9, 0.5, 0.8]
+    ];
+
+    const STORAGE_KEY = "wif_uk_market_history_v1";
+    let intervalMinutes = 2;
+    let secondsRemaining = intervalMinutes * 60;
+    let driftOffset = 0;
+    let latestComputedSeats = [];
+
+    const sliders = {
+      social: document.getElementById("inSocial"),
+      ground: document.getElementById("inGround"),
+      caste: document.getElementById("inCaste"),
+      religion: document.getElementById("inReligion"),
+      income: document.getElementById("inIncome")
+    };
+
+    function formatTimeLabel(dateObj) {
+      return dateObj.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function computeSnapshot() {
+      const sVal = parseFloat(sliders.social.value);
+      const gVal = parseFloat(sliders.ground.value);
+      const cVal = parseFloat(sliders.caste.value);
+      const rVal = parseFloat(sliders.religion.value);
+      const iVal = parseFloat(sliders.income.value);
+
+      document.getElementById("lblSocial").textContent = (sVal > 0 ? "+" : "") + sVal.toFixed(1) + "%";
+      document.getElementById("lblGround").textContent = (gVal > 0 ? "+" : "") + gVal.toFixed(1) + "%";
+      document.getElementById("lblCaste").textContent = (cVal > 0 ? "+" : "") + cVal.toFixed(1) + "%";
+      document.getElementById("lblReligion").textContent = (rVal > 0 ? "+" : "") + rVal.toFixed(1) + "%";
+      document.getElementById("lblIncome").textContent = (iVal > 0 ? "+" : "") + iVal.toFixed(1) + "%";
+
+      let tally = { BJP: 0, INC: 0, UKD: 0, OTH: 0 };
+      let votes = { BJP: 0, INC: 0, UKD: 0, OTH: 0 };
+      const seatResults = [];
+
+      SEATS.forEach((s, idx) => {
+        const [name, district, div, cat, profile, bBjp, bInc, bUkd, bOth, cIdx, rIdx, iIdx] = s;
+        const microBuzz = Math.sin((idx + 1) * 1.7 + driftOffset) * 0.45;
+        const swing = 0.25 * sVal + 0.35 * gVal + 0.15 * cVal * cIdx + 0.15 * rVal * rIdx + 0.10 * iVal * iIdx + microBuzz;
+
+        let bjp = Math.max(5, bBjp + swing);
+        let inc = Math.max(5, bInc - swing * 0.85);
+        let ukd = Math.max(1, bUkd - Math.abs(swing) * 0.06);
+        let oth = Math.max(1, bOth - swing * 0.12);
+
+        const total = bjp + inc + ukd + oth;
+        bjp = (bjp / total) * 100;
+        inc = (inc / total) * 100;
+        ukd = (ukd / total) * 100;
+        oth = (oth / total) * 100;
+
+        const ranked = [
+          { code: "BJP", v: bjp },
+          { code: "INC", v: inc },
+          { code: "UKD", v: ukd },
+          { code: "OTH", v: oth }
+        ].sort((a, b) => b.v - a.v);
+
+        const lead = ranked[0];
+        const margin = lead.v - ranked[1].v;
+        // Logistic conversion of margin to seat win probability (50% to 99%)
+        const winProb = Math.min(99.2, Math.max(50.2, 50 + (1 / (1 + Math.exp(-margin * 0.35)) - 0.5) * 98));
+
+        tally[lead.code]++;
+        votes.BJP += bjp;
+        votes.INC += inc;
+        votes.UKD += ukd;
+        votes.OTH += oth;
+
+        const sgScore = (50 + (sVal + gVal) * 1.5 + microBuzz * 4).toFixed(0);
+
+        seatResults.push({
+          num: idx + 1,
+          name, district, div, cat, profile,
+          sgScore,
+          bjp: bjp.toFixed(1),
+          inc: inc.toFixed(1),
+          ukd: ukd.toFixed(1),
+          oth: oth.toFixed(1),
+          winProb: winProb.toFixed(1) + "%",
+          leader: lead.code,
+          margin: "+" + margin.toFixed(1) + "%"
+        });
+      });
+
+      latestComputedSeats = seatResults;
+
+      const avgBjp = votes.BJP / 70;
+      const avgInc = votes.INC / 70;
+      const avgUkd = votes.UKD / 70;
+      const avgOth = votes.OTH / 70;
+
+      // Convert seat & vote share into Kalshi/Polymarket style majority probability
+      let pBjp = Math.max(2, Math.min(95, 50 + (tally.BJP - 35.5) * 3.1 + (avgBjp - avgInc) * 1.4));
+      let pInc = Math.max(2, Math.min(95, 50 + (tally.INC - 35.5) * 3.1 + (avgInc - avgBjp) * 1.4));
+      let pUkd = Math.max(0.8, Math.min(25, 1.5 + tally.UKD * 1.4));
+      let pOth = Math.max(0.8, Math.min(25, 1.2 + tally.OTH * 0.9));
+
+      const pSum = pBjp + pInc + pUkd + pOth;
+      pBjp = +(pBjp / pSum * 100).toFixed(1);
+      pInc = +(pInc / pSum * 100).toFixed(1);
+      pUkd = +(pUkd / pSum * 100).toFixed(1);
+      pOth = +(100 - pBjp - pInc - pUkd).toFixed(1);
+
+      return {
+        time: formatTimeLabel(new Date()),
+        ts: Date.now(),
+        probs: { BJP: pBjp, INC: pInc, UKD: pUkd, OTH: pOth },
+        seats: tally,
+        votes: {
+          BJP: +avgBjp.toFixed(1),
+          INC: +avgInc.toFixed(1),
+          UKD: +avgUkd.toFixed(1),
+          OTH: +avgOth.toFixed(1)
+        },
+        factors: { sVal, gVal, cVal, rVal, iVal }
+      };
+    }
+
+    function loadHistory() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(raw) && raw.length >= 2) return raw;
+      } catch (e) {}
+
+      // Seed initial 8 historical intervals (every 2 mins backwards) so chart starts richly populated
+      const now = Date.now();
+      const seed = [];
+      for (let i = 7; i >= 0; i--) {
+        driftOffset = -i * 0.45;
+        const snap = computeSnapshot();
+        const pastDate = new Date(now - i * 120000);
+        snap.time = formatTimeLabel(pastDate);
+        snap.ts = pastDate.getTime();
+        seed.push(snap);
+      }
+      driftOffset = 0;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    let history = loadHistory();
+
+    function pushNewGraphPoint() {
+      driftOffset += (Math.random() - 0.48) * 0.85;
+      const snap = computeSnapshot();
+      history.push(snap);
+      if (history.length > 60) history = history.slice(-60);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+      renderAll();
+    }
+
+    function renderDemographicCards(snap) {
+      const { sVal, gVal, cVal, rVal, iVal } = snap.factors;
+
+      const groups = [
+        {
+          title: "👥 Caste-Wise Vote Split",
+          badge: "Census & Survey Weight",
+          rows: [
+            { name: "Rajput (~34%)", bjp: 52 + cVal * 0.7, inc: 34 - cVal * 0.6, oth: 14 },
+            { name: "Brahmin (~20%)", bjp: 56 + cVal * 0.6, inc: 32 - cVal * 0.5, oth: 12 },
+            { name: "SC / Dalit (~18.8%)", bjp: 38 + cVal * 0.5, inc: 42 - cVal * 0.3, oth: 20 },
+            { name: "OBC & ST (~16.9%)", bjp: 44 + cVal * 0.5, inc: 40 - cVal * 0.4, oth: 16 }
+          ]
+        },
+        {
+          title: "🕌🛕 Religion-Wise Breakdown",
+          badge: "Demographic Split",
+          rows: [
+            { name: "Hindu (~83.0%)", bjp: 51 + rVal * 0.8, inc: 37 - rVal * 0.7, oth: 12 },
+            { name: "Muslim (~13.9%)", bjp: 12 + rVal * 0.3, inc: 64 - rVal * 0.4, oth: 24 },
+            { name: "Sikh & Others (~3.1%)", bjp: 39 + rVal * 0.4, inc: 44 - rVal * 0.3, oth: 17 }
+          ]
+        },
+        {
+          title: "💰 Income-Wise Voter Shift",
+          badge: "Economic Index",
+          rows: [
+            { name: "Low / Welfare Schemes", bjp: 47 + iVal * 0.7, inc: 40 - iVal * 0.6, oth: 13 },
+            { name: "Middle / Salaried-Youth", bjp: 43 + iVal * 0.8, inc: 44 - iVal * 0.7, oth: 13 },
+            { name: "High / Traders-Business", bjp: 55 + iVal * 0.5, inc: 34 - iVal * 0.4, oth: 11 }
+          ]
+        },
+        {
+          title: "📱 Social Media & Ground Buzz",
+          badge: "Real-Time Sentiment",
+          rows: [
+            { name: "X / YouTube / Insta Reach", bjp: 48 + sVal * 0.9, inc: 41 - sVal * 0.8, oth: 11 },
+            { name: "Garhwal Ground Report", bjp: 50 + gVal * 0.8, inc: 38 - gVal * 0.7, oth: 12 },
+            { name: "Kumaon Ground Report", bjp: 45 + gVal * 0.8, inc: 43 - gVal * 0.7, oth: 12 }
+          ]
+        }
+      ];
+
+      document.getElementById("demoCardsContainer").innerHTML = groups.map(g => `
+        <div class="demo-box">
+          <h3><span>${g.title}</span><span style="font-size:0.7rem; color:var(--muted);">${g.badge}</span></h3>
+          ${g.rows.map(r => {
+            const b = Math.max(5, Math.min(85, r.bjp));
+            const i = Math.max(5, Math.min(85, r.inc));
+            const o = Math.max(3, 100 - b - i);
+            const sum = b + i + o;
+            const bp = (b / sum * 100).toFixed(0);
+            const ip = (i / sum * 100).toFixed(0);
+            const op = 100 - bp - ip;
+            return `
+              <div class="demo-row">
+                <div class="demo-label">
+                  <span>${r.name}</span>
+                  <span><strong style="color:var(--bjp)">BJP ${bp}%</strong> · <strong style="color:var(--inc)">INC ${ip}%</strong> · OTH ${op}%</span>
+                </div>
+                <div class="mini-bar">
+                  <span style="width:${bp}%; background:var(--bjp);"></span>
+                  <span style="width:${ip}%; background:var(--inc);"></span>
+                  <span style="width:${op}%; background:var(--oth);"></span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchSeat").value.trim().toLowerCase();
+      const reg = document.getElementById("filterRegion").value;
+      const cat = document.getElementById("filterCategory").value;
+      const lead = document.getElementById("filterLeader").value;
+
+      const filtered = latestComputedSeats.filter(s => {
+        const mQ = s.name.toLowerCase().includes(q) || s.district.toLowerCase().includes(q) || s.profile.toLowerCase().includes(q);
+        const mR = reg === "ALL" || s.div === reg;
+        const mC = cat === "ALL" || s.cat === cat;
+        const mL = lead === "ALL" || s.leader === lead;
+        return mQ && mR && mC && mL;
+      });
+
+      document.getElementById("seatTableBody").innerHTML = filtered.map(s => `
+        <tr>
+          <td>${s.num}</td>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.district}</td>
+          <td>${s.div}</td>
+          <td>${s.cat}</td>
+          <td style="color:var(--muted);">${s.profile}</td>
+          <td>${s.sgScore}/100</td>
+          <td>${s.bjp}%</td>
+          <td>${s.inc}%</td>
+          <td>${s.ukd}%</td>
+          <td>${s.oth}%</td>
+          <td><strong>${s.winProb}</strong></td>
+          <td><span class="badge b-${s.leader.toLowerCase()}">${s.leader}</span></td>
+          <td style="color:#34d399; font-weight:600;">${s.margin}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="14" style="text-align:center; color:var(--muted); padding:1.25rem;">No matching constituency found.</td></tr>`;
+    }
+
+    // Kalshi / Polymarket Style Interactive Canvas Line Chart
+    const canvas = document.getElementById("marketChart");
+    const ctx = canvas.getContext("2d");
+    const tooltip = document.getElementById("chartTooltip");
+    let hoverIndex = -1;
+
+    function drawChart() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const pad = { top: 18, right: 48, bottom: 28, left: 14 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Horizontal Grid Lines (0% to 100%)
+      ctx.font = "11px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "left";
+      for (let pct = 0; pct <= 100; pct += 25) {
+        const y = pad.top + plotH - (pct / 100) * plotH;
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(W - pad.right, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText(pct + "%", W - pad.right + 6, y + 4);
+      }
+
+      if (history.length === 0) return;
+
+      const xStep = history.length > 1 ? plotW / (history.length - 1) : plotW;
+
+      // X-Axis Time Labels
+      ctx.fillStyle = "#94a3b8";
+      ctx.textAlign = "center";
+      const labelStep = Math.max(1, Math.floor(history.length / 6));
+      history.forEach((pt, i) => {
+        if (i % labelStep === 0 || i === history.length - 1) {
+          const x = pad.left + i * xStep;
+          ctx.fillText(pt.time, x, H - 8);
+        }
+      });
+
+      const series = [
+        { key: "BJP", color: "#f97316", fill: "rgba(249, 115, 22, 0.12)" },
+        { key: "INC", color: "#0ea5e9", fill: "rgba(14, 165, 233, 0.08)" },
+        { key: "UKD", color: "#10b981", fill: null },
+        { key: "OTH", color: "#a855f7", fill: null }
+      ];
+
+      series.forEach(s => {
+        ctx.beginPath();
+        history.forEach((pt, i) => {
+          const x = pad.left + i * xStep;
+          const y = pad.top + plotH - (pt.probs[s.key] / 100) * plotH;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.key === "BJP" || s.key === "INC" ? 2.6 : 1.7;
+        ctx.stroke();
+
+        if (s.fill && history.length > 1) {
+          ctx.lineTo(pad.left + (history.length - 1) * xStep, pad.top + plotH);
+          ctx.lineTo(pad.left, pad.top + plotH);
+          ctx.closePath();
+          ctx.fillStyle = s.fill;
+          ctx.fill();
+        }
+
+        // End glowing dot
+        const lastIdx = history.length - 1;
+        const lx = pad.left + lastIdx * xStep;
+        const ly = pad.top + plotH - (history[lastIdx].probs[s.key] / 100) * plotH;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 4, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.fill();
+      });
+
+      // Hover Crosshair
+      if (hoverIndex >= 0 && hoverIndex < history.length) {
+        const hx = pad.left + hoverIndex * xStep;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(hx, pad.top);
+        ctx.lineTo(hx, pad.top + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    canvas.addEventListener("mousemove", (e) => {
+      if (history.length === 0) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left - 14;
+      const plotW = rect.width - 62;
+      const idx = Math.max(0, Math.min(history.length - 1, Math.round((x / plotW) * (history.length - 1))));
+      hoverIndex = idx;
+      drawChart();
+
+      const pt = history[idx];
+      tooltip.style.display = "block";
+      tooltip.style.left = Math.min(rect.width - 190, Math.max(10, e.clientX - rect.left + 12)) + "px";
+      tooltip.style.top = "14px";
+      tooltip.innerHTML = `
+        <div style="color:#94a3b8; margin-bottom:4px; font-weight:700;">Time: ${pt.time}</div>
+        <div style="color:#fb923c;">BJP: <strong>${pt.probs.BJP}%</strong> (${pt.seats.BJP} seats)</div>
+        <div style="color:#38bdf8;">INC: <strong>${pt.probs.INC}%</strong> (${pt.seats.INC} seats)</div>
+        <div style="color:#34d399;">UKD: <strong>${pt.probs.UKD}%</strong> (${pt.seats.UKD} seats)</div>
+        <div style="color:#c084fc;">OTH: <strong>${pt.probs.OTH}%</strong> (${pt.seats.OTH} seats)</div>
+      `;
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      hoverIndex = -1;
+      tooltip.style.display = "none";
+      drawChart();
+    });
+
+    function renderAll() {
+      const liveSnap = computeSnapshot();
+      const prevSnap = history.length >= 2 ? history[history.length - 2] : liveSnap;
+
+      const fmtDelta = (curr, prev) => {
+        const d = curr - prev;
+        const sign = d > 0 ? "+" : "";
+        return sign + d.toFixed(1) + "%";
+      };
+
+      document.getElementById("probBjp").textContent = liveSnap.probs.BJP + "%";
+      document.getElementById("probInc").textContent = liveSnap.probs.INC + "%";
+      document.getElementById("probUkd").textContent = liveSnap.probs.UKD + "%";
+      document.getElementById("probOth").textContent = liveSnap.probs.OTH + "%";
+
+      document.getElementById("seatBjp").textContent = liveSnap.seats.BJP + " Seats";
+      document.getElementById("seatInc").textContent = liveSnap.seats.INC + " Seats";
+      document.getElementById("seatUkd").textContent = liveSnap.seats.UKD + " Seats";
+      document.getElementById("seatOth").textContent = liveSnap.seats.OTH + " Seats";
+
+      document.getElementById("voteBjp").textContent = liveSnap.votes.BJP + "%";
+      document.getElementById("voteInc").textContent = liveSnap.votes.INC + "%";
+      document.getElementById("voteUkd").textContent = liveSnap.votes.UKD + "%";
+      document.getElementById("voteOth").textContent = liveSnap.votes.OTH + "%";
+
+      document.getElementById("chgBjp").textContent = fmtDelta(liveSnap.probs.BJP, prevSnap.probs.BJP);
+      document.getElementById("chgInc").textContent = fmtDelta(liveSnap.probs.INC, prevSnap.probs.INC);
+      document.getElementById("chgUkd").textContent = fmtDelta(liveSnap.probs.UKD, prevSnap.probs.UKD);
+      document.getElementById("chgOth").textContent = fmtDelta(liveSnap.probs.OTH, prevSnap.probs.OTH);
+
+      document.getElementById("pointCountLabel").textContent = history.length;
+      if (history.length > 0) {
+        document.getElementById("lastUpdatedLabel").textContent = "Last Graph Tick: " + history[history.length - 1].time;
+      }
+
+      renderDemographicCards(liveSnap);
+      renderTable();
+      drawChart();
+    }
+
+    // Countdown & Auto-Append Graph Point Every 2 or 4 Minutes
+    setInterval(() => {
+      secondsRemaining--;
+      if (secondsRemaining <= 0) {
+        pushNewGraphPoint();
+        secondsRemaining = intervalMinutes * 60;
+      }
+      const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, "0");
+      const secs = String(secondsRemaining % 60).padStart(2, "0");
+      document.getElementById("countdownBadge").textContent = `Next Graph Point: ${mins}:${secs}`;
+    }, 1000);
+
+    document.getElementById("int2Btn").addEventListener("click", (e) => {
+      intervalMinutes = 2;
+      secondsRemaining = 120;
+      e.target.classList.add("active");
+      document.getElementById("int4Btn").classList.remove("active");
+    });
+
+    document.getElementById("int4Btn").addEventListener("click", (e) => {
+      intervalMinutes = 4;
+      secondsRemaining = 240;
+      e.target.classList.add("active");
+      document.getElementById("int2Btn").classList.remove("active");
+    });
+
+    document.getElementById("addPointNowBtn").addEventListener("click", () => {
+      pushNewGraphPoint();
+      secondsRemaining = intervalMinutes * 60;
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      Object.values(sliders).forEach(el => (el.value = 0));
+      history = loadHistory();
+      renderAll();
+    });
+
+    Object.values(sliders).forEach(el => el.addEventListener("input", renderAll));
+    document.getElementById("searchSeat").addEventListener("input", renderTable);
+    document.getElementById("filterRegion").addEventListener("change", renderTable);
+    document.getElementById("filterCategory").addEventListener("change", renderTable);
+    document.getElementById("filterLeader").addEventListener("change", renderTable);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["Seat_No", "Constituency", "District", "Division", "Category", "Demographic_Profile", "Social_Ground_Index", "BJP_Pct", "INC_Pct", "UKD_Pct", "OTH_Pct", "Win_Prob", "Leader", "Margin"];
+      const csvRows = [headers.join(",")];
+      latestComputedSeats.forEach(s => {
+        csvRows.push([s.num, `"${s.name}"`, `"${s.district}"`, s.div, s.cat, `"${s.profile}"`, s.sgScore, s.bjp, s.inc, s.ukd, s.oth, s.winProb, s.leader, s.margin].join(","));
+      });
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "uttarakhand-70-seats-live-data.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener("resize", drawChart);
+    renderAll();
+  </script>
+</body>
+</html>
