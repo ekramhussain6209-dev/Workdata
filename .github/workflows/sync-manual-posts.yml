@@ -1,0 +1,291 @@
+name: Sync Manual HTML Uploads
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - '.github/workflows/sync-manual-posts.yml'
+    paths-ignore:
+      - 'updates.html'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-manual-uploads:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Rebuild updates.html and sitemap.xml
+        run: |
+          python3 - << 'EOF'
+          import os, re, html, subprocess
+          from datetime import datetime, timezone
+
+          BASE_URL = "https://workinflow.ccwu.cc"
+          EXCLUDE_PREFIXES = (
+              "index.html",
+              "updates.html",
+              "contact-us.html",
+              "privacy-policy.html",
+              "disclaimer.html",
+              "termsandcondition",
+          )
+
+          sitemap_urls = []
+          posts = []
+          today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if not d.startswith(".")]
+              for file in sorted(files):
+                  if not file.endswith(".html"):
+                      continue
+
+                  rel_path = os.path.relpath(os.path.join(root, file), ".").replace("\\", "/")
+
+                  try:
+                      lastmod = subprocess.check_output(
+                          ["git", "log", "-1", "--format=%cs", "--", rel_path],
+                          text=True
+                      ).strip()
+                  except Exception:
+                      lastmod = ""
+                  if not lastmod:
+                      lastmod = today_str
+
+                  if rel_path == "index.html":
+                      loc = f"{BASE_URL}/"
+                      priority = "1.0"
+                  elif rel_path.endswith("/index.html"):
+                      loc = f"{BASE_URL}/{rel_path[:-10]}"
+                      priority = "0.8"
+                  else:
+                      loc = f"{BASE_URL}/{rel_path}"
+                      priority = "0.8"
+
+                  sitemap_urls.append((html.escape(loc), lastmod, priority))
+
+                  lower_name = os.path.basename(rel_path).lower()
+                  if rel_path.lower() not in EXCLUDE_PREFIXES and not lower_name.startswith("termsandcondition"):
+                      try:
+                          with open(rel_path, "r", encoding="utf-8", errors="ignore") as f:
+                              content = f.read()
+                      except Exception:
+                          content = ""
+
+                      title_match = re.search(r"<title[^>]*>(.*?)</title>", content, re.IGNORECASE | re.DOTALL)
+                      if title_match:
+                          raw_title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip()
+                      else:
+                          raw_title = os.path.splitext(os.path.basename(rel_path))[0].replace("-", " ").replace("_", " ").title()
+
+                      desc_match = re.search(
+                          r'<meta[^>]*name=["\']description["\'][^>]*content=["\'](.*?)["\']',
+                          content,
+                          re.IGNORECASE | re.DOTALL
+                      )
+                      if not desc_match:
+                          desc_match = re.search(
+                              r'<meta[^>]*content=["\'](.*?)["\'][^>]*name=["\']description["\']',
+                              content,
+                              re.IGNORECASE | re.DOTALL
+                          )
+
+                      if desc_match:
+                          raw_desc = re.sub(r"\s+", " ", html.unescape(desc_match.group(1))).strip()
+                      else:
+                          raw_desc = "Explore the complete verified tool, guide, or update on WorkInFlow."
+
+                      folder_tag = os.path.dirname(rel_path).upper() if os.path.dirname(rel_path) else "LATEST UPDATE"
+                      posts.append({
+                          "url": rel_path,
+                          "title": html.escape(raw_title),
+                          "desc": html.escape(raw_desc),
+                          "date": lastmod,
+                          "tag": html.escape(folder_tag),
+                      })
+
+          # 1. Update sitemap.xml
+          xml_lines = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          ]
+          for loc, lastmod, priority in sitemap_urls:
+              xml_lines.extend([
+                  "  <url>",
+                  f"    <loc>{loc}</loc>",
+                  f"    <lastmod>{lastmod}</lastmod>",
+                  f"    <priority>{priority}</priority>",
+                  "  </url>"
+              ])
+          xml_lines.append("</urlset>")
+
+          with open("sitemap.xml", "w", encoding="utf-8") as f:
+              f.write("\n".join(xml_lines) + "\n")
+
+          # 2. Ensure robots.txt exists
+          if not os.path.exists("robots.txt"):
+              with open("robots.txt", "w", encoding="utf-8") as f:
+                  f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n")
+
+          # 3. Sort newest first and rebuild updates.html
+          posts.sort(key=lambda x: (x["date"], x["url"]), reverse=True)
+
+          if posts:
+              cards_html = "\n".join([
+                  f'''        <article class="post-card">
+                    <div class="meta">
+                      <span class="tag">{p["tag"]}</span>
+                      <span class="date">{p["date"]}</span>
+                    </div>
+                    <h2><a href="{html.escape(p["url"])}">{p["title"]}</a></h2>
+                    <p>{p["desc"]}</p>
+                    <a class="read-link" href="{html.escape(p["url"])}">Open Page →</a>
+                  </article>'''
+                  for p in posts
+              ])
+          else:
+              cards_html = '''        <div class="empty-box">
+                  <h3>No Articles Uploaded Yet</h3>
+                  <p>Upload any <code>.html</code> file to your repository and it will appear here automatically.</p>
+                </div>'''
+
+          page_html = f'''<!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>All Updates &amp; Published Pages – WorkInFlow</title>
+            <meta name="description" content="Browse the complete, auto-updated directory of all career alerts, tech tools, and study guides published on WorkInFlow." />
+            <meta name="robots" content="index, follow" />
+            <link rel="canonical" href="{BASE_URL}/updates.html" />
+            <style>
+              :root {{
+                --bg: #090d16; --surface: #111827; --card: #161f32;
+                --border: #243049; --text: #f3f4f6; --muted: #9ca3af;
+                --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.15);
+              }}
+              * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+              body {{
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                background: var(--bg); color: var(--text); line-height: 1.6;
+                min-height: 100vh; display: flex; flex-direction: column;
+              }}
+              a {{ color: inherit; text-decoration: none; }}
+              header {{
+                background: var(--surface); border-bottom: 1px solid var(--border);
+                padding: 1rem 1.25rem; position: sticky; top: 0; z-index: 10;
+              }}
+              .nav-wrap {{
+                max-width: 1100px; margin: 0 auto; display: flex;
+                align-items: center; justify-content: space-between; gap: 1rem;
+              }}
+              .brand {{ font-weight: 800; font-size: 1.15rem; color: #fff; }}
+              .nav-links {{ display: flex; gap: 1rem; font-size: 0.88rem; color: var(--muted); }}
+              .nav-links a:hover {{ color: var(--accent); }}
+              main {{ max-width: 1100px; width: 100%; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; flex: 1; }}
+              .top-box {{
+                background: var(--surface); border: 1px solid var(--border);
+                border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem;
+              }}
+              .top-box h1 {{ font-size: 1.6rem; margin-bottom: 0.4rem; }}
+              .top-box p {{ color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }}
+              .search-input {{
+                width: 100%; max-width: 420px; padding: 0.6rem 0.9rem;
+                background: var(--card); border: 1px solid var(--border);
+                border-radius: 10px; color: var(--text); font-size: 0.9rem; outline: none;
+              }}
+              .search-input:focus {{ border-color: var(--accent); }}
+              .grid {{
+                display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem;
+              }}
+              .post-card {{
+                background: var(--surface); border: 1px solid var(--border);
+                border-radius: 14px; padding: 1.25rem; display: flex;
+                flex-direction: column; justify-content: space-between;
+              }}
+              .post-card:hover {{ border-color: var(--accent); }}
+              .meta {{ display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.7rem; }}
+              .tag {{
+                background: var(--accent-soft); color: var(--accent);
+                padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 700;
+              }}
+              .date {{ color: var(--muted); }}
+              .post-card h2 {{ font-size: 1.05rem; margin-bottom: 0.45rem; line-height: 1.38; }}
+              .post-card h2 a:hover {{ color: var(--accent); }}
+              .post-card p {{ font-size: 0.86rem; color: var(--muted); margin-bottom: 1rem; }}
+              .read-link {{
+                font-size: 0.84rem; font-weight: 600; color: var(--accent);
+                border-top: 1px solid var(--border); padding-top: 0.7rem;
+              }}
+              .empty-box {{
+                grid-column: 1 / -1; background: var(--surface); border: 1px dashed var(--border);
+                border-radius: 14px; padding: 2rem; text-align: center; color: var(--muted);
+              }}
+              footer {{
+                background: var(--surface); border-top: 1px solid var(--border);
+                padding: 1.25rem; text-align: center; font-size: 0.82rem; color: var(--muted);
+              }}
+            </style>
+          </head>
+          <body>
+            <header>
+              <div class="nav-wrap">
+                <a href="index.html" class="brand">WorkInFlow</a>
+                <nav class="nav-links">
+                  <a href="index.html">Home</a>
+                  <a href="Contact-us.html">Contact</a>
+                  <a href="https://t.me/RootModArena" target="_blank" rel="noopener noreferrer">Telegram</a>
+                </nav>
+              </div>
+            </header>
+            <main>
+              <section class="top-box">
+                <h1>All Published Updates ({len(posts)})</h1>
+                <p>Auto-updated directory of every guide, alert, and utility page on WorkInFlow.</p>
+                <input type="search" id="filterInput" class="search-input" placeholder="Search all pages by title or keyword..." />
+              </section>
+              <section class="grid" id="postGrid">
+          {cards_html}
+              </section>
+            </main>
+            <footer>
+              © {datetime.now(timezone.utc).year} WorkInFlow · <a href="privacy-policy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="termsandconditions.html">Terms</a>
+            </footer>
+            <script>
+              const input = document.getElementById("filterInput");
+              const cards = document.querySelectorAll(".post-card");
+              input.addEventListener("input", () => {{
+                const q = input.value.trim().toLowerCase();
+                cards.forEach(c => {{
+                  c.style.display = c.textContent.toLowerCase().includes(q) ? "flex" : "none";
+                }});
+              }});
+            </script>
+          </body>
+          </html>
+          '''
+
+          with open("updates.html", "w", encoding="utf-8") as f:
+              f.write(page_html)
+          print(f"Synced {len(posts)} pages into updates.html and sitemap.xml.")
+          EOF
+
+      - name: Commit and push updated directory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml updates.html
+          if [ -f robots.txt ]; then git add robots.txt; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync manual HTML upload to updates.html and sitemap.xml [skip ci]"
+            git push
+          fi
