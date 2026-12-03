@@ -1,19 +1,16 @@
-name: Auto Update Sitemap and Directory
+name: Auto Publish Browser Tool Every 2 Days
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '**.html'
-      - '.github/workflows/sitemap.yml'
+  schedule:
+    # Runs every 2 days at 04:15 UTC (09:45 AM IST)
+    - cron: '15 4 */2 * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-index-and-sitemap:
+  ai-publish-tool:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,13 +18,226 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Generate sitemap.xml, robots.txt and updates.html
+      - name: Generate browser tool and update sitemap + updates.html
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - << 'EOF'
-          import os, re, html, subprocess
+          import os, re, json, html, subprocess, urllib.request
           from datetime import datetime, timezone
 
           BASE_URL = "https://workinflow.ccwu.cc"
+          TOOLS_DIR = "tools"
+          API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+
+          if not API_KEY:
+              raise SystemExit("Error: GEMINI_API_KEY secret is missing in GitHub repository settings.")
+
+          os.makedirs(TOOLS_DIR, exist_ok=True)
+
+          # 1. Collect existing tool titles so AI never repeats a tool
+          existing_titles = []
+          for fname in sorted(os.listdir(TOOLS_DIR)):
+              if fname.endswith(".html"):
+                  try:
+                      with open(os.path.join(TOOLS_DIR, fname), "r", encoding="utf-8", errors="ignore") as f:
+                          txt = f.read()
+                      m = re.search(r"<title[^>]*>(.*?)</title>", txt, re.IGNORECASE | re.DOTALL)
+                      if m:
+                          existing_titles.append(re.sub(r"\s+", " ", html.unescape(m.group(1))).strip())
+                  except Exception:
+                      pass
+
+          avoid_list = "\n".join(f"- {t}" for t in existing_titles[-40:]) if existing_titles else "None yet"
+
+          prompt = f"""You are a senior frontend web developer building free, fast, client-side browser utilities for WorkInFlow (workinflow.ccwu.cc), aimed at Indian students, job seekers, and developers.
+
+          Build ONE genuinely useful, 100% working interactive browser tool that runs purely with vanilla HTML, CSS, and JavaScript (no external CDN libraries required).
+          Good examples: Exam Form Photo/Signature KB & Dimension Resizer (using HTML5 Canvas), Age & Exam Eligibility Calculator, Word/Character/Reading-Time Counter, Strong Password & API Key Generator, EMI/SIP Quick Calculator, URL Encoder/Decoder, Case Converter & Text Cleaner, Percentage & Marks Calculator, or JSON Formatter.
+
+          Do NOT repeat or closely overlap with any already published tools:
+          {avoid_list}
+
+          Return ONLY valid JSON with these exact 7 string keys:
+          - "title": Clear SEO tool title (45-62 characters, e.g. "Exam Photo & Signature Size Reducer Online")
+          - "slug": URL-safe lowercase hyphenated slug (3-6 words, e.g. "exam-photo-signature-resizer")
+          - "description": Helpful meta description explaining what the free tool does (130-155 characters)
+          - "tool_css": Clean scoped CSS for inputs, buttons, result boxes, and mobile responsiveness using dark theme colors (#161f32 background, #243049 border, #f3f4f6 text, #3b82f6 accent). Do NOT include <style> tags.
+          - "tool_html": The interactive tool UI markup (inputs, labels, action buttons, copy/reset buttons, and result display container). Do NOT include <html>, <head>, <body>, or <script> tags.
+          - "tool_js": Clean, error-free vanilla JavaScript that powers the tool immediately on user input or button click, handles edge cases/empty inputs gracefully, and includes Copy/Reset functionality. Do NOT include <script> tags.
+          - "guide_html": A concise, helpful 250-350 word user guide using ONLY <h2>, <p>, <ul>, <li>, and <strong> tags explaining how to use the tool, formulas/rules used, and practical tips.
+          """
+
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={API_KEY}"
+          payload = {
+              "contents": [{"parts": [{"text": prompt}]}],
+              "generationConfig": {
+                  "responseMimeType": "application/json",
+                  "temperature": 0.7
+              }
+          }
+
+          req = urllib.request.Request(
+              url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+
+          with urllib.request.urlopen(req, timeout=60) as resp:
+              result = json.loads(resp.read().decode("utf-8"))
+
+          raw_json_text = result["candidates"][0]["content"]["parts"][0]["text"]
+          tool = json.loads(raw_json_text)
+
+          title = tool["title"].strip()
+          description = tool["description"].strip()[:160]
+          tool_css = tool.get("tool_css", "").strip()
+          tool_html = tool["tool_html"].strip()
+          tool_js = tool["tool_js"].strip()
+          guide_html = tool.get("guide_html", "").strip()
+
+          slug = re.sub(r"[^a-z0-9]+", "-", tool.get("slug", title).lower()).strip("-")[:60]
+          today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          filename = f"{today_str}-{slug}.html"
+          out_path = os.path.join(TOOLS_DIR, filename)
+
+          if os.path.exists(out_path):
+              stamp = datetime.now(timezone.utc).strftime("%H%M")
+              filename = f"{today_str}-{stamp}-{slug}.html"
+              out_path = os.path.join(TOOLS_DIR, filename)
+
+          safe_title = html.escape(title)
+          safe_desc = html.escape(description)
+          canonical_url = f"{BASE_URL}/tools/{filename}"
+
+          full_html = f'''<!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>{safe_title} – WorkInFlow</title>
+            <meta name="description" content="{safe_desc}" />
+            <meta name="robots" content="index, follow" />
+            <link rel="canonical" href="{canonical_url}" />
+            <style>
+              :root {{
+                --bg: #090d16; --surface: #111827; --card: #161f32;
+                --border: #243049; --text: #f3f4f6; --muted: #9ca3af;
+                --accent: #3b82f6; --accent-hover: #2563eb;
+                --purple: #8b5cf6; --purple-bg: rgba(139, 92, 246, 0.14);
+              }}
+              * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+              body {{
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                background: var(--bg); color: var(--text); line-height: 1.7;
+                min-height: 100vh; display: flex; flex-direction: column;
+              }}
+              a {{ color: inherit; text-decoration: none; }}
+              header {{
+                background: var(--surface); border-bottom: 1px solid var(--border);
+                padding: 1rem 1.25rem; position: sticky; top: 0; z-index: 10;
+              }}
+              .nav {{
+                max-width: 920px; margin: 0 auto; display: flex;
+                justify-content: space-between; align-items: center;
+              }}
+              .brand {{ font-weight: 800; font-size: 1.15rem; }}
+              .links {{ display: flex; gap: 1rem; font-size: 0.88rem; color: var(--muted); }}
+              .links a:hover {{ color: var(--accent); }}
+              main {{ max-width: 920px; width: 100%; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; flex: 1; }}
+              .tool-shell, .guide-shell {{
+                background: var(--surface); border: 1px solid var(--border);
+                border-radius: 14px; padding: 1.65rem; margin-bottom: 1.5rem;
+              }}
+              .meta-row {{
+                display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem;
+                margin-bottom: 0.75rem;
+              }}
+              .badge {{
+                display: inline-block; background: var(--purple-bg); color: var(--purple);
+                font-size: 0.74rem; font-weight: 700; padding: 0.24rem 0.65rem; border-radius: 6px;
+              }}
+              .date {{ font-size: 0.8rem; color: var(--muted); }}
+              h1 {{ font-size: clamp(1.4rem, 3vw, 1.95rem); line-height: 1.28; margin-bottom: 0.5rem; }}
+              .lead {{ color: var(--muted); font-size: 0.95rem; margin-bottom: 1.35rem; }}
+              .tool-workspace {{
+                background: var(--card); border: 1px solid var(--border);
+                border-radius: 12px; padding: 1.25rem;
+              }}
+              .guide-shell h2 {{ font-size: 1.15rem; margin: 1.35rem 0 0.5rem; color: #fff; }}
+              .guide-shell h2:first-child {{ margin-top: 0; }}
+              .guide-shell p {{ color: var(--muted); margin-bottom: 0.9rem; font-size: 0.95rem; }}
+              .guide-shell ul {{ margin: 0.4rem 0 1.1rem 1.25rem; color: var(--muted); }}
+              .guide-shell li {{ margin-bottom: 0.4rem; }}
+              .cta-box {{
+                margin-top: 1.5rem; padding: 1.2rem; background: var(--card);
+                border: 1px solid var(--border); border-radius: 12px;
+              }}
+              .cta-box h3 {{ font-size: 1.02rem; margin-bottom: 0.3rem; }}
+              .cta-btn {{
+                display: inline-block; margin-top: 0.55rem; background: var(--accent);
+                color: #fff; padding: 0.6rem 1.1rem; border-radius: 9px;
+                font-weight: 600; font-size: 0.86rem;
+              }}
+              footer {{
+                background: var(--surface); border-top: 1px solid var(--border);
+                padding: 1.25rem; text-align: center; font-size: 0.82rem; color: var(--muted);
+              }}
+              {tool_css}
+            </style>
+          </head>
+          <body>
+            <header>
+              <div class="nav">
+                <a href="../index.html" class="brand">WorkInFlow</a>
+                <nav class="links">
+                  <a href="../index.html">Home</a>
+                  <a href="../updates.html">All Updates</a>
+                  <a href="../Contact-us.html">Contact</a>
+                </nav>
+              </div>
+            </header>
+
+            <main>
+              <section class="tool-shell">
+                <div class="meta-row">
+                  <span class="badge">FREE BROWSER TOOL</span>
+                  <span class="date">Updated {today_str} · 100% Client-Side</span>
+                </div>
+                <h1>{safe_title}</h1>
+                <p class="lead">{safe_desc}</p>
+                <div class="tool-workspace">
+                  {tool_html}
+                </div>
+              </section>
+
+              <section class="guide-shell">
+                {guide_html}
+                <div class="cta-box">
+                  <h3>Want More Free Tools &amp; Career Alerts?</h3>
+                  <p>Join our official Telegram channel for instant updates whenever a new browser utility goes live.</p>
+                  <a href="https://t.me/RootModArena" target="_blank" rel="noopener noreferrer" class="cta-btn">Join @RootModArena on Telegram →</a>
+                </div>
+              </section>
+            </main>
+
+            <footer>
+              © {datetime.now(timezone.utc).year} WorkInFlow · <a href="../Contact-us.html">Contact</a> · <a href="../privacy-policy.html">Privacy</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../termsandconditions.html">Terms</a>
+            </footer>
+
+            <script>
+              {tool_js}
+            </script>
+          </body>
+          </html>
+          '''
+
+          with open(out_path, "w", encoding="utf-8") as f:
+              f.write(full_html)
+          print(f"Successfully generated browser tool: {out_path}")
+
+          # 2. Directly rebuild sitemap.xml, robots.txt, and updates.html in the same run
           EXCLUDE_PREFIXES = (
               "index.html",
               "updates.html",
@@ -56,7 +266,7 @@ jobs:
                   except Exception:
                       lastmod = ""
                   if not lastmod:
-                      lastmod = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                      lastmod = today_str
 
                   if rel_path == "index.html":
                       loc = f"{BASE_URL}/"
@@ -70,7 +280,6 @@ jobs:
 
                   sitemap_urls.append((html.escape(loc), lastmod, priority))
 
-                  # Check if this file is a content post (not a legal/system page)
                   lower_name = os.path.basename(rel_path).lower()
                   if rel_path.lower() not in EXCLUDE_PREFIXES and not lower_name.startswith("termsandcondition"):
                       try:
@@ -111,7 +320,6 @@ jobs:
                           "tag": html.escape(folder_tag),
                       })
 
-          # 1. Write sitemap.xml
           xml_lines = [
               '<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -129,32 +337,24 @@ jobs:
           with open("sitemap.xml", "w", encoding="utf-8") as f:
               f.write("\n".join(xml_lines) + "\n")
 
-          # 2. Write robots.txt if missing
           if not os.path.exists("robots.txt"):
               with open("robots.txt", "w", encoding="utf-8") as f:
                   f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n")
 
-          # 3. Sort posts newest first & generate updates.html
           posts.sort(key=lambda x: (x["date"], x["url"]), reverse=True)
 
-          if posts:
-              cards_html = "\n".join([
-                  f'''        <article class="post-card">
-                    <div class="meta">
-                      <span class="tag">{p["tag"]}</span>
-                      <span class="date">{p["date"]}</span>
-                    </div>
-                    <h2><a href="{html.escape(p["url"])}">{p["title"]}</a></h2>
-                    <p>{p["desc"]}</p>
-                    <a class="read-link" href="{html.escape(p["url"])}">Open Page →</a>
-                  </article>'''
-                  for p in posts
-              ])
-          else:
-              cards_html = '''        <div class="empty-box">
-                  <h3>No Articles Uploaded Yet</h3>
-                  <p>As soon as you upload any new <code>.html</code> page to your repository, its link and title will appear here automatically.</p>
-                </div>'''
+          cards_html = "\n".join([
+              f'''        <article class="post-card">
+                <div class="meta">
+                  <span class="tag">{p["tag"]}</span>
+                  <span class="date">{p["date"]}</span>
+                </div>
+                <h2><a href="{html.escape(p["url"])}">{p["title"]}</a></h2>
+                <p>{p["desc"]}</p>
+                <a class="read-link" href="{html.escape(p["url"])}">Open Page →</a>
+              </article>'''
+              for p in posts
+          ])
 
           page_html = f'''<!DOCTYPE html>
           <html lang="en">
@@ -224,10 +424,6 @@ jobs:
                 font-size: 0.84rem; font-weight: 600; color: var(--accent);
                 border-top: 1px solid var(--border); padding-top: 0.7rem;
               }}
-              .empty-box {{
-                grid-column: 1 / -1; background: var(--surface); border: 1px dashed var(--border);
-                border-radius: 14px; padding: 2rem; text-align: center; color: var(--muted);
-              }}
               footer {{
                 background: var(--surface); border-top: 1px solid var(--border);
                 padding: 1.25rem; text-align: center; font-size: 0.82rem; color: var(--muted);
@@ -255,10 +451,9 @@ jobs:
           {cards_html}
               </section>
             </main>
-                        <footer>
+            <footer>
               © {datetime.now(timezone.utc).year} WorkInFlow · <a href="privacy-policy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="termsandconditions.html">Terms</a>
             </footer>
-
             <script>
               const input = document.getElementById("filterInput");
               const cards = document.querySelectorAll(".post-card");
@@ -275,15 +470,16 @@ jobs:
 
           with open("updates.html", "w", encoding="utf-8") as f:
               f.write(page_html)
+          print("Updated sitemap.xml and updates.html successfully.")
           EOF
 
-      - name: Commit and push generated files
+      - name: Commit and push tool, sitemap, and updates page
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml updates.html
+          git add tools/ sitemap.xml updates.html
           if [ -f robots.txt ]; then git add robots.txt; fi
           if ! git diff --cached --quiet; then
-            git commit -m "Auto-update sitemap.xml and updates.html [skip ci]"
+            git commit -m "AI auto-publish tool and update directory [skip ci]"
             git push
           fi
