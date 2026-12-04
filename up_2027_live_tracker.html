@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uttar Pradesh 2027 Live Probability Chart, Opinion Polls &amp; 403-Seat Data – WorkInFlow</title>
+  <title>Uttar Pradesh 2027 Assembly (403 Seats) — Live Probability &amp; Poll Market – WorkInFlow</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,156 +19,154 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-    @keyframes live-beacon {
+    @keyframes live-pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(1.25); }
     }
-    .live-dot {
-      animation: live-beacon 1.8s infinite ease-in-out;
+    .pulse-dot {
+      animation: live-pulse 1.8s infinite ease-in-out;
     }
-    .custom-scroll::-webkit-scrollbar {
+    .clean-scroll::-webkit-scrollbar {
       height: 7px;
       width: 7px;
     }
-    .custom-scroll::-webkit-scrollbar-track {
+    .clean-scroll::-webkit-scrollbar-track {
       background: #f1f5f9;
       border-radius: 6px;
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
+    .clean-scroll::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 6px;
     }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
+    .clean-scroll::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+<body class="antialiased selection:bg-orange-100 selection:text-orange-900">
 
-  <!-- 1. STICKY TOP NAVIGATION BAR (Pure User-Facing WorkInFlow Layout) -->
+  <!-- TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-      <a href="https://workinflow.ccwu.cc/" class="flex items-center gap-2.5 text-slate-900 font-bold text-sm sm:text-base tracking-tight hover:text-blue-600 transition">
+      <a href="https://workinflow.ccwu.cc/" class="flex items-center gap-2.5 text-slate-900 font-bold text-sm sm:text-base tracking-tight hover:text-orange-600 transition">
         <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white font-extrabold text-xs">WF</span>
-        <span>WorkInFlow <span class="text-slate-400 font-normal">·</span> <span class="text-blue-600">UP 2027 Live Analytics</span></span>
+        <span>WorkInFlow <span class="text-slate-400 font-normal">·</span> <span class="text-orange-600">UP Live Analytics</span></span>
       </a>
       <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-slate-600">
         <a href="https://workinflow.ccwu.cc/" class="hover:text-slate-900 transition">Home</a>
-        <a href="#opinion-polls-section" class="hover:text-slate-900 transition">All Updates</a>
+        <a href="#polls-demographics-section" class="hover:text-slate-900 transition">All Updates</a>
         <a href="#disclaimer-footer" class="hover:text-slate-900 transition">Disclaimer</a>
       </nav>
     </div>
   </header>
 
-  <!-- 2. AMBER AI-AGGREGATED TRACKER DISCLAIMER & LIVE JSON REFRESH STATUS BAR -->
-  <div class="bg-amber-50/95 border-b border-amber-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+  <!-- AMBER DISCLAIMER BANNER -->
+  <div class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
       <p class="text-xs text-amber-950 leading-relaxed">
-        <strong>⚠️ AI-Aggregated Market &amp; Opinion Poll Tracker:</strong> Synthesizes published opinion polls (SCORE Intelligence, Vote Vibe), X (Twitter) sentiment trends, constituency ground reports &amp; demographic weights across all 403 seats. Not an official Election Commission of India (ECI) result.
+        <strong>⚠️ AI-Simulated Market &amp; Poll Tracker:</strong> Automatically aggregates published Opinion Polls, Twitter/X sentiment, ground reports &amp; demographic weights via Gemini AI. Not an official ECI result.
       </p>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <span id="live-source-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-600 live-dot"></span>
-          <span id="live-source-label">Live JSON Feed Active</span>
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-slate-800 border border-slate-300 text-xs font-semibold tabular-nums shadow-2xs">
-          <span>Next Refresh:</span>
-          <span id="countdown-timer" class="text-blue-600 font-bold">02:00</span>
-        </span>
-        <span id="reconcile-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200 text-xs font-semibold tabular-nums">
-          ✓ 403 / 403 Seats Verified
+        <span id="verified-seats-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold tabular-nums">
+          ✓ 403 / 403 Seats Reconciled
         </span>
       </div>
     </div>
   </div>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN CONTENT CONTAINER -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- 3. HERO HEADER, POLLING INTERVAL SWITCHER & 5 ALLIANCE CARDS -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full mb-2">
-            <span>Uttar Pradesh Vidhan Sabha 2027</span>
-            <span>•</span>
-            <span>403 Constituencies</span>
-          </div>
-          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Uttar Pradesh 2027 Assembly (403 Seats) — Live Probability &amp; Poll Market
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Bottom-up seat &amp; win probability model across all 403 constituencies (Majority Mark: <strong class="text-slate-900">202 Seats</strong>). Every alliance seat total is summed directly from the 403-seat table below.
-          </p>
+    <!-- LIVE CONTROL BAR + HERO HEADER + 5 ALLIANCE CARDS -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
+      <!-- Live Control Strip -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 border-b border-slate-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="feed-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+            <span id="feed-status-text">AI Feed: Live · Syncing...</span>
+          </span>
+          <span id="feed-meta-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium tabular-nums">
+            Tick #1 · Initializing
+          </span>
         </div>
 
-        <!-- Polling Interval Switcher & Manual Refresh -->
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Polling Refresh Interval">
-            <button id="btn-2min" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
-              2-Min Live
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 text-slate-800 border border-slate-200 text-xs font-semibold tabular-nums">
+            <span>Next Graph Point:</span>
+            <strong id="countdown-display" class="text-orange-600">02:00</strong>
+          </span>
+
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Refresh Interval">
+            <button id="btn-interval-2m" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
+              2 Min Live
             </button>
-            <button id="btn-4min" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-              4-Min Live
+            <button id="btn-interval-4m" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              4 Min Live
             </button>
           </div>
-          <button id="btn-refresh-now" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-semibold shadow-2xs transition cursor-pointer">
-            ↻ Refresh Feed
+
+          <button id="btn-sync-now" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-xs font-semibold shadow-2xs transition cursor-pointer">
+            <span>↻ Sync Now</span>
           </button>
         </div>
       </div>
 
-      <!-- 5 Top-Level Alliance Cards (Strictly Summed from 403 Constituencies) -->
-      <div id="alliance-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mt-6">
-        <!-- Rendered dynamically -->
+      <!-- Page Heading -->
+      <div>
+        <h1 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-slate-900 tracking-tight">
+          Uttar Pradesh 2027 Assembly (403 Seats) — Live Probability &amp; Poll Market
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Syncing live Opinion Polls, Twitter/X sentiment, ground reports &amp; 403-constituency weights (Majority: <strong class="text-slate-900">202 Seats</strong> · Total Verified: <strong id="header-total-verified" class="text-emerald-700 tabular-nums">403/403</strong>).
+        </p>
       </div>
 
-      <!-- Proportional 403-Seat Majority Bar -->
-      <div class="mt-5 pt-4 border-t border-slate-100">
+      <!-- 5 Alliance Summary Cards -->
+      <div id="alliance-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <!-- Populated dynamically from bottom-up 403-seat aggregation -->
+      </div>
+
+      <!-- 403-Seat Majority Proportional Bar -->
+      <div class="pt-2">
         <div class="flex items-center justify-between text-xs text-slate-600 mb-1.5">
-          <span class="font-semibold">Bottom-Up 403-Seat Allocation (Total = <strong id="bar-total-seats" class="text-slate-900 tabular-nums">403</strong> Seats)</span>
-          <span class="font-bold text-slate-900 tabular-nums">Majority Threshold: 202 Seats</span>
+          <span>Bottom-Up 403-Seat Distribution (Strict Sum = <strong id="bar-seat-sum" class="text-slate-900 tabular-nums">403</strong>)</span>
+          <span class="font-bold text-slate-900 tabular-nums">Majority Mark: 202 Seats</span>
         </div>
-        <div id="seat-stacked-bar" class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex"></div>
+        <div id="majority-stacked-bar" class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex"></div>
         <div class="relative w-full h-4">
-          <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900" style="left: 50.12%;" title="202 Seats Majority Mark"></div>
+          <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900" style="left: 50.12%;" title="202 Seats Majority"></div>
           <span class="absolute top-0.5 text-[10px] font-bold text-slate-700 -translate-x-1/2 tabular-nums" style="left: 50.12%;">▲ 202</span>
         </div>
       </div>
     </section>
 
-    <!-- 4. AUTO-SCALING SVG MULTI-PARTY PROBABILITY & SEAT TIMELINE CHART -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+    <!-- AUTO-SCALING MULTI-PARTY PROBABILITY & SEAT TIMELINE -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 id="timeline-chart-title" class="text-base sm:text-lg font-bold text-slate-900">
-              Auto-Scaling Multi-Party Probability Timeline (14 intervals plotted)
-            </h2>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
-              Auto-Scaling Active
-            </span>
-          </div>
+          <h2 id="chart-section-heading" class="text-base sm:text-lg font-bold text-slate-900">
+            📈 Auto-Scaling Multi-Party Probability &amp; Seat Timeline
+          </h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            Hover over any plotted interval to inspect exact Win Probability % and reconciled 403-seat counts across all 5 blocs.
+            Tracks live rolling intervals from <code class="text-[11px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">/data/up_403_live.json</code>. Hover any point for exact probability &amp; seat splits.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-            <button id="btn-metric-prob" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
-              Win Probability (%)
+            <button id="btn-mode-prob" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
+              Win Probability %
             </button>
-            <button id="btn-metric-seats" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button id="btn-mode-seats" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
               Projected Seats (403)
             </button>
           </div>
           <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-            <button id="btn-scale-auto" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
-              Auto-Scale Zoom
+            <button id="btn-zoom-auto" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
+              Auto-Scale
             </button>
-            <button id="btn-scale-full" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button id="btn-zoom-full" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
               Full Scale
             </button>
           </div>
@@ -176,247 +174,225 @@
       </div>
 
       <!-- Legend -->
-      <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-700 mb-3">
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f97316]"></span>NDA (BJP+RLD+AD(S)+SBSP+NISHAD)</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span>SP+ (SP+INC+Allies)</span>
+      <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-700">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f97316]"></span>NDA (BJP+RLD+SBSP+AD)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span>SP+ (SP+INC)</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>BSP</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0d9488]"></span>ASP (KR) + AIMIM</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7c3aed]"></span>Others / IND (JDL)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#16a34a]"></span>ASP (KR) + AIMIM</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#64748b]"></span>Others / IND</span>
       </div>
 
-      <!-- Interactive SVG Container -->
-      <div id="timeline-chart-container" class="relative w-full h-72 sm:h-80 select-none">
+      <!-- SVG Timeline Plot -->
+      <div id="chart-wrapper" class="relative w-full h-72 sm:h-80 select-none">
         <svg id="timeline-svg" class="w-full h-full overflow-visible" viewBox="0 0 920 310" preserveAspectRatio="none"></svg>
-        <div id="timeline-tooltip" class="hidden pointer-events-none absolute z-30 w-64 bg-slate-900/95 text-white rounded-xl p-3 shadow-xl border border-slate-700 text-xs"></div>
+        <div id="chart-tooltip" class="hidden pointer-events-none absolute z-30 w-64 bg-slate-900/95 text-white rounded-xl p-3 shadow-xl border border-slate-700 text-xs"></div>
       </div>
     </section>
 
-    <!-- 5. AUTOMATED FACTOR TELEMETRY & LIVE OPINION POLLS / X SENTIMENT FEED -->
+    <!-- AUTOMATED AI FACTOR TELEMETRY & LIVE SENTIMENT FEED -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Left 7 Columns: Automated Factor Telemetry -->
-      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+      <!-- Left 7 Cols: Automated AI Factor Telemetry + 4-Region Live Split -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-5">
         <div>
           <div class="flex items-center justify-between gap-2 mb-1">
             <h2 class="text-base sm:text-lg font-bold text-slate-900">
-              Automated Factor Telemetry
+              Automated AI Factor Telemetry (Zero Manual Input)
             </h2>
             <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-              100% Weighted Inputs
+              100% Weighted Engine
             </span>
           </div>
           <p class="text-xs text-slate-500 mb-4">
-            Four weighted live signal streams driving constituency-level vote share shifts across all 403 seats.
+            Live model signal weights &amp; regional seat distribution across all 403 Uttar Pradesh constituencies.
           </p>
-          <div id="factor-telemetry-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- Rendered dynamically -->
+
+          <!-- 4 Weight Cards from data.telemetry -->
+          <div id="telemetry-weights-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated dynamically -->
           </div>
         </div>
-        <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Data Feed: <strong id="feed-mode-text" class="text-slate-800">Standalone Baseline Model</strong></span>
-          <span class="tabular-nums">Last Updated: <strong id="last-updated-text" class="text-slate-800">Just now</strong></span>
+
+        <!-- 4-Region Live Seat Split Bar (Computed Bottom-Up from 403 Seats) -->
+        <div class="pt-4 border-t border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-800">4-Region Live Seat Split (Total = 403 Seats)</span>
+            <span class="text-slate-500 tabular-nums">136 + 107 + 19 + 141 = 403</span>
+          </div>
+          <div id="regional-split-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
         </div>
       </section>
 
-      <!-- Right 5 Columns: Live Opinion Polls & X (Twitter) Sentiment Feed -->
+      <!-- Right 5 Cols: Live Opinion Polls & Twitter (X) Sentiment Feed -->
       <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col">
         <div class="flex items-center justify-between gap-2 mb-1">
           <h2 class="text-base sm:text-lg font-bold text-slate-900">
-            Live Opinion Polls &amp; X (Twitter) Sentiment Feed
+            Live Opinion Polls &amp; Twitter (X) Sentiment Feed
           </h2>
-          <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
-            Live Pulse
+          <span class="text-[11px] font-semibold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full border border-orange-200">
+            Live Stream
           </span>
         </div>
         <p class="text-xs text-slate-500 mb-3.5">
-          Latest regional dispatches, published survey waves &amp; constituency-tagged X trend signals.
+          Real-time AI-synthesized dispatches, X trend hashtags &amp; ground pulse notes.
         </p>
-        <div id="sentiment-feed-container" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1 custom-scroll">
-          <!-- Rendered dynamically -->
+        <div id="sentiment-feed-list" class="space-y-2.5 max-h-[370px] overflow-y-auto pr-1 clean-scroll">
+          <!-- Populated dynamically -->
         </div>
       </section>
     </div>
 
-    <!-- 6. PUBLISHED OPINION POLLS & COMPLETE DEMOGRAPHIC VOTE SPLIT -->
-    <section id="opinion-polls-section" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-6">
+    <!-- PUBLISHED OPINION POLLS & COMPLETE DEMOGRAPHIC VOTE SPLIT -->
+    <section id="polls-demographics-section" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-6">
       <div>
         <h2 class="text-base sm:text-lg font-bold text-slate-900">
           Published Opinion Polls &amp; Complete Demographic Vote Split
         </h2>
         <p class="text-xs text-slate-500 mt-0.5">
-          Explicitly attributed 2026 Uttar Pradesh survey trackers alongside Caste-wise, Religion-wise, and Area-wise (Urban / Semi-Urban / Rural) vote-share matrices.
+          Comparison of published 2026 Uttar Pradesh opinion polls against the live blended 403-seat tracker, plus Caste, Religion &amp; Area-wise vote splits.
         </p>
       </div>
 
-      <!-- Published Opinion Polls Table -->
+      <!-- Published 2026 Opinion Polls Table -->
       <div>
         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-          Published 2026 UP Opinion Polls &amp; Historical ECI Reference
+          Published 2026 Opinion Polls vs. WorkInFlow Live Blended Tracker
         </h3>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl custom-scroll">
+        <div class="overflow-x-auto border border-slate-200 rounded-xl clean-scroll">
           <table class="min-w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
               <tr>
-                <th class="py-3 px-3.5">Polling Agency / Tracker</th>
-                <th class="py-3 px-3.5">Release Window</th>
-                <th class="py-3 px-3.5 text-[#ea580c]">NDA</th>
-                <th class="py-3 px-3.5 text-[#dc2626]">SP+</th>
-                <th class="py-3 px-3.5 text-[#2563eb]">BSP</th>
-                <th class="py-3 px-3.5 text-[#0d9488]">ASP+AIMIM</th>
-                <th class="py-3 px-3.5 text-[#7c3aed]">Others / Undecided</th>
-                <th class="py-3 px-3.5">Projected Seat Band / Notes</th>
+                <th class="py-3 px-3.5">Poll / Tracker Source</th>
+                <th class="py-3 px-3">Window</th>
+                <th class="py-3 px-3 text-[#ea580c]">NDA</th>
+                <th class="py-3 px-3 text-[#dc2626]">SP+</th>
+                <th class="py-3 px-3 text-[#2563eb]">BSP</th>
+                <th class="py-3 px-3 text-[#16a34a]">ASP + AIMIM</th>
+                <th class="py-3 px-3 text-[#475569]">Others / IND</th>
+                <th class="py-3 px-3.5">Seat Projection / Benchmark</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 tabular-nums">
-              <tr class="hover:bg-slate-50/80">
-                <td class="py-2.5 px-3.5 font-bold text-slate-900">SCORE Intelligence UP Opinion Poll</td>
-                <td class="py-2.5 px-3.5 text-slate-600">Nov 2026</td>
-                <td class="py-2.5 px-3.5 font-bold text-[#ea580c]">43.4%</td>
-                <td class="py-2.5 px-3.5 font-bold text-[#dc2626]">38.9%</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#2563eb]">7.2%</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#0d9488]">5.4%</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#7c3aed]">5.1%</td>
-                <td class="py-2.5 px-3.5 text-slate-600">NDA 226–242 · SP+ 148–164 · BSP 3–7 · ASP+AIMIM 4–8 · Others 2–4</td>
-              </tr>
-              <tr class="hover:bg-slate-50/80">
-                <td class="py-2.5 px-3.5 font-bold text-slate-900">Vote Vibe — State Vibe Tracker 1</td>
-                <td class="py-2.5 px-3.5 text-slate-600">Aug 2026</td>
-                <td class="py-2.5 px-3.5 font-bold text-[#ea580c]">41.8%</td>
-                <td class="py-2.5 px-3.5 font-bold text-[#dc2626]">38.7%</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#2563eb]">5.2%</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#0d9488]">4.0%</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#7c3aed]">10.3% (Undecided)</td>
-                <td class="py-2.5 px-3.5 text-slate-600">Competitive contest in West UP &amp; Purvanchal; jobs &amp; prices top issues</td>
-              </tr>
-              <tr class="bg-slate-50/70">
-                <td class="py-2.5 px-3.5 font-bold text-slate-900">2022 UP Assembly Actual (ECI Baseline)</td>
-                <td class="py-2.5 px-3.5 text-slate-600">Mar 2022 (403 Seats)</td>
-                <td class="py-2.5 px-3.5 font-bold text-[#ea580c]">273 (43.8%)</td>
-                <td class="py-2.5 px-3.5 font-bold text-[#dc2626]">125 (34.4%)</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#2563eb]">1 (12.9%)</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#0d9488]">— (0.5%)</td>
-                <td class="py-2.5 px-3.5 font-semibold text-[#7c3aed]">INC 2 · JDL 2</td>
-                <td class="py-2.5 px-3.5 text-slate-600">Official Election Commission of India benchmark across 403 seats</td>
-              </tr>
+            <tbody id="polls-comparison-tbody" class="divide-y divide-slate-100 tabular-nums">
+              <!-- Populated dynamically so Live Blended row stays synced -->
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Demographic Vote-Share Tabs (Caste-wise, Religion-wise, Area-wise) -->
+      <!-- Demographic Vote Split Sub-Tabs -->
       <div>
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Demographic Vote-Share Breakdown Matrices
+            Social &amp; Geographic Vote Split Matrices
           </h3>
           <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 border border-slate-200 gap-1">
             <button type="button" data-demo-tab="caste" class="demo-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer">
-              Caste-Wise Vote Share
+              Caste-Wise Vote Split
             </button>
             <button type="button" data-demo-tab="religion" class="demo-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-              Religion-Wise Vote Share
+              Religion-Wise Vote Split
             </button>
             <button type="button" data-demo-tab="area" class="demo-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-              Area-Wise (Urban / Semi-Urban / Rural)
+              Urban / Semi-Urban / Rural Split
             </button>
           </div>
         </div>
 
-        <div id="demographic-table-wrapper" class="overflow-x-auto border border-slate-200 rounded-xl custom-scroll">
-          <!-- Rendered dynamically -->
+        <div id="demographic-matrix-wrapper" class="overflow-x-auto border border-slate-200 rounded-xl clean-scroll">
+          <!-- Populated dynamically -->
         </div>
       </div>
     </section>
 
-    <!-- 7. CONSTITUENCY-WISE COMPLETE DATA MATRIX (ALL 403 UP ASSEMBLY SEATS) -->
+    <!-- CONSTITUENCY-WISE COMPLETE DATA MATRIX (ALL 403 SEATS) -->
     <section id="constituency-matrix-section" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900">
-            Constituency-Wise Complete Data Matrix (All 403 Seats: #1 Behat to #403 Duddhi)
+            Constituency-Wise Complete Data Matrix (All 403 Seats)
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            Complete 403-constituency projection with District, Region, Category (317 GEN, 84 SC, 2 ST), Area Profile, Vote Shares, Win Probability &amp; Margin.
+            All 403 UP Assembly constituencies across 75 districts with Category (317 GEN, 84 SC, 2 ST), Area Type, X/Poll &amp; Ground indices, Party Vote %, Win Prob &amp; Margin.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-toggle-show-all" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold transition cursor-pointer">
+          <button id="btn-show-all-rows" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold transition cursor-pointer">
             Show All 403 Rows
           </button>
-          <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-2xs transition cursor-pointer">
+          <button id="btn-download-csv" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-2xs transition cursor-pointer">
             <span>⬇ Download 403-Seat CSV</span>
           </button>
         </div>
       </div>
 
-      <!-- Filter Controls -->
+      <!-- Filter Bar -->
       <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
-        <!-- Region Filter Pills -->
-        <div id="region-filter-row" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="filter-region-pills" class="flex flex-wrap items-center gap-1.5"></div>
 
-        <!-- Category & Area Filter Pills -->
         <div class="flex flex-wrap items-center gap-3">
-          <div id="category-filter-row" class="flex flex-wrap items-center gap-1.5"></div>
+          <div id="filter-cat-pills" class="flex flex-wrap items-center gap-1.5"></div>
           <div class="h-4 w-px bg-slate-300 hidden sm:block"></div>
-          <div id="area-filter-row" class="flex flex-wrap items-center gap-1.5"></div>
+          <div id="filter-area-pills" class="flex flex-wrap items-center gap-1.5"></div>
         </div>
 
-        <!-- Leader Party Pills + Search Box -->
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pt-1">
-          <div id="leader-filter-row" class="flex flex-wrap items-center gap-1.5"></div>
+          <div id="filter-leader-pills" class="flex flex-wrap items-center gap-1.5"></div>
 
           <div class="flex items-center gap-2 w-full lg:w-80">
-            <input id="search-seat-input" type="text" placeholder="Search #1–403, Constituency, or District..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500" />
-            <button id="btn-reset-filters" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 shrink-0 cursor-pointer">
+            <input id="seat-search-input" type="text" placeholder="Search Constituency, Seat #, or District..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-orange-500" />
+            <button id="btn-clear-filters" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 shrink-0 cursor-pointer">
               Reset
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Summary & Pagination Top Bar -->
+      <!-- Pagination & Count Strip -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-600">
-        <div id="table-summary-text">Showing <strong class="text-slate-900">1–50</strong> of <strong class="text-slate-900">403</strong> constituencies</div>
-        <div id="pagination-controls" class="flex items-center gap-1.5"></div>
+        <div id="table-count-label">Showing <strong class="text-slate-900">1–50</strong> of <strong class="text-slate-900">403</strong> constituencies</div>
+        <div id="table-pagination" class="flex items-center gap-1.5"></div>
       </div>
 
-      <!-- 403-Seat Table -->
-      <div class="overflow-x-auto max-h-[700px] border border-slate-200 rounded-xl custom-scroll">
+      <!-- Responsive Scrollable Table -->
+      <div class="overflow-x-auto max-h-[700px] border border-slate-200 rounded-xl clean-scroll">
         <table class="min-w-full text-left text-xs border-collapse">
           <thead class="sticky top-0 z-20 bg-slate-100 text-slate-700 font-bold border-b border-slate-200 shadow-2xs">
             <tr>
-              <th data-sort="id" class="sort-header py-2.5 px-3 cursor-pointer hover:bg-slate-200/70"># ↕</th>
-              <th data-sort="name" class="sort-header py-2.5 px-3 cursor-pointer hover:bg-slate-200/70">Constituency ↕</th>
-              <th data-sort="district" class="sort-header py-2.5 px-3 cursor-pointer hover:bg-slate-200/70">District ↕</th>
-              <th data-sort="region" class="sort-header py-2.5 px-3 cursor-pointer hover:bg-slate-200/70">Region</th>
-              <th data-sort="category" class="sort-header py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70">Cat.</th>
-              <th data-sort="areaType" class="sort-header py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70">Area</th>
-              <th class="py-2.5 px-3">Social Profile</th>
-              <th data-sort="NDA" class="sort-header py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#ea580c]">NDA %</th>
-              <th data-sort="SP" class="sort-header py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#dc2626]">SP+ %</th>
-              <th data-sort="BSP" class="sort-header py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#2563eb]">BSP %</th>
-              <th data-sort="ASP" class="sort-header py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#0d9488]">ASP+AIMIM</th>
-              <th data-sort="OTH" class="sort-header py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#7c3aed]">OTH %</th>
-              <th data-sort="winProb" class="sort-header py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right">Win Prob</th>
-              <th data-sort="leader" class="sort-header py-2.5 px-3 cursor-pointer hover:bg-slate-200/70">Projected Leader</th>
-              <th data-sort="margin" class="sort-header py-2.5 px-3 cursor-pointer hover:bg-slate-200/70 text-right">Margin ↕</th>
+              <th data-sort="id" class="sort-col py-2.5 px-3 cursor-pointer hover:bg-slate-200/70"># ↕</th>
+              <th data-sort="name" class="sort-col py-2.5 px-3 cursor-pointer hover:bg-slate-200/70">Constituency ↕</th>
+              <th data-sort="district" class="sort-col py-2.5 px-3 cursor-pointer hover:bg-slate-200/70">District ↕</th>
+              <th data-sort="region" class="sort-col py-2.5 px-3 cursor-pointer hover:bg-slate-200/70">Region</th>
+              <th data-sort="category" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70">Cat</th>
+              <th data-sort="area_type" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70">Area</th>
+              <th data-sort="x_idx" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right">X/Poll Idx</th>
+              <th data-sort="ground_idx" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right">Ground Idx</th>
+              <th data-sort="nda" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#ea580c]">NDA %</th>
+              <th data-sort="sp" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#dc2626]">SP+ %</th>
+              <th data-sort="bsp" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#2563eb]">BSP %</th>
+              <th data-sort="asp_aimim" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#16a34a]">ASP+AIMIM %</th>
+              <th data-sort="oth" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right text-[#475569]">OTH %</th>
+              <th data-sort="win_prob" class="sort-col py-2.5 px-2.5 cursor-pointer hover:bg-slate-200/70 text-right">Win Prob</th>
+              <th data-sort="leader" class="sort-col py-2.5 px-3 cursor-pointer hover:bg-slate-200/70">Leader</th>
+              <th data-sort="margin" class="sort-col py-2.5 px-3 cursor-pointer hover:bg-slate-200/70 text-right">Margin ↕</th>
             </tr>
           </thead>
-          <tbody id="constituencies-tbody" class="divide-y divide-slate-100 tabular-nums">
-            <!-- Rendered dynamically -->
+          <tbody id="seats-table-tbody" class="divide-y divide-slate-100 tabular-nums">
+            <!-- Populated dynamically -->
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 8. DISCLAIMER FOOTER -->
+    <!-- DISCLAIMER FOOTER -->
     <footer id="disclaimer-footer" class="bg-white rounded-2xl border border-slate-200 p-5 text-xs text-slate-500 leading-relaxed">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-1.5">
-        <strong class="text-slate-800">Disclaimer &amp; Methodology — WorkInFlow UP 2027 Election Analytics</strong>
-        <span class="text-slate-400">403-Seat Bottom-Up Reconciled Model</span>
+        <strong class="text-slate-800">Disclaimer &amp; Methodology — WorkInFlow UP 2027 Live Analytics</strong>
+        <span class="text-slate-400">403-Seat Reconciled JSON Stream</span>
       </div>
       <p>
-        This interactive analytics dashboard tracks all 403 Uttar Pradesh Legislative Assembly constituencies (#1 Behat to #403 Duddhi). Statewide alliance seat counts and win probabilities are strictly aggregated bottom-up from the 403 individual constituency records so that <strong>NDA + SP+ + BSP + ASP (KR) + AIMIM + Others / IND = 403</strong> at every interval. Published survey baselines are explicitly attributed to SCORE Intelligence UP Opinion Poll (Nov 2026) and Vote Vibe State Vibe Tracker 1 (Aug 2026). This tool is for informational and analytical research purposes only and is not affiliated with the Election Commission of India.
+        This tracker aggregates published 2026 opinion polls (SCORE Intelligence UP Opinion Poll — Nov 2026 &amp; Vote Vibe State Vibe Tracker 1 — Aug 2026), Twitter/X sentiment velocity, constituency ground indicators, and demographic vote-split matrices across all 403 Uttar Pradesh Legislative Assembly seats. Every alliance seat count displayed on this page is calculated bottom-up from the 403 individual constituency records so that <strong>NDA + SP+ + BSP + ASP (KR) + AIMIM + Others / IND = 403</strong> at every interval. Not affiliated with the Election Commission of India.
       </p>
     </footer>
   </main>
@@ -426,1070 +402,981 @@
       "use strict";
 
       /* =========================================================================
-       * 1. ALL 403 UTTAR PRADESH ASSEMBLY CONSTITUENCIES (#1 BEHAT TO #403 DUDDHI)
-       * Regional Distribution:
-       *   - West UP & Rohilkhand: 136 seats
-       *   - Purvanchal:           141 seats
-       *   - Awadh & Central UP:   107 seats
-       *   - Bundelkhand:           19 seats
-       *   Total = 403 seats | Category: 317 GEN, 84 SC, 2 ST (#402 Obra, #403 Duddhi)
-       * ========================================================================= */
-      const UP_403_MASTER = [
-        // 1-7: Saharanpur
-        [1,"Behat","Saharanpur","West UP & Rohilkhand","GEN","Rural","Muslim-Jat-Saini"],
-        [2,"Nakur","Saharanpur","West UP & Rohilkhand","GEN","Rural","Gujjar-Muslim-Dalit"],
-        [3,"Saharanpur Nagar","Saharanpur","West UP & Rohilkhand","GEN","Urban","Punjabi-Vaishya-Muslim"],
-        [4,"Saharanpur","Saharanpur","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Dalit-Saini"],
-        [5,"Deoband","Saharanpur","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Thakur-Tyagi"],
-        [6,"Rampur Maniharan","Saharanpur","West UP & Rohilkhand","SC","Rural","Jatav-Gujjar-Muslim"],
-        [7,"Gangoh","Saharanpur","West UP & Rohilkhand","GEN","Rural","Gujjar-Muslim-Saini"],
-        // 8-10: Shamli
-        [8,"Kairana","Shamli","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Gujjar-Kashyap"],
-        [9,"Thana Bhawan","Shamli","West UP & Rohilkhand","GEN","Rural","Jat-Muslim-Saini"],
-        [10,"Shamli","Shamli","West UP & Rohilkhand","GEN","Semi-Urban","Jat-Vaishya-Muslim"],
-        // 11-16: Muzaffarnagar
-        [11,"Budhana","Muzaffarnagar","West UP & Rohilkhand","GEN","Rural","Jat-Muslim-Kashyap"],
-        [12,"Charthawal","Muzaffarnagar","West UP & Rohilkhand","GEN","Rural","Jat-Muslim-Dalit"],
-        [13,"Purqazi","Muzaffarnagar","West UP & Rohilkhand","SC","Rural","Jatav-Jat-Muslim"],
-        [14,"Muzaffarnagar","Muzaffarnagar","West UP & Rohilkhand","GEN","Urban","Vaishya-Jat-Muslim"],
-        [15,"Khatauli","Muzaffarnagar","West UP & Rohilkhand","GEN","Semi-Urban","Jat-Gujjar-Saini"],
-        [16,"Meerapur","Muzaffarnagar","West UP & Rohilkhand","GEN","Rural","Jat-Muslim-Pal"],
-        // 17-24: Bijnor
-        [17,"Najibabad","Bijnor","West UP & Rohilkhand","GEN","Semi-Urban","Dalit-Muslim-Saini"],
-        [18,"Nagina","Bijnor","West UP & Rohilkhand","SC","Semi-Urban","Jatav-Muslim-Chauhan"],
-        [19,"Barhapur","Bijnor","West UP & Rohilkhand","GEN","Rural","Chauhan-Muslim-Saini"],
-        [20,"Dhampur","Bijnor","West UP & Rohilkhand","GEN","Semi-Urban","Chauhan-Muslim-Dalit"],
-        [21,"Nehtaur","Bijnor","West UP & Rohilkhand","SC","Rural","Jatav-Muslim-Jat"],
-        [22,"Bijnor","Bijnor","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Jat-Dalit"],
-        [23,"Chandpur","Bijnor","West UP & Rohilkhand","GEN","Semi-Urban","Jat-Muslim-Saini"],
-        [24,"Noorpur","Bijnor","West UP & Rohilkhand","GEN","Rural","Chauhan-Muslim-Dalit"],
-        // 25-30: Moradabad
-        [25,"Kanth","Moradabad","West UP & Rohilkhand","GEN","Rural","Muslim-Thakur-Saini"],
-        [26,"Thakurdwara","Moradabad","West UP & Rohilkhand","GEN","Rural","Muslim-Thakur-Dalit"],
-        [27,"Moradabad Rural","Moradabad","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Saini-Dalit"],
-        [28,"Moradabad Nagar","Moradabad","West UP & Rohilkhand","GEN","Urban","Vaishya-Punjabi-Muslim"],
-        [29,"Kundarki","Moradabad","West UP & Rohilkhand","GEN","Rural","Muslim-Thakur-Saini"],
-        [30,"Bilari","Moradabad","West UP & Rohilkhand","GEN","Rural","Muslim-Yadav-Dalit"],
-        // 31-33: Sambhal
-        [31,"Chandausi","Sambhal","West UP & Rohilkhand","SC","Semi-Urban","Jatav-Vaishya-Yadav"],
-        [32,"Asmoli","Sambhal","West UP & Rohilkhand","GEN","Rural","Muslim-Yadav-Jat"],
-        [33,"Sambhal","Sambhal","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Saini-Dalit"],
-        // 34-38: Rampur
-        [34,"Suar","Rampur","West UP & Rohilkhand","GEN","Rural","Muslim-Saini-Kurmi"],
-        [35,"Chamraua","Rampur","West UP & Rohilkhand","GEN","Rural","Muslim-Lodhi-Dalit"],
-        [36,"Bilaspur","Rampur","West UP & Rohilkhand","GEN","Rural","Sikh-Muslim-Kurmi"],
-        [37,"Rampur","Rampur","West UP & Rohilkhand","GEN","Urban","Muslim-Vaishya-Saxena"],
-        [38,"Milak","Rampur","West UP & Rohilkhand","SC","Rural","Jatav-Lodhi-Muslim"],
-        // 39-42: Amroha
-        [39,"Dhanaura","Amroha","West UP & Rohilkhand","SC","Rural","Jatav-Jat-Muslim"],
-        [40,"Naugawan Sadat","Amroha","West UP & Rohilkhand","GEN","Rural","Muslim-Jat-Chauhan"],
-        [41,"Amroha","Amroha","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Saini-Vaishya"],
-        [42,"Hasanpur","Amroha","West UP & Rohilkhand","GEN","Rural","Gujjar-Muslim-Khadagvanshi"],
-        // 43-49: Meerut
-        [43,"Siwalkhas","Meerut","West UP & Rohilkhand","GEN","Rural","Jat-Muslim-Dalit"],
-        [44,"Sardhana","Meerut","West UP & Rohilkhand","GEN","Semi-Urban","Thakur-Muslim-Jat"],
-        [45,"Hastinapur","Meerut","West UP & Rohilkhand","SC","Rural","Jatav-Gujjar-Muslim"],
-        [46,"Kithore","Meerut","West UP & Rohilkhand","GEN","Rural","Tyagi-Muslim-Gujjar"],
-        [47,"Meerut Cantt","Meerut","West UP & Rohilkhand","GEN","Urban","Vaishya-Brahmin-Punjabi"],
-        [48,"Meerut","Meerut","West UP & Rohilkhand","GEN","Urban","Muslim-Vaishya-Dalit"],
-        [49,"Meerut South","Meerut","West UP & Rohilkhand","GEN","Urban","Gujjar-Muslim-Dalit"],
-        // 50-52: Baghpat
-        [50,"Chhaprauli","Baghpat","West UP & Rohilkhand","GEN","Rural","Jat-Kashyap-Muslim"],
-        [51,"Baraut","Baghpat","West UP & Rohilkhand","GEN","Semi-Urban","Jat-Vaishya-Dalit"],
-        [52,"Baghpat","Baghpat","West UP & Rohilkhand","GEN","Semi-Urban","Jat-Gujjar-Muslim"],
-        // 53-57: Ghaziabad
-        [53,"Loni","Ghaziabad","West UP & Rohilkhand","GEN","Urban","Gujjar-Muslim-Purvanchali"],
-        [54,"Muradnagar","Ghaziabad","West UP & Rohilkhand","GEN","Semi-Urban","Tyagi-Jat-Dalit"],
-        [55,"Sahibabad","Ghaziabad","West UP & Rohilkhand","GEN","Urban","Brahmin-Vaishya-Purvanchali"],
-        [56,"Ghaziabad","Ghaziabad","West UP & Rohilkhand","GEN","Urban","Vaishya-Brahmin-Dalit"],
-        [57,"Modinagar","Ghaziabad","West UP & Rohilkhand","GEN","Semi-Urban","Jat-Brahmin-Dalit"],
-        // 58-60: Hapur
-        [58,"Dholana","Hapur","West UP & Rohilkhand","GEN","Rural","Thakur-Muslim-Dalit"],
-        [59,"Hapur","Hapur","West UP & Rohilkhand","SC","Semi-Urban","Jatav-Vaishya-Muslim"],
-        [60,"Garhmukteshwar","Hapur","West UP & Rohilkhand","GEN","Rural","Jat-Gujjar-Muslim"],
-        // 61-63: Gautam Buddha Nagar
-        [61,"Noida","Gautam Buddha Nagar","West UP & Rohilkhand","GEN","Urban","Brahmin-Vaishya-Kayastha"],
-        [62,"Dadri","Gautam Buddha Nagar","West UP & Rohilkhand","GEN","Semi-Urban","Gujjar-Thakur-Dalit"],
-        [63,"Jewar","Gautam Buddha Nagar","West UP & Rohilkhand","GEN","Rural","Thakur-Jat-Gujjar"],
-        // 64-70: Bulandshahr
-        [64,"Sikandrabad","Bulandshahr","West UP & Rohilkhand","GEN","Semi-Urban","Gujjar-Muslim-Thakur"],
-        [65,"Bulandshahr","Bulandshahr","West UP & Rohilkhand","GEN","Urban","Muslim-Vaishya-Jat"],
-        [66,"Syana","Bulandshahr","West UP & Rohilkhand","GEN","Rural","Lodhi-Jat-Muslim"],
-        [67,"Anupshahr","Bulandshahr","West UP & Rohilkhand","GEN","Rural","Lodhi-Brahmin-Dalit"],
-        [68,"Debai","Bulandshahr","West UP & Rohilkhand","GEN","Rural","Lodhi-Thakur-Yadav"],
-        [69,"Shikarpur","Bulandshahr","West UP & Rohilkhand","GEN","Rural","Brahmin-Jat-Dalit"],
-        [70,"Khurja","Bulandshahr","West UP & Rohilkhand","SC","Semi-Urban","Jatav-Thakur-Vaishya"],
-        // 71-77: Aligarh
-        [71,"Khair","Aligarh","West UP & Rohilkhand","SC","Rural","Jatav-Jat-Brahmin"],
-        [72,"Barauli","Aligarh","West UP & Rohilkhand","GEN","Rural","Thakur-Jat-Dalit"],
-        [73,"Atrauli","Aligarh","West UP & Rohilkhand","GEN","Rural","Lodhi-Muslim-Brahmin"],
-        [74,"Chharra","Aligarh","West UP & Rohilkhand","GEN","Rural","Thakur-Yadav-Muslim"],
-        [75,"Koil","Aligarh","West UP & Rohilkhand","GEN","Urban","Muslim-Vaishya-Dalit"],
-        [76,"Aligarh","Aligarh","West UP & Rohilkhand","GEN","Urban","Vaishya-Muslim-Brahmin"],
-        [77,"Iglas","Aligarh","West UP & Rohilkhand","SC","Rural","Jatav-Jat-Brahmin"],
-        // 78-80: Hathras
-        [78,"Hathras","Hathras","West UP & Rohilkhand","SC","Semi-Urban","Jatav-Brahmin-Vaishya"],
-        [79,"Sadabad","Hathras","West UP & Rohilkhand","GEN","Rural","Jat-Brahmin-Baghel"],
-        [80,"Sikandra Rao","Hathras","West UP & Rohilkhand","GEN","Rural","Thakur-Yadav-Baghel"],
-        // 81-85: Mathura
-        [81,"Chhata","Mathura","West UP & Rohilkhand","GEN","Rural","Jat-Thakur-Brahmin"],
-        [82,"Mant","Mathura","West UP & Rohilkhand","GEN","Rural","Jat-Brahmin-Dalit"],
-        [83,"Goverdhan","Mathura","West UP & Rohilkhand","GEN","Rural","Jat-Thakur-Brahmin"],
-        [84,"Mathura","Mathura","West UP & Rohilkhand","GEN","Urban","Brahmin-Vaishya-Dalit"],
-        [85,"Baldev","Mathura","West UP & Rohilkhand","SC","Rural","Jatav-Jat-Brahmin"],
-        // 86-94: Agra
-        [86,"Etmadpur","Agra","West UP & Rohilkhand","GEN","Semi-Urban","Baghel-Thakur-Jatav"],
-        [87,"Agra Cantt","Agra","West UP & Rohilkhand","SC","Urban","Jatav-Vaishya-Muslim"],
-        [88,"Agra South","Agra","West UP & Rohilkhand","GEN","Urban","Vaishya-Muslim-Jatav"],
-        [89,"Agra North","Agra","West UP & Rohilkhand","GEN","Urban","Vaishya-Brahmin-Punjabi"],
-        [90,"Agra Rural","Agra","West UP & Rohilkhand","SC","Semi-Urban","Jatav-Jat-Lodhi"],
-        [91,"Fatehpur Sikri","Agra","West UP & Rohilkhand","GEN","Rural","Jat-Thakur-Kushwaha"],
-        [92,"Kheragarh","Agra","West UP & Rohilkhand","GEN","Rural","Thakur-Kushwaha-Brahmin"],
-        [93,"Fatehabad","Agra","West UP & Rohilkhand","GEN","Rural","Nishad-Thakur-Yadav"],
-        [94,"Bah","Agra","West UP & Rohilkhand","GEN","Rural","Thakur-Brahmin-Nishad"],
-        // 95-99: Firozabad
-        [95,"Tundla","Firozabad","West UP & Rohilkhand","SC","Semi-Urban","Jatav-Baghel-Thakur"],
-        [96,"Jasrana","Firozabad","West UP & Rohilkhand","GEN","Rural","Yadav-Lodhi-Thakur"],
-        [97,"Firozabad","Firozabad","West UP & Rohilkhand","GEN","Urban","Muslim-Vaishya-Rathore"],
-        [98,"Shikohabad","Firozabad","West UP & Rohilkhand","GEN","Semi-Urban","Yadav-Nishad-Brahmin"],
-        [99,"Sirsaganj","Firozabad","West UP & Rohilkhand","GEN","Rural","Yadav-Thakur-Shakya"],
-        // 100-102: Kasganj
-        [100,"Kasganj","Kasganj","West UP & Rohilkhand","GEN","Semi-Urban","Lodhi-Muslim-Vaishya"],
-        [101,"Amanpur","Kasganj","West UP & Rohilkhand","GEN","Rural","Lodhi-Shakya-Yadav"],
-        [102,"Patiyali","Kasganj","West UP & Rohilkhand","GEN","Rural","Yadav-Muslim-Thakur"],
-        // 103-106: Etah
-        [103,"Aliganj","Etah","West UP & Rohilkhand","GEN","Rural","Yadav-Shakya-Thakur"],
-        [104,"Etah","Etah","West UP & Rohilkhand","GEN","Semi-Urban","Lodhi-Yadav-Vaishya"],
-        [105,"Marhara","Etah","West UP & Rohilkhand","GEN","Rural","Lodhi-Yadav-Muslim"],
-        [106,"Jalesar","Etah","West UP & Rohilkhand","SC","Rural","Jatav-Baghel-Thakur"],
-        // 107-110: Mainpuri
-        [107,"Mainpuri","Mainpuri","West UP & Rohilkhand","GEN","Semi-Urban","Yadav-Shakya-Thakur"],
-        [108,"Bhongaon","Mainpuri","West UP & Rohilkhand","GEN","Rural","Shakya-Yadav-Lodhi"],
-        [109,"Kishni","Mainpuri","West UP & Rohilkhand","SC","Rural","Jatav-Yadav-Shakya"],
-        [110,"Karhal","Mainpuri","West UP & Rohilkhand","GEN","Rural","Yadav-Shakya-Baghel"],
-        // 111-117: Sambhal & Budaun
-        [111,"Gunnaur","Sambhal","West UP & Rohilkhand","GEN","Rural","Yadav-Muslim-Maurya"],
-        [112,"Bisauli","Budaun","West UP & Rohilkhand","SC","Rural","Jatav-Yadav-Maurya"],
-        [113,"Sahaswan","Budaun","West UP & Rohilkhand","GEN","Rural","Yadav-Muslim-Maurya"],
-        [114,"Bilsi","Budaun","West UP & Rohilkhand","GEN","Rural","Maurya-Yadav-Dalit"],
-        [115,"Budaun","Budaun","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Vaishya-Yadav"],
-        [116,"Shekhupur","Budaun","West UP & Rohilkhand","GEN","Rural","Muslim-Yadav-Shakya"],
-        [117,"Dataganj","Budaun","West UP & Rohilkhand","GEN","Rural","Thakur-Kashyap-Yadav"],
-        // 118-126: Bareilly
-        [118,"Baheri","Bareilly","West UP & Rohilkhand","GEN","Rural","Muslim-Kurmi-Maurya"],
-        [119,"Meerganj","Bareilly","West UP & Rohilkhand","GEN","Rural","Kurmi-Muslim-Lodhi"],
-        [120,"Bhojipura","Bareilly","West UP & Rohilkhand","GEN","Rural","Muslim-Kurmi-Maurya"],
-        [121,"Nawabganj","Bareilly","West UP & Rohilkhand","GEN","Rural","Kurmi-Muslim-Dalit"],
-        [122,"Faridpur","Bareilly","West UP & Rohilkhand","SC","Rural","Jatav-Thakur-Muslim"],
-        [123,"Bithari Chainpur","Bareilly","West UP & Rohilkhand","GEN","Semi-Urban","Kurmi-Thakur-Muslim"],
-        [124,"Bareilly","Bareilly","West UP & Rohilkhand","GEN","Urban","Vaishya-Kayastha-Muslim"],
-        [125,"Bareilly Cantt","Bareilly","West UP & Rohilkhand","GEN","Urban","Vaishya-Brahmin-Muslim"],
-        [126,"Aonla","Bareilly","West UP & Rohilkhand","GEN","Rural","Kashyap-Maurya-Yadav"],
-        // 127-130: Pilibhit
-        [127,"Pilibhit","Pilibhit","West UP & Rohilkhand","GEN","Semi-Urban","Muslim-Kurmi-Lodhi"],
-        [128,"Barkhera","Pilibhit","West UP & Rohilkhand","GEN","Rural","Lodhi-Kurmi-Muslim"],
-        [129,"Puranpur","Pilibhit","West UP & Rohilkhand","SC","Rural","Jatav-Sikh-Kurmi"],
-        [130,"Bisalpur","Pilibhit","West UP & Rohilkhand","GEN","Rural","Kurmi-Brahmin-Kashyap"],
-        // 131-136: Shahjahanpur (Completes 136 West UP & Rohilkhand)
-        [131,"Katra","Shahjahanpur","West UP & Rohilkhand","GEN","Rural","Thakur-Yadav-Kashyap"],
-        [132,"Jalalabad","Shahjahanpur","West UP & Rohilkhand","GEN","Rural","Thakur-Yadav-Brahmin"],
-        [133,"Tilhar","Shahjahanpur","West UP & Rohilkhand","GEN","Rural","Kurmi-Muslim-Thakur"],
-        [134,"Powayan","Shahjahanpur","West UP & Rohilkhand","SC","Rural","Jatav-Sikh-Brahmin"],
-        [135,"Shahjahanpur","Shahjahanpur","West UP & Rohilkhand","GEN","Urban","Muslim-Vaishya-Brahmin"],
-        [136,"Dadraul","Shahjahanpur","West UP & Rohilkhand","GEN","Rural","Lodhi-Thakur-Yadav"],
-
-        // 137-218: Awadh & Central UP (82 seats)
-        [137,"Palia","Lakhimpur Kheri","Awadh & Central UP","GEN","Rural","Kurmi-Sikh-Maurya"],
-        [138,"Nighasan","Lakhimpur Kheri","Awadh & Central UP","GEN","Rural","Kurmi-Lodhi-Muslim"],
-        [139,"Gola Gokrannath","Lakhimpur Kheri","Awadh & Central UP","GEN","Semi-Urban","Kurmi-Brahmin-Dalit"],
-        [140,"Sri Nagar","Lakhimpur Kheri","Awadh & Central UP","SC","Rural","Pasi-Kurmi-Muslim"],
-        [141,"Dhaurahra","Lakhimpur Kheri","Awadh & Central UP","GEN","Rural","Brahmin-Kurmi-Muslim"],
-        [142,"Lakhimpur","Lakhimpur Kheri","Awadh & Central UP","GEN","Semi-Urban","Kurmi-Vaishya-Muslim"],
-        [143,"Kasta","Lakhimpur Kheri","Awadh & Central UP","SC","Rural","Pasi-Kurmi-Brahmin"],
-        [144,"Mohammdi","Lakhimpur Kheri","Awadh & Central UP","GEN","Rural","Brahmin-Muslim-Kurmi"],
-        [145,"Maholi","Sitapur","Awadh & Central UP","GEN","Rural","Kurmi-Brahmin-Yadav"],
-        [146,"Sitapur","Sitapur","Awadh & Central UP","GEN","Semi-Urban","Muslim-Vaishya-Brahmin"],
-        [147,"Hargaon","Sitapur","Awadh & Central UP","SC","Rural","Pasi-Kurmi-Brahmin"],
-        [148,"Laharpur","Sitapur","Awadh & Central UP","GEN","Rural","Muslim-Kurmi-Brahmin"],
-        [149,"Biswan","Sitapur","Awadh & Central UP","GEN","Rural","Kurmi-Muslim-Brahmin"],
-        [150,"Sevata","Sitapur","Awadh & Central UP","GEN","Rural","Brahmin-Thakur-Muslim"],
-        [151,"Mahmoodabad","Sitapur","Awadh & Central UP","GEN","Rural","Kurmi-Muslim-Dalit"],
-        [152,"Sidhauli","Sitapur","Awadh & Central UP","SC","Rural","Pasi-Kurmi-Yadav"],
-        [153,"Misrikh","Sitapur","Awadh & Central UP","SC","Rural","Pasi-Brahmin-Yadav"],
-        [154,"Sawayazpur","Hardoi","Awadh & Central UP","GEN","Rural","Thakur-Brahmin-Yadav"],
-        [155,"Shahabad","Hardoi","Awadh & Central UP","GEN","Rural","Muslim-Lodhi-Brahmin"],
-        [156,"Hardoi","Hardoi","Awadh & Central UP","GEN","Semi-Urban","Vaishya-Brahmin-Pasi"],
-        [157,"Gopamau","Hardoi","Awadh & Central UP","SC","Rural","Pasi-Thakur-Muslim"],
-        [158,"Sandi","Hardoi","Awadh & Central UP","SC","Rural","Pasi-Yadav-Brahmin"],
-        [159,"Bilgram-Mallanwan","Hardoi","Awadh & Central UP","GEN","Rural","Kurmi-Brahmin-Muslim"],
-        [160,"Balamau","Hardoi","Awadh & Central UP","SC","Rural","Pasi-Thakur-Arakvanshi"],
-        [161,"Sandila","Hardoi","Awadh & Central UP","GEN","Rural","Arakvanshi-Muslim-Brahmin"],
-        [162,"Bangarmau","Unnao","Awadh & Central UP","GEN","Rural","Muslim-Lodhi-Brahmin"],
-        [163,"Safipur","Unnao","Awadh & Central UP","SC","Rural","Pasi-Brahmin-Lodhi"],
-        [164,"Mohan","Unnao","Awadh & Central UP","SC","Rural","Pasi-Thakur-Lodhi"],
-        [165,"Unnao","Unnao","Awadh & Central UP","GEN","Semi-Urban","Brahmin-Lodhi-Muslim"],
-        [166,"Bhagwantnagar","Unnao","Awadh & Central UP","GEN","Rural","Brahmin-Thakur-Lodhi"],
-        [167,"Purwa","Unnao","Awadh & Central UP","GEN","Rural","Lodhi-Brahmin-Yadav"],
-        [168,"Malihabad","Lucknow","Awadh & Central UP","SC","Rural","Pasi-Maurya-Muslim"],
-        [169,"Bakshi Kaa Talab","Lucknow","Awadh & Central UP","GEN","Semi-Urban","Thakur-Lodhi-Pasi"],
-        [170,"Sarojini Nagar","Lucknow","Awadh & Central UP","GEN","Urban","Brahmin-Thakur-Pasi"],
-        [171,"Lucknow West","Lucknow","Awadh & Central UP","GEN","Urban","Muslim-Brahmin-Kayastha"],
-        [172,"Lucknow North","Lucknow","Awadh & Central UP","GEN","Urban","Brahmin-Kayastha-Vaishya"],
-        [173,"Lucknow East","Lucknow","Awadh & Central UP","GEN","Urban","Brahmin-Kayastha-Vaishya"],
-        [174,"Lucknow Central","Lucknow","Awadh & Central UP","GEN","Urban","Muslim-Kayastha-Vaishya"],
-        [175,"Lucknow Cantt","Lucknow","Awadh & Central UP","GEN","Urban","Brahmin-Punjabi-Sindhi"],
-        [176,"Mohanlalganj","Lucknow","Awadh & Central UP","SC","Semi-Urban","Pasi-Yadav-Lodhi"],
-        [177,"Bachhrawan","Raebareli","Awadh & Central UP","SC","Rural","Pasi-Kurmi-Brahmin"],
-        [178,"Tiloi","Amethi","Awadh & Central UP","GEN","Rural","Thakur-Muslim-Pasi"],
-        [179,"Harchandpur","Raebareli","Awadh & Central UP","GEN","Rural","Lodhi-Brahmin-Yadav"],
-        [180,"Raebareli","Raebareli","Awadh & Central UP","GEN","Semi-Urban","Brahmin-Vaishya-Muslim"],
-        [181,"Salon","Raebareli","Awadh & Central UP","SC","Rural","Pasi-Kurmi-Muslim"],
-        [182,"Sareni","Raebareli","Awadh & Central UP","GEN","Rural","Thakur-Brahmin-Lodhi"],
-        [183,"Unchahar","Raebareli","Awadh & Central UP","GEN","Rural","Maurya-Yadav-Brahmin"],
-        [184,"Jagdishpur","Amethi","Awadh & Central UP","SC","Rural","Pasi-Muslim-Brahmin"],
-        [185,"Gauriganj","Amethi","Awadh & Central UP","GEN","Semi-Urban","Thakur-Brahmin-Yadav"],
-        [186,"Amethi","Amethi","Awadh & Central UP","GEN","Semi-Urban","Thakur-Brahmin-Muslim"],
-        [187,"Isauli","Sultanpur","Awadh & Central UP","GEN","Rural","Muslim-Yadav-Thakur"],
-        [188,"Sultanpur","Sultanpur","Awadh & Central UP","GEN","Semi-Urban","Muslim-Vaishya-Brahmin"],
-        [189,"Sadar","Sultanpur","Awadh & Central UP","GEN","Rural","Nishad-Kurmi-Brahmin"],
-        [190,"Lambhua","Sultanpur","Awadh & Central UP","GEN","Rural","Brahmin-Thakur-Nishad"],
-        [191,"Kadipur","Sultanpur","Awadh & Central UP","SC","Rural","Jatav-Pasi-Brahmin"],
-        [192,"Kaimganj","Farrukhabad","Awadh & Central UP","SC","Rural","Jatav-Shakya-Muslim"],
-        [193,"Amritpur","Farrukhabad","Awadh & Central UP","GEN","Rural","Thakur-Yadav-Brahmin"],
-        [194,"Farrukhabad","Farrukhabad","Awadh & Central UP","GEN","Semi-Urban","Vaishya-Muslim-Shakya"],
-        [195,"Bhojpur","Farrukhabad","Awadh & Central UP","GEN","Rural","Lodhi-Yadav-Shakya"],
-        [196,"Chhibramau","Kannauj","Awadh & Central UP","GEN","Rural","Shakya-Yadav-Brahmin"],
-        [197,"Tirwa","Kannauj","Awadh & Central UP","GEN","Rural","Baghel-Lodhi-Yadav"],
-        [198,"Kannauj","Kannauj","Awadh & Central UP","SC","Semi-Urban","Jatav-Yadav-Muslim"],
-        [199,"Jaswantnagar","Etawah","Awadh & Central UP","GEN","Rural","Yadav-Shakya-Lodhi"],
-        [200,"Etawah","Etawah","Awadh & Central UP","GEN","Semi-Urban","Yadav-Vaishya-Muslim"],
-        [201,"Bharthana","Etawah","Awadh & Central UP","SC","Rural","Jatav-Yadav-Brahmin"],
-        [202,"Bidhuna","Auraiya","Awadh & Central UP","GEN","Rural","Yadav-Shakya-Thakur"],
-        [203,"Dibiyapur","Auraiya","Awadh & Central UP","GEN","Semi-Urban","Lodhi-Brahmin-Yadav"],
-        [204,"Auraiya","Auraiya","Awadh & Central UP","SC","Semi-Urban","Jatav-Brahmin-Nishad"],
-        [205,"Rasulabad","Kanpur Dehat","Awadh & Central UP","SC","Rural","Jatav-Pal-Yadav"],
-        [206,"Akbarpur-Raniya","Kanpur Dehat","Awadh & Central UP","GEN","Semi-Urban","Thakur-Pal-Brahmin"],
-        [207,"Sikandra","Kanpur Dehat","Awadh & Central UP","GEN","Rural","Pal-Kurmi-Brahmin"],
-        [208,"Bhognipur","Kanpur Dehat","Awadh & Central UP","GEN","Rural","Kurmi-Muslim-Nishad"],
-        [209,"Bilhaur","Kanpur Nagar","Awadh & Central UP","SC","Rural","Jatav-Kurmi-Brahmin"],
-        [210,"Bithoor","Kanpur Nagar","Awadh & Central UP","GEN","Semi-Urban","Kurmi-Brahmin-Thakur"],
-        [211,"Kalyanpur","Kanpur Nagar","Awadh & Central UP","GEN","Urban","Brahmin-Vaishya-Kurmi"],
-        [212,"Govindnagar","Kanpur Nagar","Awadh & Central UP","GEN","Urban","Punjabi-Brahmin-Vaishya"],
-        [213,"Sishamau","Kanpur Nagar","Awadh & Central UP","GEN","Urban","Muslim-Brahmin-Dalit"],
-        [214,"Arya Nagar","Kanpur Nagar","Awadh & Central UP","GEN","Urban","Vaishya-Muslim-Brahmin"],
-        [215,"Kidwai Nagar","Kanpur Nagar","Awadh & Central UP","GEN","Urban","Brahmin-Vaishya-Kayastha"],
-        [216,"Kanpur Cantt","Kanpur Nagar","Awadh & Central UP","GEN","Urban","Muslim-Vaishya-Dalit"],
-        [217,"Maharajpur","Kanpur Nagar","Awadh & Central UP","GEN","Semi-Urban","Thakur-Brahmin-Nishad"],
-        [218,"Ghatampur","Kanpur Nagar","Awadh & Central UP","SC","Rural","Jatav-Kurmi-Nishad"],
-
-        // 219-237: Bundelkhand (Exact 19 Seats)
-        [219,"Madhogarh","Jalaun","Bundelkhand","GEN","Rural","Brahmin-Kushwaha-Gurjar"],
-        [220,"Kalpi","Jalaun","Bundelkhand","GEN","Rural","Nishad-Muslim-Thakur"],
-        [221,"Orai","Jalaun","Bundelkhand","SC","Semi-Urban","Jatav-Kori-Kurmi"],
-        [222,"Babina","Jhansi","Bundelkhand","GEN","Rural","Yadav-Lodhi-Kushwaha"],
-        [223,"Jhansi Nagar","Jhansi","Bundelkhand","GEN","Urban","Vaishya-Brahmin-Kushwaha"],
-        [224,"Mauranipur","Jhansi","Bundelkhand","SC","Rural","Jatav-Kori-Kushwaha"],
-        [225,"Garautha","Jhansi","Bundelkhand","GEN","Rural","Yadav-Lodhi-Thakur"],
-        [226,"Lalitpur","Lalitpur","Bundelkhand","GEN","Semi-Urban","Lodhi-Jain-Kushwaha"],
-        [227,"Mehroni","Lalitpur","Bundelkhand","SC","Rural","Jatav-Lodhi-Sahariya"],
-        [228,"Hamirpur","Hamirpur","Bundelkhand","GEN","Semi-Urban","Nishad-Lodhi-Brahmin"],
-        [229,"Rath","Hamirpur","Bundelkhand","SC","Rural","Jatav-Lodhi-Kushwaha"],
-        [230,"Mahoba","Mahoba","Bundelkhand","GEN","Semi-Urban","Lodhi-Brahmin-Sahu"],
-        [231,"Charkhari","Mahoba","Bundelkhand","GEN","Rural","Lodhi-Yadav-Dalit"],
-        [232,"Tindwari","Banda","Bundelkhand","GEN","Rural","Thakur-Nishad-Kurmi"],
-        [233,"Baberu","Banda","Bundelkhand","GEN","Rural","Yadav-Kurmi-Dalit"],
-        [234,"Naraini","Banda","Bundelkhand","SC","Rural","Jatav-Kurmi-Brahmin"],
-        [235,"Banda","Banda","Bundelkhand","GEN","Semi-Urban","Brahmin-Muslim-Vaishya"],
-        [236,"Chitrakoot","Chitrakoot","Bundelkhand","GEN","Semi-Urban","Kurmi-Brahmin-Kol"],
-        [237,"Manikpur","Chitrakoot","Bundelkhand","GEN","Rural","Kol-Kurmi-Brahmin"],
-
-        // 238-250: Fatehpur & Pratapgarh (Awadh & Central UP Part 2: 13 seats)
-        [238,"Jahanabad","Fatehpur","Awadh & Central UP","GEN","Rural","Kurmi-Nishad-Muslim"],
-        [239,"Bindki","Fatehpur","Awadh & Central UP","GEN","Rural","Kurmi-Thakur-Nishad"],
-        [240,"Fatehpur","Fatehpur","Awadh & Central UP","GEN","Semi-Urban","Muslim-Lodhi-Vaishya"],
-        [241,"Ayah Shah","Fatehpur","Awadh & Central UP","GEN","Rural","Lodhi-Nishad-Dalit"],
-        [242,"Husainganj","Fatehpur","Awadh & Central UP","GEN","Rural","Lodhi-Muslim-Yadav"],
-        [243,"Khaga","Fatehpur","Awadh & Central UP","SC","Rural","Pasi-Kurmi-Lodhi"],
-        [244,"Rampur Khas","Pratapgarh","Awadh & Central UP","GEN","Rural","Brahmin-Kurmi-Dalit"],
-        [245,"Babaganj","Pratapgarh","Awadh & Central UP","SC","Rural","Pasi-Thakur-Kurmi"],
-        [246,"Kunda","Pratapgarh","Awadh & Central UP","GEN","Rural","Thakur-Yadav-Pasi"],
-        [247,"Vishwanathganj","Pratapgarh","Awadh & Central UP","GEN","Rural","Kurmi-Brahmin-Muslim"],
-        [248,"Pratapgarh","Pratapgarh","Awadh & Central UP","GEN","Semi-Urban","Kurmi-Vaishya-Muslim"],
-        [249,"Patti","Pratapgarh","Awadh & Central UP","GEN","Rural","Kurmi-Brahmin-Dalit"],
-        [250,"Raniganj","Pratapgarh","Awadh & Central UP","GEN","Rural","Brahmin-Kurmi-Muslim"],
-
-        // 251-265: Kaushambi & Prayagraj (Purvanchal Part 1: 15 seats)
-        [251,"Sirathu","Kaushambi","Purvanchal","GEN","Rural","Maurya-Pasi-Muslim"],
-        [252,"Manjhanpur","Kaushambi","Purvanchal","SC","Semi-Urban","Pasi-Maurya-Muslim"],
-        [253,"Chail","Kaushambi","Purvanchal","GEN","Rural","Kurmi-Muslim-Pasi"],
-        [254,"Phaphamau","Prayagraj","Purvanchal","GEN","Semi-Urban","Kurmi-Pasi-Brahmin"],
-        [255,"Soraon","Prayagraj","Purvanchal","SC","Rural","Pasi-Kurmi-Yadav"],
-        [256,"Phulpur","Prayagraj","Purvanchal","GEN","Rural","Kurmi-Yadav-Muslim"],
-        [257,"Pratappur","Prayagraj","Purvanchal","GEN","Rural","Yadav-Kurmi-Brahmin"],
-        [258,"Handia","Prayagraj","Purvanchal","GEN","Rural","Bind-Brahmin-Yadav"],
-        [259,"Meja","Prayagraj","Purvanchal","GEN","Rural","Brahmin-Thakur-Kol"],
-        [260,"Karachhana","Prayagraj","Purvanchal","GEN","Rural","Kurmi-Brahmin-Yadav"],
-        [261,"Allahabad West","Prayagraj","Purvanchal","GEN","Urban","Vaishya-Muslim-Dalit"],
-        [262,"Allahabad North","Prayagraj","Purvanchal","GEN","Urban","Kayastha-Brahmin-Vaishya"],
-        [263,"Allahabad South","Prayagraj","Purvanchal","GEN","Urban","Vaishya-Muslim-Kayastha"],
-        [264,"Bara","Prayagraj","Purvanchal","SC","Rural","Kol-Pasi-Brahmin"],
-        [265,"Koraon","Prayagraj","Purvanchal","SC","Rural","Kol-Pasi-Kurmi"],
-
-        // 266-277: Barabanki, Ayodhya & Katehari (Awadh & Central UP Part 3: 12 seats => 107 total)
-        [266,"Kursi","Barabanki","Awadh & Central UP","GEN","Rural","Kurmi-Muslim-Pasi"],
-        [267,"Ram Nagar","Barabanki","Awadh & Central UP","GEN","Rural","Kurmi-Brahmin-Yadav"],
-        [268,"Barabanki","Barabanki","Awadh & Central UP","GEN","Semi-Urban","Muslim-Kurmi-Yadav"],
-        [269,"Zaidpur","Barabanki","Awadh & Central UP","SC","Rural","Pasi-Kurmi-Muslim"],
-        [270,"Dariyabad","Barabanki","Awadh & Central UP","GEN","Rural","Kurmi-Thakur-Muslim"],
-        [271,"Rudauli","Ayodhya","Awadh & Central UP","GEN","Rural","Muslim-Yadav-Thakur"],
-        [272,"Haidergarh","Barabanki","Awadh & Central UP","SC","Rural","Pasi-Brahmin-Thakur"],
-        [273,"Milkipur","Ayodhya","Awadh & Central UP","SC","Rural","Pasi-Yadav-Brahmin"],
-        [274,"Bikapur","Ayodhya","Awadh & Central UP","GEN","Rural","Kurmi-Thakur-Yadav"],
-        [275,"Ayodhya","Ayodhya","Awadh & Central UP","GEN","Urban","Brahmin-Vaishya-Kayastha"],
-        [276,"Goshainganj","Ayodhya","Awadh & Central UP","GEN","Rural","Kurmi-Brahmin-Yadav"],
-        [277,"Katehari","Ambedkar Nagar","Awadh & Central UP","GEN","Rural","Kurmi-Nishad-Brahmin"],
-
-        // 278-403: Purvanchal Part 2 (126 seats => 141 total)
-        [278,"Tanda","Ambedkar Nagar","Purvanchal","GEN","Semi-Urban","Muslim-Kurmi-Dalit"],
-        [279,"Alapur","Ambedkar Nagar","Purvanchal","SC","Rural","Jatav-Yadav-Nishad"],
-        [280,"Jalalpur","Ambedkar Nagar","Purvanchal","GEN","Rural","Kurmi-Muslim-Rajbhar"],
-        [281,"Akbarpur","Ambedkar Nagar","Purvanchal","GEN","Semi-Urban","Kurmi-Brahmin-Muslim"],
-        [282,"Balha","Bahraich","Purvanchal","SC","Rural","Pasi-Kurmi-Muslim"],
-        [283,"Nanpara","Bahraich","Purvanchal","GEN","Rural","Muslim-Kurmi-Brahmin"],
-        [284,"Matera","Bahraich","Purvanchal","GEN","Rural","Muslim-Yadav-Kurmi"],
-        [285,"Mahasi","Bahraich","Purvanchal","GEN","Rural","Brahmin-Thakur-Lodhi"],
-        [286,"Bahraich","Bahraich","Purvanchal","GEN","Semi-Urban","Muslim-Vaishya-Brahmin"],
-        [287,"Payagpur","Bahraich","Purvanchal","GEN","Rural","Brahmin-Thakur-Kurmi"],
-        [288,"Kaiserganj","Bahraich","Purvanchal","GEN","Rural","Muslim-Kurmi-Thakur"],
-        [289,"Bhinga","Shravasti","Purvanchal","GEN","Rural","Muslim-Kurmi-Brahmin"],
-        [290,"Shrawasti","Shravasti","Purvanchal","GEN","Rural","Brahmin-Kurmi-Muslim"],
-        [291,"Tulsipur","Balrampur","Purvanchal","GEN","Rural","Muslim-Thakur-Kurmi"],
-        [292,"Gainsari","Balrampur","Purvanchal","GEN","Rural","Muslim-Thakur-Yadav"],
-        [293,"Utraula","Balrampur","Purvanchal","GEN","Rural","Muslim-Kurmi-Brahmin"],
-        [294,"Balrampur","Balrampur","Purvanchal","SC","Semi-Urban","Jatav-Kurmi-Muslim"],
-        [295,"Mehnaun","Gonda","Purvanchal","GEN","Rural","Kurmi-Brahmin-Muslim"],
-        [296,"Gonda","Gonda","Purvanchal","GEN","Semi-Urban","Brahmin-Muslim-Vaishya"],
-        [297,"Katra Bazar","Gonda","Purvanchal","GEN","Rural","Brahmin-Thakur-Muslim"],
-        [298,"Colonelganj","Gonda","Purvanchal","GEN","Rural","Thakur-Brahmin-Yadav"],
-        [299,"Tarabganj","Gonda","Purvanchal","GEN","Rural","Thakur-Brahmin-Yadav"],
-        [300,"Mankapur","Gonda","Purvanchal","SC","Rural","Pasi-Brahmin-Kurmi"],
-        [301,"Gaura","Gonda","Purvanchal","GEN","Rural","Kurmi-Brahmin-Muslim"],
-        [302,"Shohratgarh","Siddharthnagar","Purvanchal","GEN","Rural","Kurmi-Muslim-Nishad"],
-        [303,"Kapilvastu","Siddharthnagar","Purvanchal","SC","Rural","Jatav-Kurmi-Muslim"],
-        [304,"Bansi","Siddharthnagar","Purvanchal","GEN","Rural","Thakur-Brahmin-Nishad"],
-        [305,"Itwa","Siddharthnagar","Purvanchal","GEN","Rural","Brahmin-Muslim-Kurmi"],
-        [306,"Domariyaganj","Siddharthnagar","Purvanchal","GEN","Rural","Muslim-Thakur-Dalit"],
-        [307,"Harraiya","Basti","Purvanchal","GEN","Rural","Thakur-Brahmin-Kurmi"],
-        [308,"Kaptanganj","Basti","Purvanchal","GEN","Rural","Kurmi-Brahmin-Yadav"],
-        [309,"Rudhauli","Basti","Purvanchal","GEN","Rural","Kurmi-Muslim-Brahmin"],
-        [310,"Basti Sadar","Basti","Purvanchal","GEN","Semi-Urban","Kurmi-Vaishya-Muslim"],
-        [311,"Mahadewa","Basti","Purvanchal","SC","Rural","Jatav-Kurmi-Brahmin"],
-        [312,"Menhdawal","Sant Kabir Nagar","Purvanchal","GEN","Rural","Nishad-Muslim-Brahmin"],
-        [313,"Khalilabad","Sant Kabir Nagar","Purvanchal","GEN","Semi-Urban","Muslim-Nishad-Vaishya"],
-        [314,"Dhanghata","Sant Kabir Nagar","Purvanchal","SC","Rural","Jatav-Nishad-Sainthwar"],
-        [315,"Pharenda","Maharajganj","Purvanchal","GEN","Rural","Kurmi-Brahmin-Muslim"],
-        [316,"Nautanwa","Maharajganj","Purvanchal","GEN","Rural","Nishad-Thakur-Muslim"],
-        [317,"Siswa","Maharajganj","Purvanchal","GEN","Rural","Kurmi-Sainthwar-Brahmin"],
-        [318,"Maharajganj","Maharajganj","Purvanchal","SC","Semi-Urban","Jatav-Kurmi-Nishad"],
-        [319,"Paniyara","Maharajganj","Purvanchal","GEN","Rural","Nishad-Sainthwar-Brahmin"],
-        [320,"Caimpiyarganj","Gorakhpur","Purvanchal","GEN","Rural","Nishad-Thakur-Yadav"],
-        [321,"Pipraich","Gorakhpur","Purvanchal","GEN","Rural","Sainthwar-Nishad-Muslim"],
-        [322,"Gorakhpur Urban","Gorakhpur","Purvanchal","GEN","Urban","Kayastha-Vaishya-Brahmin"],
-        [323,"Gorakhpur Rural","Gorakhpur","Purvanchal","GEN","Semi-Urban","Nishad-Yadav-Muslim"],
-        [324,"Sahajanwa","Gorakhpur","Purvanchal","GEN","Rural","Thakur-Nishad-Brahmin"],
-        [325,"Khajani","Gorakhpur","Purvanchal","SC","Rural","Jatav-Brahmin-Nishad"],
-        [326,"Chauri-Chaura","Gorakhpur","Purvanchal","GEN","Rural","Nishad-Sainthwar-Yadav"],
-        [327,"Bansgaon","Gorakhpur","Purvanchal","SC","Rural","Jatav-Brahmin-Thakur"],
-        [328,"Chillupar","Gorakhpur","Purvanchal","GEN","Rural","Brahmin-Thakur-Nishad"],
-        [329,"Khadda","Kushinagar","Purvanchal","GEN","Rural","Nishad-Sainthwar-Muslim"],
-        [330,"Padrauna","Kushinagar","Purvanchal","GEN","Semi-Urban","Sainthwar-Muslim-Vaishya"],
-        [331,"Tamkuhi Raj","Kushinagar","Purvanchal","GEN","Rural","Bhumihar-Muslim-Nishad"],
-        [332,"Fazilnagar","Kushinagar","Purvanchal","GEN","Rural","Sainthwar-Muslim-Brahmin"],
-        [333,"Kushinagar","Kushinagar","Purvanchal","GEN","Semi-Urban","Sainthwar-Brahmin-Muslim"],
-        [334,"Hata","Kushinagar","Purvanchal","GEN","Rural","Sainthwar-Brahmin-Yadav"],
-        [335,"Ramkola","Kushinagar","Purvanchal","SC","Rural","Jatav-Sainthwar-Nishad"],
-        [336,"Rudrapur","Deoria","Purvanchal","GEN","Rural","Nishad-Brahmin-Sainthwar"],
-        [337,"Deoria","Deoria","Purvanchal","GEN","Semi-Urban","Brahmin-Vaishya-Sainthwar"],
-        [338,"Pathardeva","Deoria","Purvanchal","GEN","Rural","Sainthwar-Brahmin-Muslim"],
-        [339,"Rampur Karkhana","Deoria","Purvanchal","GEN","Rural","Muslim-Sainthwar-Yadav"],
-        [340,"Bhatpar Rani","Deoria","Purvanchal","GEN","Rural","Yadav-Bhumihar-Rajbhar"],
-        [341,"Salempur","Deoria","Purvanchal","SC","Rural","Jatav-Brahmin-Rajbhar"],
-        [342,"Barhaj","Deoria","Purvanchal","GEN","Rural","Brahmin-Thakur-Nishad"],
-        [343,"Atraulia","Azamgarh","Purvanchal","GEN","Rural","Yadav-Nishad-Rajbhar"],
-        [344,"Gopalpur","Azamgarh","Purvanchal","GEN","Rural","Yadav-Muslim-Bhumihar"],
-        [345,"Sagri","Azamgarh","Purvanchal","GEN","Rural","Yadav-Patel-Dalit"],
-        [346,"Mubarakpur","Azamgarh","Purvanchal","GEN","Semi-Urban","Muslim-Yadav-Dalit"],
-        [347,"Azamgarh","Azamgarh","Purvanchal","GEN","Semi-Urban","Yadav-Muslim-Vaishya"],
-        [348,"Nizamabad","Azamgarh","Purvanchal","GEN","Rural","Yadav-Muslim-Dalit"],
-        [349,"Phoolpur Pawai","Azamgarh","Purvanchal","GEN","Rural","Yadav-Muslim-Rajbhar"],
-        [350,"Didarganj","Azamgarh","Purvanchal","GEN","Rural","Yadav-Rajbhar-Muslim"],
-        [351,"Lalganj","Azamgarh","Purvanchal","SC","Rural","Jatav-Yadav-Bhumihar"],
-        [352,"Mehnagar","Azamgarh","Purvanchal","SC","Rural","Jatav-Yadav-Rajbhar"],
-        [353,"Madhuban","Mau","Purvanchal","GEN","Rural","Rajbhar-Chauhan-Yadav"],
-        [354,"Ghosi","Mau","Purvanchal","GEN","Rural","Bhumihar-Rajbhar-Muslim"],
-        [355,"Muhammadabad-Gohna","Mau","Purvanchal","SC","Rural","Jatav-Muslim-Rajbhar"],
-        [356,"Mau","Mau","Purvanchal","GEN","Semi-Urban","Muslim-Rajbhar-Vaishya"],
-        [357,"Belthara Road","Ballia","Purvanchal","SC","Rural","Jatav-Rajbhar-Yadav"],
-        [358,"Rasara","Ballia","Purvanchal","GEN","Rural","Rajbhar-Dalit-Thakur"],
-        [359,"Sikanderpur","Ballia","Purvanchal","GEN","Rural","Yadav-Rajbhar-Brahmin"],
-        [360,"Phephana","Ballia","Purvanchal","GEN","Rural","Bhumihar-Yadav-Rajbhar"],
-        [361,"Ballia Nagar","Ballia","Purvanchal","GEN","Semi-Urban","Brahmin-Vaishya-Yadav"],
-        [362,"Bansdih","Ballia","Purvanchal","GEN","Rural","Rajbhar-Thakur-Yadav"],
-        [363,"Bairia","Ballia","Purvanchal","GEN","Rural","Thakur-Brahmin-Yadav"],
-        [364,"Badlapur","Jaunpur","Purvanchal","GEN","Rural","Brahmin-Thakur-Yadav"],
-        [365,"Shahganj","Jaunpur","Purvanchal","GEN","Rural","Yadav-Muslim-Nishad"],
-        [366,"Jaunpur","Jaunpur","Purvanchal","GEN","Semi-Urban","Muslim-Vaishya-Kayastha"],
-        [367,"Malhani","Jaunpur","Purvanchal","GEN","Rural","Yadav-Thakur-Dalit"],
-        [368,"Mungra Badshahpur","Jaunpur","Purvanchal","GEN","Rural","Patel-Brahmin-Yadav"],
-        [369,"Machhlishahr","Jaunpur","Purvanchal","SC","Rural","Jatav-Yadav-Patel"],
-        [370,"Mariyahu","Jaunpur","Purvanchal","GEN","Rural","Patel-Brahmin-Yadav"],
-        [371,"Zafrabad","Jaunpur","Purvanchal","GEN","Rural","Rajbhar-Thakur-Yadav"],
-        [372,"Kerakat","Jaunpur","Purvanchal","SC","Rural","Jatav-Yadav-Rajbhar"],
-        [373,"Jakhanian","Ghazipur","Purvanchal","SC","Rural","Jatav-Rajbhar-Yadav"],
-        [374,"Saidpur","Ghazipur","Purvanchal","SC","Rural","Jatav-Yadav-Nishad"],
-        [375,"Ghazipur","Ghazipur","Purvanchal","GEN","Semi-Urban","Yadav-Kushwaha-Vaishya"],
-        [376,"Jangipur","Ghazipur","Purvanchal","GEN","Rural","Yadav-Kushwaha-Bind"],
-        [377,"Zahoorabad","Ghazipur","Purvanchal","GEN","Rural","Rajbhar-Yadav-Bhumihar"],
-        [378,"Mohammadabad","Ghazipur","Purvanchal","GEN","Rural","Bhumihar-Muslim-Yadav"],
-        [379,"Zamania","Ghazipur","Purvanchal","GEN","Rural","Yadav-Kushwaha-Thakur"],
-        [380,"Mughalsarai","Chandauli","Purvanchal","GEN","Semi-Urban","Vaishya-Muslim-Yadav"],
-        [381,"Sakaldiha","Chandauli","Purvanchal","GEN","Rural","Yadav-Rajbhar-Thakur"],
-        [382,"Saiyadraja","Chandauli","Purvanchal","GEN","Rural","Thakur-Yadav-Bind"],
-        [383,"Chakia","Chandauli","Purvanchal","SC","Rural","Jatav-Kharwar-Yadav"],
-        [384,"Pindra","Varanasi","Purvanchal","GEN","Rural","Patel-Brahmin-Bhumihar"],
-        [385,"Ajagara","Varanasi","Purvanchal","SC","Rural","Jatav-Rajbhar-Patel"],
-        [386,"Shivpur","Varanasi","Purvanchal","GEN","Semi-Urban","Rajbhar-Patel-Yadav"],
-        [387,"Rohaniya","Varanasi","Purvanchal","GEN","Semi-Urban","Patel-Bhumihar-Maurya"],
-        [388,"Varanasi North","Varanasi","Purvanchal","GEN","Urban","Vaishya-Muslim-Brahmin"],
-        [389,"Varanasi South","Varanasi","Purvanchal","GEN","Urban","Brahmin-Vaishya-Muslim"],
-        [390,"Varanasi Cantt","Varanasi","Purvanchal","GEN","Urban","Brahmin-Vaishya-Kayastha"],
-        [391,"Sevapuri","Varanasi","Purvanchal","GEN","Rural","Patel-Bhumihar-Brahmin"],
-        [392,"Bhadohi","Bhadohi","Purvanchal","GEN","Semi-Urban","Muslim-Bind-Brahmin"],
-        [393,"Gyanpur","Bhadohi","Purvanchal","GEN","Rural","Brahmin-Bind-Yadav"],
-        [394,"Aurai","Bhadohi","Purvanchal","SC","Rural","Jatav-Bind-Brahmin"],
-        [395,"Chhanbey","Mirzapur","Purvanchal","SC","Rural","Kol-Jatav-Patel"],
-        [396,"Mirzapur","Mirzapur","Purvanchal","GEN","Semi-Urban","Vaishya-Bind-Muslim"],
-        [397,"Majhawan","Mirzapur","Purvanchal","GEN","Rural","Bind-Brahmin-Patel"],
-        [398,"Chunar","Mirzapur","Purvanchal","GEN","Rural","Patel-Thakur-Dalit"],
-        [399,"Marihan","Mirzapur","Purvanchal","GEN","Rural","Patel-Kol-Brahmin"],
-        [400,"Ghorawal","Sonbhadra","Purvanchal","GEN","Rural","Patel-Gond-Brahmin"],
-        [401,"Robertsganj","Sonbhadra","Purvanchal","GEN","Semi-Urban","Dalit-Vaishya-Patel"],
-        [402,"Obra","Sonbhadra","Purvanchal","ST","Semi-Urban","Gond-Kharwar-Vaishya"],
-        [403,"Duddhi","Sonbhadra","Purvanchal","ST","Rural","Gond-Kharwar-Chero"]
-      ];
-
-      /* =========================================================================
-       * 2. ALLIANCE METADATA & DETERMINISTIC BASELINE GENERATOR
+       * 1. ALLIANCE DEFINITIONS (100% MATCHED WITH .github/workflows/up-live-poll.yml)
        * ========================================================================= */
       const ALLIANCES = [
         {
           key: "NDA",
-          label: "NDA",
-          subtitle: "BJP + RLD + AD(S) + SBSP + NISHAD",
+          label: "NDA (BJP+RLD+SBSP+AD)",
+          shortLabel: "NDA",
           color: "#f97316",
           badgeCls: "bg-orange-50 text-orange-700 border-orange-200",
-          topBorder: "border-t-orange-500"
+          borderTop: "border-t-[#f97316]"
         },
         {
-          key: "SP",
-          label: "SP+",
-          subtitle: "SP + INC + Allies",
+          key: "SP+",
+          label: "SP+ (SP+INC)",
+          shortLabel: "SP+",
           color: "#ef4444",
           badgeCls: "bg-red-50 text-red-700 border-red-200",
-          topBorder: "border-t-red-500"
+          borderTop: "border-t-[#ef4444]"
         },
         {
           key: "BSP",
           label: "BSP",
-          subtitle: "Bahujan Samaj Party",
+          shortLabel: "BSP",
           color: "#2563eb",
           badgeCls: "bg-blue-50 text-blue-700 border-blue-200",
-          topBorder: "border-t-blue-600"
+          borderTop: "border-t-[#2563eb]"
         },
         {
-          key: "ASP",
+          key: "ASP + AIMIM",
           label: "ASP (KR) + AIMIM",
-          subtitle: "Azad Samaj Party + AIMIM",
-          color: "#0d9488",
-          badgeCls: "bg-teal-50 text-teal-700 border-teal-200",
-          topBorder: "border-t-teal-600"
+          shortLabel: "ASP+AIMIM",
+          color: "#16a34a",
+          badgeCls: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          borderTop: "border-t-[#16a34a]"
         },
         {
-          key: "OTH",
+          key: "Others / IND",
           label: "Others / IND",
-          subtitle: "Jansatta Dal Loktantrik & IND",
-          color: "#7c3aed",
-          badgeCls: "bg-purple-50 text-purple-700 border-purple-200",
-          topBorder: "border-t-purple-600"
+          shortLabel: "Others / IND",
+          color: "#64748b",
+          badgeCls: "bg-slate-100 text-slate-700 border-slate-300",
+          borderTop: "border-t-[#64748b]"
         }
       ];
 
-      function seededRandom(seed) {
+      /* =========================================================================
+       * 2. 75 UP DISTRICTS OFFLINE FALLBACK GENERATOR (EXACT 403 SEATS)
+       * Mirrors the exact district seat counts, regions, categories & keys in
+       * .github/workflows/up-live-poll.yml when offline/local preview is used.
+       * ========================================================================= */
+      const DISTRICTS_75 = [
+        // West UP & Rohilkhand (136)
+        ["Saharanpur", "West UP & Rohilkhand", 7, [41.5, 40.0, 11.5, 5.5, 1.5]],
+        ["Shamli", "West UP & Rohilkhand", 3, [44.0, 42.5, 8.5, 3.5, 1.5]],
+        ["Muzaffarnagar", "West UP & Rohilkhand", 6, [44.5, 42.0, 8.0, 4.0, 1.5]],
+        ["Bijnor", "West UP & Rohilkhand", 8, [40.5, 39.5, 12.5, 6.0, 1.5]],
+        ["Moradabad", "West UP & Rohilkhand", 6, [38.0, 45.0, 10.0, 5.5, 1.5]],
+        ["Sambhal", "West UP & Rohilkhand", 4, [36.5, 47.0, 9.5, 5.5, 1.5]],
+        ["Rampur", "West UP & Rohilkhand", 5, [39.0, 45.5, 9.0, 5.0, 1.5]],
+        ["Amroha", "West UP & Rohilkhand", 4, [41.0, 41.5, 11.5, 4.5, 1.5]],
+        ["Meerut", "West UP & Rohilkhand", 7, [45.0, 39.0, 10.5, 4.0, 1.5]],
+        ["Baghpat", "West UP & Rohilkhand", 3, [47.5, 38.5, 9.5, 3.0, 1.5]],
+        ["Ghaziabad", "West UP & Rohilkhand", 5, [51.0, 33.5, 10.0, 3.5, 2.0]],
+        ["Hapur", "West UP & Rohilkhand", 3, [45.5, 38.0, 11.5, 3.5, 1.5]],
+        ["Gautam Buddha Nagar", "West UP & Rohilkhand", 3, [53.0, 31.5, 10.5, 3.0, 2.0]],
+        ["Bulandshahr", "West UP & Rohilkhand", 7, [48.5, 34.5, 12.0, 3.5, 1.5]],
+        ["Aligarh", "West UP & Rohilkhand", 7, [47.0, 36.5, 11.5, 3.5, 1.5]],
+        ["Hathras", "West UP & Rohilkhand", 3, [49.0, 34.0, 12.5, 3.0, 1.5]],
+        ["Mathura", "West UP & Rohilkhand", 5, [51.5, 32.0, 12.0, 2.5, 2.0]],
+        ["Agra", "West UP & Rohilkhand", 9, [49.5, 32.5, 13.5, 3.0, 1.5]],
+        ["Firozabad", "West UP & Rohilkhand", 5, [43.5, 42.5, 10.0, 2.5, 1.5]],
+        ["Kasganj", "West UP & Rohilkhand", 3, [45.0, 40.0, 11.0, 2.5, 1.5]],
+        ["Etah", "West UP & Rohilkhand", 4, [44.5, 41.0, 10.5, 2.5, 1.5]],
+        ["Mainpuri", "West UP & Rohilkhand", 4, [37.0, 50.5, 9.0, 2.0, 1.5]],
+        ["Budaun", "West UP & Rohilkhand", 6, [42.0, 43.0, 11.0, 2.5, 1.5]],
+        ["Bareilly", "West UP & Rohilkhand", 9, [46.0, 39.5, 10.0, 3.0, 1.5]],
+        ["Pilibhit", "West UP & Rohilkhand", 4, [48.0, 37.5, 10.5, 2.5, 1.5]],
+        ["Shahjahanpur", "West UP & Rohilkhand", 6, [46.5, 38.5, 11.0, 2.5, 1.5]],
+        // Awadh & Central UP (107)
+        ["Lakhimpur Kheri", "Awadh & Central UP", 8, [46.5, 38.5, 11.0, 2.5, 1.5]],
+        ["Sitapur", "Awadh & Central UP", 9, [44.0, 40.0, 12.0, 2.5, 1.5]],
+        ["Hardoi", "Awadh & Central UP", 8, [45.5, 39.5, 11.5, 2.0, 1.5]],
+        ["Unnao", "Awadh & Central UP", 6, [46.5, 38.5, 11.0, 2.5, 1.5]],
+        ["Lucknow", "Awadh & Central UP", 9, [49.0, 37.5, 9.5, 2.5, 1.5]],
+        ["Raebareli", "Awadh & Central UP", 6, [38.5, 47.5, 10.0, 2.5, 1.5]],
+        ["Amethi", "Awadh & Central UP", 4, [41.5, 45.0, 9.5, 2.5, 1.5]],
+        ["Sultanpur", "Awadh & Central UP", 5, [42.5, 43.0, 10.5, 2.5, 1.5]],
+        ["Farrukhabad", "Awadh & Central UP", 4, [45.0, 40.5, 10.5, 2.5, 1.5]],
+        ["Kannauj", "Awadh & Central UP", 3, [41.5, 45.0, 10.0, 2.0, 1.5]],
+        ["Etawah", "Awadh & Central UP", 3, [38.0, 49.0, 9.5, 2.0, 1.5]],
+        ["Auraiya", "Awadh & Central UP", 3, [43.0, 42.5, 11.0, 2.0, 1.5]],
+        ["Kanpur Dehat", "Awadh & Central UP", 4, [45.5, 40.0, 11.0, 2.0, 1.5]],
+        ["Kanpur Nagar", "Awadh & Central UP", 10, [47.5, 39.0, 9.5, 2.5, 1.5]],
+        ["Barabanki", "Awadh & Central UP", 6, [41.0, 44.5, 10.5, 2.5, 1.5]],
+        ["Ayodhya", "Awadh & Central UP", 5, [44.5, 42.0, 10.0, 2.0, 1.5]],
+        ["Ambedkar Nagar", "Awadh & Central UP", 5, [37.5, 46.5, 12.5, 2.0, 1.5]],
+        ["Bahraich", "Awadh & Central UP", 7, [44.0, 41.5, 10.0, 3.0, 1.5]],
+        ["Shravasti", "Awadh & Central UP", 2, [42.5, 43.0, 10.5, 2.5, 1.5]],
+        // Bundelkhand (19)
+        ["Jalaun", "Bundelkhand", 3, [44.5, 39.5, 12.5, 2.0, 1.5]],
+        ["Jhansi", "Bundelkhand", 4, [48.0, 36.5, 11.5, 2.0, 2.0]],
+        ["Lalitpur", "Bundelkhand", 2, [49.5, 35.0, 12.0, 1.5, 2.0]],
+        ["Hamirpur", "Bundelkhand", 2, [46.0, 39.0, 11.5, 2.0, 1.5]],
+        ["Mahoba", "Bundelkhand", 2, [46.5, 38.0, 12.0, 2.0, 1.5]],
+        ["Banda", "Bundelkhand", 4, [43.5, 40.5, 12.5, 2.0, 1.5]],
+        ["Chitrakoot", "Bundelkhand", 2, [43.0, 41.5, 12.0, 2.0, 1.5]],
+        // Purvanchal (141)
+        ["Balrampur", "Purvanchal", 4, [43.5, 41.5, 10.5, 3.0, 1.5]],
+        ["Gonda", "Purvanchal", 7, [46.5, 39.5, 10.0, 2.5, 1.5]],
+        ["Siddharthnagar", "Purvanchal", 5, [43.0, 42.0, 10.5, 3.0, 1.5]],
+        ["Basti", "Purvanchal", 5, [42.0, 43.0, 11.5, 2.0, 1.5]],
+        ["Sant Kabir Nagar", "Purvanchal", 3, [41.5, 43.0, 12.0, 2.0, 1.5]],
+        ["Maharajganj", "Purvanchal", 5, [45.0, 40.5, 11.0, 2.0, 1.5]],
+        ["Gorakhpur", "Purvanchal", 9, [50.5, 36.0, 10.0, 2.0, 1.5]],
+        ["Kushinagar", "Purvanchal", 7, [46.5, 39.5, 10.5, 2.0, 1.5]],
+        ["Deoria", "Purvanchal", 7, [46.0, 40.0, 10.5, 2.0, 1.5]],
+        ["Azamgarh", "Purvanchal", 10, [34.5, 48.0, 13.5, 2.5, 1.5]],
+        ["Mau", "Purvanchal", 4, [39.5, 44.5, 12.5, 2.0, 1.5]],
+        ["Ballia", "Purvanchal", 7, [41.5, 44.0, 11.0, 2.0, 1.5]],
+        ["Jaunpur", "Purvanchal", 9, [41.0, 44.5, 11.0, 2.0, 1.5]],
+        ["Ghazipur", "Purvanchal", 7, [38.0, 47.0, 11.5, 2.0, 1.5]],
+        ["Chandauli", "Purvanchal", 4, [42.5, 43.0, 11.0, 2.0, 1.5]],
+        ["Varanasi", "Purvanchal", 8, [49.0, 38.0, 9.5, 2.0, 1.5]],
+        ["Bhadohi", "Purvanchal", 3, [42.0, 43.5, 11.0, 2.0, 1.5]],
+        ["Mirzapur", "Purvanchal", 5, [45.5, 40.0, 11.0, 2.0, 1.5]],
+        ["Sonbhadra", "Purvanchal", 4, [45.0, 40.5, 11.0, 2.0, 1.5]],
+        ["Pratapgarh", "Purvanchal", 7, [38.5, 40.0, 9.5, 2.0, 10.0]],
+        ["Kaushambi", "Purvanchal", 3, [40.5, 45.0, 11.0, 2.0, 1.5]],
+        ["Prayagraj", "Purvanchal", 12, [45.0, 40.5, 10.5, 2.5, 1.5]],
+        ["Fatehpur", "Purvanchal", 6, [43.5, 42.0, 11.0, 2.0, 1.5]]
+      ];
+
+      function seededRng(seed) {
+        let s = seed >>> 0;
         return function () {
-          let t = (seed += 0x6d2b79f5);
-          t = Math.imul(t ^ (t >>> 15), t | 1);
-          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
         };
       }
 
-      function createStandalone403Dataset() {
-        const rand = seededRandom(2027403);
+      function normalizeSeat(seat) {
+        const nda = Number(seat.nda) || 0;
+        const sp = Number(seat.sp) || 0;
+        const bsp = Number(seat.bsp) || 0;
+        const asp = Number(seat.asp_aimim) || 0;
+        const oth = Number(seat.oth) || 0;
 
-        // Specific pocket seats led by BSP (5), ASP (KR)+AIMIM (5), and Others/JDL (2: Babaganj & Kunda)
-        const bspLeaders = new Set([17, 21, 122, 358, 401]); // Najibabad, Nehtaur (SC), Faridpur (SC), Rasara, Robertsganj
-        const aspLeaders = new Set([18, 22, 29, 33, 346]);   // Nagina (SC), Bijnor, Kundarki, Sambhal, Mubarakpur
-        const othLeaders = new Set([245, 246]);              // Babaganj (SC), Kunda (Jansatta Dal Loktantrik)
+        const ranked = [
+          ["NDA", nda],
+          ["SP+", sp],
+          ["BSP", bsp],
+          ["ASP + AIMIM", asp],
+          ["Others / IND", oth]
+        ].sort((a, b) => b[1] - a[1]);
 
-        const remainingIds = UP_403_MASTER
-          .map(r => r[0])
-          .filter(id => !bspLeaders.has(id) && !aspLeaders.has(id) && !othLeaders.has(id));
+        const leader = ranked[0][0];
+        const margin = Number((ranked[0][1] - ranked[1][1]).toFixed(1));
+        const win_prob = Number(Math.min(98.5, Math.max(50.5, 50.0 + margin * 3.4)).toFixed(1));
 
-        // Rank remaining 391 seats so top 226 lean NDA and 165 lean SP+ (226 + 165 + 5 + 5 + 2 = 403 exact)
-        const scored = remainingIds.map(id => {
-          const [, , district, region, , areaType] = UP_403_MASTER[id - 1];
-          let score = (rand() - 0.5) * 1.25;
-          if (areaType === "Urban") score += 0.65;
-          if (region === "Bundelkhand") score += 0.48;
-          if (["Gorakhpur", "Varanasi", "Lucknow", "Gautam Buddha Nagar", "Ghaziabad", "Agra", "Mathura", "Ayodhya", "Kanpur Nagar", "Jhansi"].includes(district)) {
-            score += 0.55;
-          }
-          if (["Mainpuri", "Etawah", "Kannauj", "Azamgarh", "Ghazipur", "Ambedkar Nagar", "Kaushambi", "Jaunpur", "Rampur", "Firozabad", "Budaun"].includes(district)) {
-            score -= 0.72;
-          }
-          return { id, score };
-        });
-
-        scored.sort((a, b) => b.score - a.score);
-        const ndaSet = new Set(scored.slice(0, 226).map(x => x.id));
-
-        return UP_403_MASTER.map(row => {
-          const [id, name, district, region, category, areaType, socialProfile] = row;
-
-          let nda = 41.8 + (rand() - 0.5) * 4.6;
-          let sp  = 38.2 + (rand() - 0.5) * 4.6;
-          let bsp = 7.3  + (rand() - 0.5) * 2.2;
-          let asp = 5.4  + (rand() - 0.5) * 1.8;
-          let oth = 5.0  + (rand() - 0.5) * 1.6;
-
-          if (areaType === "Urban") {
-            nda += 4.2;
-            bsp -= 1.6;
-          }
-          if (region === "West UP & Rohilkhand") {
-            asp += 2.0;
-            bsp += 0.8;
-          }
-
-          if (bspLeaders.has(id)) {
-            bsp = 36.4 + rand() * 2.1;
-            nda = 28.2;
-            sp  = 26.8;
-            asp = 5.1;
-            oth = 3.5;
-          } else if (aspLeaders.has(id)) {
-            asp = 37.8 + rand() * 2.3;
-            sp  = 32.5;
-            nda = 21.4;
-            bsp = 5.3;
-            oth = 3.0;
-          } else if (othLeaders.has(id)) {
-            oth = 47.4 + rand() * 2.8;
-            sp  = 23.8;
-            nda = 20.9;
-            bsp = 5.0;
-            asp = 2.9;
-          } else if (ndaSet.has(id)) {
-            const marginGap = (id % 9 === 0) ? (0.7 + rand() * 1.6) : (3.0 + rand() * 7.0);
-            nda = 43.4 + rand() * 3.6;
-            sp  = nda - marginGap;
-          } else {
-            const marginGap = (id % 9 === 4) ? (0.7 + rand() * 1.6) : (2.9 + rand() * 6.6);
-            sp  = 42.5 + rand() * 3.6;
-            nda = sp - marginGap;
-          }
-
-          const total = nda + sp + bsp + asp + oth;
-          const shares = {
-            NDA: Number(((nda / total) * 100).toFixed(1)),
-            SP:  Number(((sp  / total) * 100).toFixed(1)),
-            BSP: Number(((bsp / total) * 100).toFixed(1)),
-            ASP: Number(((asp / total) * 100).toFixed(1)),
-            OTH: 0
-          };
-          shares.OTH = Number((100 - (shares.NDA + shares.SP + shares.BSP + shares.ASP)).toFixed(1));
-
-          return finalizeSeatMetrics({
-            id,
-            name,
-            district,
-            region,
-            category,
-            areaType,
-            socialProfile,
-            shares
-          });
-        });
+        return {
+          id: Number(seat.id),
+          name: String(seat.name),
+          district: String(seat.district),
+          region: String(seat.region),
+          category: String(seat.category || "GEN"),
+          area_type: String(seat.area_type || "Rural"),
+          nda: Number(nda.toFixed(1)),
+          sp: Number(sp.toFixed(1)),
+          bsp: Number(bsp.toFixed(1)),
+          asp_aimim: Number(asp.toFixed(1)),
+          oth: Number(oth.toFixed(1)),
+          x_idx: Number((Number(seat.x_idx) || 60.0).toFixed(1)),
+          ground_idx: Number((Number(seat.ground_idx) || 61.0).toFixed(1)),
+          leader,
+          margin,
+          win_prob
+        };
       }
 
-      function finalizeSeatMetrics(seat) {
-        const sorted = Object.entries(seat.shares).sort((a, b) => b[1] - a[1]);
-        seat.leader = sorted[0][0];
-        seat.runnerUp = sorted[1][0];
-        seat.margin = Number((sorted[0][1] - sorted[1][1]).toFixed(1));
-        const prob = 100 / (1 + Math.exp(-0.55 * seat.margin));
-        seat.winProb = Number(Math.min(99.2, Math.max(50.5, prob)).toFixed(1));
-        return seat;
+      function buildOfflinePayload() {
+        const seats = [];
+        let acNo = 1;
+        let scAssigned = 0;
+        let stAssigned = 0;
+
+        for (const [dist, region, count, base] of DISTRICTS_75) {
+          for (let idx = 0; idx < count; idx++) {
+            const rng = seededRng(acNo * 7919);
+            let cat = "GEN";
+            if (dist === "Sonbhadra" && (idx === 2 || idx === 3) && stAssigned < 2) {
+              cat = "ST";
+              stAssigned++;
+            } else if (acNo % 5 === 0 && scAssigned < 84) {
+              cat = "SC";
+              scAssigned++;
+            }
+
+            const area = (idx === 0 && count >= 6) ? "Urban" : ((idx === 1 && count >= 4) ? "Semi-Urban" : "Rural");
+            let vals;
+            if (dist === "Pratapgarh" && (idx === 3 || idx === 4)) {
+              // Kunda & Babaganj JDL local calibration
+              vals = [26.0, 27.5, 6.5, 1.5, 38.5];
+            } else {
+              vals = [
+                Math.max(1.0, base[0] + (rng() * 9.6 - 4.8)),
+                Math.max(1.0, base[1] + (rng() * 9.6 - 4.8)),
+                Math.max(1.0, base[2] + (rng() * 9.6 - 4.8)),
+                Math.max(0.5, base[3] + (rng() * 9.6 - 4.8)),
+                Math.max(0.5, base[4] + (rng() * 1.4 - 0.6))
+              ];
+            }
+
+            const total = vals.reduce((a, b) => a + b, 0);
+            const shares = vals.map(v => Number(((v * 100) / total).toFixed(1)));
+            shares[0] = Number((100.0 - (shares[1] + shares[2] + shares[3] + shares[4])).toFixed(1));
+
+            seats.push(normalizeSeat({
+              id: acNo,
+              name: idx === 0 ? `${dist} Sadar` : `${dist} Constituency ${idx + 1}`,
+              district: dist,
+              region,
+              category: cat,
+              area_type: area,
+              nda: shares[0],
+              sp: shares[1],
+              bsp: shares[2],
+              asp_aimim: shares[3],
+              oth: shares[4],
+              x_idx: Number((46.0 + rng() * 28.0).toFixed(1)),
+              ground_idx: Number((48.0 + rng() * 28.0).toFixed(1))
+            }));
+            acNo++;
+          }
+        }
+
+        const now = new Date();
+        const history = [];
+        for (let i = 11; i >= 0; i--) {
+          const t = new Date(now.getTime() - i * 120000);
+          const wave = Math.round(Math.sin(i * 0.65) * 3);
+          const ndaS = 228 + wave;
+          const spS = 163 - wave;
+          const bspS = 5;
+          const aspS = 5;
+          const othS = 2;
+          const ndaP = Number((100 / (1 + Math.exp(-(ndaS - 202) / 14))).toFixed(1));
+          const spP = Number((100 / (1 + Math.exp(-(spS - 202) / 14))).toFixed(1));
+          history.push({
+            time: t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " IST",
+            nda_seats: ndaS,
+            sp_seats: spS,
+            bsp_seats: bspS,
+            asp_seats: aspS,
+            oth_seats: othS,
+            nda_prob: ndaP,
+            sp_prob: spP
+          });
+        }
+
+        return {
+          updated_at: now.toISOString(),
+          updated_display: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " IST",
+          tick_count: 1,
+          total_seats: 403,
+          majority_mark: 202,
+          engine: "Offline 403-Seat Baseline Engine",
+          telemetry: {
+            opinion_polls_weight: 35,
+            twitter_x_weight: 25,
+            ground_reports_weight: 25,
+            demographic_swing_weight: 15
+          },
+          sentiment_feed: [
+            {
+              time: "Live Baseline",
+              source: "SCORE Intelligence Poll",
+              tag: "#UP2027 · Statewide Poll Wave",
+              text: "SCORE Intelligence UP Opinion Poll (Nov 2026) places NDA at 43.4% and SP+ at 38.9% across 403 seats."
+            },
+            {
+              time: "2m ago",
+              source: "Twitter/X Telemetry",
+              tag: "#WestUP · Bijnor & Sambhal",
+              text: "High X discourse across West UP & Rohilkhand battlegrounds tracking Dalit-Muslim and Jat-OBC equations."
+            },
+            {
+              time: "4m ago",
+              source: "Ground Report",
+              tag: "#Purvanchal · Gorakhpur–Varanasi",
+              text: "Urban and semi-urban booths in eastern UP show steady organizational mobilization ahead of 2027."
+            },
+            {
+              time: "6m ago",
+              source: "Local Stronghold Index",
+              tag: "#Pratapgarh · Kunda & Babaganj",
+              text: "Others / IND bloc holds strong local lead in Pratapgarh pockets alongside BSP & ASP+AIMIM clusters."
+            }
+          ],
+          history,
+          seats
+        };
       }
 
       /* =========================================================================
-       * 3. APPLICATION STATE
+       * 3. APPLICATION STATE & BOTTOM-UP 403-SEAT RECONCILIATION
        * ========================================================================= */
-      let constituencies = createStandalone403Dataset();
-      let refreshIntervalSec = 120; // 2-Min default
+      let state = {
+        isLiveJson: false,
+        sourcePath: "Offline Baseline",
+        updatedDisplay: "Initializing...",
+        tickCount: 1,
+        engine: "Multi-Factor Signal Model",
+        telemetry: {
+          opinion_polls_weight: 35,
+          twitter_x_weight: 25,
+          ground_reports_weight: 25,
+          demographic_swing_weight: 15
+        },
+        sentimentFeed: [],
+        history: [],
+        seats: [],
+        prevProbs: { "NDA": null, "SP+": null, "BSP": null, "ASP + AIMIM": null, "Others / IND": null },
+        reconciled: {
+          totalSeats: 403,
+          seats: { "NDA": 0, "SP+": 0, "BSP": 0, "ASP + AIMIM": 0, "Others / IND": 0 },
+          voteShare: { "NDA": 0, "SP+": 0, "BSP": 0, "ASP + AIMIM": 0, "Others / IND": 0 },
+          winProb: { "NDA": 0, "SP+": 0, "BSP": 0, "ASP + AIMIM": 0, "Others / IND": 0 },
+          regions: { "West UP & Rohilkhand": 0, "Awadh & Central UP": 0, "Bundelkhand": 0, "Purvanchal": 0 },
+          categories: { GEN: 0, SC: 0, ST: 0 },
+          areas: { Urban: 0, "Semi-Urban": 0, Rural: 0 }
+        }
+      };
+
+      let refreshIntervalSec = 120; // 2 Min Live default
       let countdownSec = 120;
-      let chartMetric = "prob";     // "prob" | "seats"
-      let chartScaleMode = "auto";  // "auto" | "full"
+      let chartMode = "prob";       // "prob" | "seats"
+      let chartZoom = "auto";       // "auto" | "full"
       let activeDemoTab = "caste";
 
-      let factorTelemetry = [
-        { key: "polls", title: "Published Opinion Polls", weight: "35%", score: 67.4, delta: "+0.3%", note: "SCORE Intelligence UP Poll (Nov 2026) & Vote Vibe State Vibe Tracker 1 (Aug 2026)" },
-        { key: "twitter", title: "X / Twitter Trend Momentum", weight: "25%", score: 63.8, delta: "+0.4%", note: "Constituency-tagged X discourse velocity, youth employment & alliance campaign hashtags" },
-        { key: "ground", title: "Ground Constituency Reports", weight: "25%", score: 65.5, delta: "-0.1%", note: "403-seat local reporter dispatches, booth mobilization & candidate anti-incumbency" },
-        { key: "demographics", title: "Caste / Religion / Urban-Rural Weights", weight: "15%", score: 67.2, delta: "+0.1%", note: "Non-Yadav OBC, PDA consolidation, Dalit & Urban/Semi-Urban/Rural turnout curves" }
-      ];
-
-      let sentimentFeed = [
-        { time: "Just now", tag: "Opinion Poll", region: "Statewide (403)", pill: "NDA 43.4% · SP+ 38.9%", pillCls: "bg-orange-50 text-orange-700 border-orange-200", text: "SCORE Intelligence UP Opinion Poll (Nov 2026) projects NDA leading with 43.4% vote share ahead of SP+ at 38.9%, BSP at 7.2%, and ASP+AIMIM at 5.4%." },
-        { time: "2m ago", tag: "X Sentiment", region: "West UP & Rohilkhand", pill: "ASP+AIMIM +0.4%", pillCls: "bg-teal-50 text-teal-700 border-teal-200", text: "Strong X discussion across Bijnor, Nagina, Sambhal, and Kundarki around Dalit-Muslim outreach and sugarcane SAP announcements." },
-        { time: "4m ago", tag: "Ground Report", region: "Purvanchal", pill: "NDA +0.2%", pillCls: "bg-orange-50 text-orange-700 border-orange-200", text: "Urban & semi-urban booths in Varanasi, Gorakhpur, and Deoria show steady NDA organizational mobilization." },
-        { time: "6m ago", tag: "X Sentiment", region: "Azamgarh & Jaunpur", pill: "SP+ +0.3%", pillCls: "bg-red-50 text-red-700 border-red-200", text: "PDA social media clusters trend across Azamgarh, Ghazipur, and Jaunpur focusing on recruitment exams and rural agrarian costs." },
-        { time: "8m ago", tag: "Ground Report", region: "Pratapgarh · Awadh", pill: "Others / JDL Hold", pillCls: "bg-purple-50 text-purple-700 border-purple-200", text: "Jansatta Dal Loktantrik maintains strong local lead indicators in Kunda (#246) and Babaganj (#245)." }
-      ];
-
-      let tableFilters = {
+      let filters = {
         region: "ALL",
         category: "ALL",
-        areaType: "ALL",
+        area_type: "ALL",
         leader: "ALL",
         search: ""
       };
-      let sortConfig = { key: "id", dir: "asc" };
+      let sortState = { key: "id", dir: "asc" };
       let currentPage = 1;
-      let pageSize = 50;
+      const pageSize = 50;
       let showAllRows = false;
 
-      /* =========================================================================
-       * 4. BOTTOM-UP 403-SEAT AGGREGATOR (GUARANTEES EXACT 403 SUM)
-       * ========================================================================= */
-      function computeBottomUpSummary() {
-        const seatCounts = { NDA: 0, SP: 0, BSP: 0, ASP: 0, OTH: 0 };
-        const voteSums   = { NDA: 0, SP: 0, BSP: 0, ASP: 0, OTH: 0 };
-        const regionCounts = {
-          "West UP & Rohilkhand": 0,
-          "Purvanchal": 0,
-          "Awadh & Central UP": 0,
-          "Bundelkhand": 0
-        };
-        const catCounts = { GEN: 0, SC: 0, ST: 0 };
-        const areaCounts = { Urban: 0, "Semi-Urban": 0, Rural: 0 };
+      function reconcileBottomUp(seatsArray, serverWinProb) {
+        const seats = { "NDA": 0, "SP+": 0, "BSP": 0, "ASP + AIMIM": 0, "Others / IND": 0 };
+        const voteSums = { "NDA": 0, "SP+": 0, "BSP": 0, "ASP + AIMIM": 0, "Others / IND": 0 };
+        const regions = { "West UP & Rohilkhand": 0, "Awadh & Central UP": 0, "Bundelkhand": 0, "Purvanchal": 0 };
+        const categories = { GEN: 0, SC: 0, ST: 0 };
+        const areas = { Urban: 0, "Semi-Urban": 0, Rural: 0 };
 
-        for (const c of constituencies) {
-          seatCounts[c.leader]++;
-          voteSums.NDA += c.shares.NDA;
-          voteSums.SP  += c.shares.SP;
-          voteSums.BSP += c.shares.BSP;
-          voteSums.ASP += c.shares.ASP;
-          voteSums.OTH += c.shares.OTH;
-          regionCounts[c.region]++;
-          catCounts[c.category]++;
-          areaCounts[c.areaType]++;
-        }
+        const normalized = seatsArray.map(s => {
+          const item = normalizeSeat(s);
+          seats[item.leader] = (seats[item.leader] || 0) + 1;
+          voteSums["NDA"] += item.nda;
+          voteSums["SP+"] += item.sp;
+          voteSums["BSP"] += item.bsp;
+          voteSums["ASP + AIMIM"] += item.asp_aimim;
+          voteSums["Others / IND"] += item.oth;
 
-        const totalSeats = seatCounts.NDA + seatCounts.SP + seatCounts.BSP + seatCounts.ASP + seatCounts.OTH;
-        const voteShares = {
-          NDA: Number((voteSums.NDA / 403).toFixed(1)),
-          SP:  Number((voteSums.SP  / 403).toFixed(1)),
-          BSP: Number((voteSums.BSP / 403).toFixed(1)),
-          ASP: Number((voteSums.ASP / 403).toFixed(1)),
-          OTH: Number((voteSums.OTH / 403).toFixed(1))
-        };
-
-        const winProbs = deriveWinProbabilities(seatCounts);
-
-        return { totalSeats, seatCounts, voteShares, winProbs, regionCounts, catCounts, areaCounts };
-      }
-
-      function deriveWinProbabilities(seatCounts) {
-        const diff = seatCounts.NDA - seatCounts.SP;
-        let rawNDA = 100 / (1 + Math.exp(-0.032 * diff));
-        rawNDA = Math.min(93.5, Math.max(6.5, rawNDA));
-        const minorPool = 3.6; // BSP 1.1%, ASP+AIMIM 1.5%, Others/Hung-House Kingmaker 1.0%
-        const majorPool = 100 - minorPool;
-        const ndaProb = Number(((rawNDA / 100) * majorPool).toFixed(1));
-        const spProb  = Number((majorPool - ndaProb).toFixed(1));
-        return {
-          NDA: ndaProb,
-          SP:  spProb,
-          BSP: 1.1,
-          ASP: 1.5,
-          OTH: 1.0
-        };
-      }
-
-      /* =========================================================================
-       * 5. TIMELINE HISTORY & INTERACTIVE SVG CHART
-       * ========================================================================= */
-      let timelineSeries = [];
-
-      function seedTimelineSeries() {
-        const current = computeBottomUpSummary();
-        const now = new Date();
-        const notes = [
-          "SCORE Intelligence Nov 2026 baseline",
-          "Vote Vibe Tracker 1 calibration",
-          "West UP & Rohilkhand booth sync",
-          "Purvanchal X sentiment tick",
-          "Awadh & Central UP ground pulse",
-          "Bundelkhand water & infra index",
-          "Lucknow–Kanpur urban sample",
-          "Azamgarh–Jaunpur PDA momentum",
-          "Bijnor–Sambhal ASP+AIMIM check",
-          "Pratapgarh JDL stronghold check",
-          "Gorakhpur–Varanasi rolling update",
-          "Agra–Mathura Braj sentiment tick",
-          "Statewide posterior reconciliation"
-        ];
-
-        const arr = [];
-        for (let i = 13; i >= 1; i--) {
-          const ts = new Date(now.getTime() - i * refreshIntervalSec * 1000);
-          const delta = Math.round(Math.sin(i * 0.65) * 3 + Math.cos(i * 0.45) * 2);
-          const ndaS = current.seatCounts.NDA + delta;
-          const spS  = current.seatCounts.SP - delta;
-          const bspS = current.seatCounts.BSP;
-          const aspS = current.seatCounts.ASP;
-          const othS = 403 - (ndaS + spS + bspS + aspS);
-          const seats = { NDA: ndaS, SP: spS, BSP: bspS, ASP: aspS, OTH: othS };
-
-          arr.push({
-            time: ts.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-            note: notes[(13 - i) % notes.length],
-            seats,
-            probs: deriveWinProbabilities(seats)
-          });
-        }
-
-        arr.push({
-          time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-          note: "Live Reconciled 403-Seat State",
-          seats: { ...current.seatCounts },
-          probs: { ...current.winProbs }
+          if (regions[item.region] !== undefined) regions[item.region]++;
+          if (categories[item.category] !== undefined) categories[item.category]++;
+          if (areas[item.area_type] !== undefined) areas[item.area_type]++;
+          return item;
         });
 
-        timelineSeries = arr;
+        const count = normalized.length || 403;
+        const voteShare = {
+          "NDA": Number((voteSums["NDA"] / count).toFixed(1)),
+          "SP+": Number((voteSums["SP+"] / count).toFixed(1)),
+          "BSP": Number((voteSums["BSP"] / count).toFixed(1)),
+          "ASP + AIMIM": Number((voteSums["ASP + AIMIM"] / count).toFixed(1)),
+          "Others / IND": Number((voteSums["Others / IND"] / count).toFixed(1))
+        };
+
+        // Compute majority win probability directly from reconciled bottom-up seat counts
+        const majProb = sCount => Number((100.0 / (1.0 + Math.exp(-(sCount - 202) / 14.0))).toFixed(1));
+        const winProb = {
+          "NDA": serverWinProb && typeof serverWinProb["NDA"] === "number" ? Number(serverWinProb["NDA"].toFixed(1)) : majProb(seats["NDA"]),
+          "SP+": serverWinProb && typeof serverWinProb["SP+"] === "number" ? Number(serverWinProb["SP+"].toFixed(1)) : majProb(seats["SP+"]),
+          "BSP": serverWinProb && typeof serverWinProb["BSP"] === "number" ? Number(serverWinProb["BSP"].toFixed(1)) : Number(Math.max(1.2, seats["BSP"] * 0.35).toFixed(1)),
+          "ASP + AIMIM": serverWinProb && typeof serverWinProb["ASP + AIMIM"] === "number" ? Number(serverWinProb["ASP + AIMIM"].toFixed(1)) : Number(Math.max(1.0, seats["ASP + AIMIM"] * 0.45).toFixed(1)),
+          "Others / IND": serverWinProb && typeof serverWinProb["Others / IND"] === "number" ? Number(serverWinProb["Others / IND"].toFixed(1)) : Number(Math.max(0.8, seats["Others / IND"] * 0.40).toFixed(1))
+        };
+
+        const totalSeats = seats["NDA"] + seats["SP+"] + seats["BSP"] + seats["ASP + AIMIM"] + seats["Others / IND"];
+
+        return {
+          normalizedSeats: normalized,
+          summary: { totalSeats, seats, voteShare, winProb, regions, categories, areas }
+        };
+      }
+
+      /* =========================================================================
+       * 4. ROOT JSON FETCHER (/data/up_403_live.json -> ./data/ -> ../data/ -> offline)
+       * ========================================================================= */
+      async function fetchLiveJsonWithFallback() {
+        const candidatePaths = [
+          "/data/up_403_live.json",
+          "./data/up_403_live.json",
+          "../data/up_403_live.json"
+        ];
+
+        for (const basePath of candidatePaths) {
+          try {
+            const url = `${basePath}?t=${Date.now()}`;
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) continue;
+
+            const data = await res.json();
+            if (data && Array.isArray(data.seats) && data.seats.length === 403) {
+              applyPayload(data, true, basePath);
+              return;
+            }
+          } catch (_) {
+            // Try next fallback path
+          }
+        }
+
+        // Offline fallback when JSON file cannot be reached
+        if (state.seats.length === 403) {
+          tickOfflineSimulation();
+        } else {
+          applyPayload(buildOfflinePayload(), false, "Offline 403-Seat Engine");
+        }
+      }
+
+      function applyPayload(data, isLive, sourceLabel) {
+        const prevProbsCopy = { ...state.reconciled.winProb };
+        const hasPrev = state.seats.length === 403;
+
+        const { normalizedSeats, summary } = reconcileBottomUp(
+          data.seats,
+          data.summary ? data.summary.win_prob : null
+        );
+
+        state.isLiveJson = isLive;
+        state.sourcePath = sourceLabel;
+        state.updatedDisplay = data.updated_display || new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " IST";
+        state.tickCount = Number(data.tick_count) || (state.tickCount + 1);
+        state.engine = data.engine || (isLive ? "Gemini 3.5 Flash-Lite Live" : "Offline 403-Seat Baseline Engine");
+        if (data.telemetry) {
+          state.telemetry = {
+            opinion_polls_weight: Number(data.telemetry.opinion_polls_weight) || 35,
+            twitter_x_weight: Number(data.telemetry.twitter_x_weight) || 25,
+            ground_reports_weight: Number(data.telemetry.ground_reports_weight) || 25,
+            demographic_swing_weight: Number(data.telemetry.demographic_swing_weight) || 15
+          };
+        }
+        state.sentimentFeed = Array.isArray(data.sentiment_feed) && data.sentiment_feed.length > 0
+          ? data.sentiment_feed
+          : state.sentimentFeed;
+
+        state.seats = normalizedSeats;
+        state.reconciled = summary;
+        state.prevProbs = hasPrev ? prevProbsCopy : { ...summary.winProb };
+
+        // Sync history array from JSON or append latest reconciled snapshot
+        if (Array.isArray(data.history) && data.history.length > 0) {
+          state.history = data.history.map(h => ({
+            time: String(h.time || ""),
+            nda_seats: Number(h.nda_seats) || summary.seats["NDA"],
+            sp_seats: Number(h.sp_seats) || summary.seats["SP+"],
+            bsp_seats: Number(h.bsp_seats) || summary.seats["BSP"],
+            asp_seats: Number(h.asp_seats) || summary.seats["ASP + AIMIM"],
+            oth_seats: Number(h.oth_seats) || summary.seats["Others / IND"],
+            nda_prob: Number(h.nda_prob) || summary.winProb["NDA"],
+            sp_prob: Number(h.sp_prob) || summary.winProb["SP+"],
+            bsp_prob: Number(Math.max(1.2, (Number(h.bsp_seats) || summary.seats["BSP"]) * 0.35).toFixed(1)),
+            asp_prob: Number(Math.max(1.0, (Number(h.asp_seats) || summary.seats["ASP + AIMIM"]) * 0.45).toFixed(1)),
+            oth_prob: Number(Math.max(0.8, (Number(h.oth_seats) || summary.seats["Others / IND"]) * 0.40).toFixed(1))
+          }));
+          // Ensure last plotted point matches exact bottom-up reconciled counts
+          const last = state.history[state.history.length - 1];
+          last.nda_seats = summary.seats["NDA"];
+          last.sp_seats = summary.seats["SP+"];
+          last.bsp_seats = summary.seats["BSP"];
+          last.asp_seats = summary.seats["ASP + AIMIM"];
+          last.oth_seats = summary.seats["Others / IND"];
+          last.nda_prob = summary.winProb["NDA"];
+          last.sp_prob = summary.winProb["SP+"];
+        }
+
+        renderEntireDashboard();
+      }
+
+      function tickOfflineSimulation() {
+        const prevProbsCopy = { ...state.reconciled.winProb };
+        const updatedSeats = state.seats.map(s => {
+          if (s.margin < 4.5 && Math.random() < 0.3) {
+            const drift = (Math.random() - 0.5) * 0.45;
+            const nda = Math.max(1.0, s.nda + drift);
+            const sp = Math.max(1.0, s.sp - drift);
+            const tot = nda + sp + s.bsp + s.asp_aimim + s.oth;
+            const rNda = Number(((nda * 100) / tot).toFixed(1));
+            const rSp = Number(((sp * 100) / tot).toFixed(1));
+            const rBsp = Number(((s.bsp * 100) / tot).toFixed(1));
+            const rAsp = Number(((s.asp_aimim * 100) / tot).toFixed(1));
+            const rOth = Number((100.0 - (rNda + rSp + rBsp + rAsp)).toFixed(1));
+            return normalizeSeat({ ...s, nda: rNda, sp: rSp, bsp: rBsp, asp_aimim: rAsp, oth: rOth });
+          }
+          return s;
+        });
+
+        const { normalizedSeats, summary } = reconcileBottomUp(updatedSeats, null);
+        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " IST";
+
+        state.seats = normalizedSeats;
+        state.reconciled = summary;
+        state.prevProbs = prevProbsCopy;
+        state.tickCount += 1;
+        state.updatedDisplay = nowStr;
+
+        state.history.push({
+          time: nowStr,
+          nda_seats: summary.seats["NDA"],
+          sp_seats: summary.seats["SP+"],
+          bsp_seats: summary.seats["BSP"],
+          asp_seats: summary.seats["ASP + AIMIM"],
+          oth_seats: summary.seats["Others / IND"],
+          nda_prob: summary.winProb["NDA"],
+          sp_prob: summary.winProb["SP+"],
+          bsp_prob: summary.winProb["BSP"],
+          asp_prob: summary.winProb["ASP + AIMIM"],
+          oth_prob: summary.winProb["Others / IND"]
+        });
+        if (state.history.length > 40) state.history.shift();
+
+        renderEntireDashboard();
+      }
+
+      /* =========================================================================
+       * 5. RENDERING ENGINE (CARDS, CHART, TELEMETRY, POLLS, 403-SEAT TABLE)
+       * ========================================================================= */
+      function renderEntireDashboard() {
+        const rec = state.reconciled;
+
+        // Top status badges
+        document.getElementById("verified-seats-badge").textContent = `✓ ${rec.totalSeats} / 403 Seats Reconciled`;
+        document.getElementById("header-total-verified").textContent = `${rec.totalSeats}/403`;
+        document.getElementById("bar-seat-sum").textContent = rec.totalSeats;
+
+        const statusBadge = document.getElementById("feed-status-badge");
+        const statusText = document.getElementById("feed-status-text");
+        if (state.isLiveJson) {
+          statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold";
+          statusText.textContent = `AI Feed: Live · ${state.engine}`;
+        } else {
+          statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold";
+          statusText.textContent = `AI Feed: Standalone Mode · ${state.engine}`;
+        }
+        document.getElementById("feed-meta-pill").textContent = `Tick #${state.tickCount} · Updated ${state.updatedDisplay}`;
+
+        renderAllianceCards();
+        renderTimelineChart();
+        renderTelemetryAndRegions();
+        renderSentimentFeed();
+        renderPollsTable();
+        renderDemographicMatrix();
+        renderTableFilters();
+        renderConstituencyTable();
+      }
+
+      function renderAllianceCards() {
+        const rec = state.reconciled;
+        const grid = document.getElementById("alliance-cards-grid");
+
+        grid.innerHTML = ALLIANCES.map(a => {
+          const seats = rec.seats[a.key] || 0;
+          const vote = rec.voteShare[a.key] || 0;
+          const prob = rec.winProb[a.key] || 0;
+          const prev = state.prevProbs[a.key] !== null ? state.prevProbs[a.key] : prob;
+          const delta = Number((prob - prev).toFixed(1));
+          const deltaSign = delta > 0 ? `+${delta.toFixed(1)}%` : `${delta.toFixed(1)}%`;
+          const deltaCls = delta > 0
+            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+            : (delta < 0 ? "bg-red-50 text-red-700 border-red-200" : "bg-slate-50 text-slate-600 border-slate-200");
+          const isSelected = filters.leader === a.key;
+
+          return `
+            <div data-card-leader="${a.key}" class="alliance-summary-card cursor-pointer bg-white rounded-xl border ${isSelected ? "border-slate-900 ring-2 ring-slate-200" : "border-slate-200"} border-t-4 ${a.borderTop} p-4 shadow-2xs hover:shadow-md transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-xs font-extrabold text-slate-900 leading-snug">${a.label}</div>
+                <span class="px-2 py-0.5 rounded-md border text-[11px] font-bold tabular-nums shrink-0 ${deltaCls}">
+                  ${deltaSign}
+                </span>
+              </div>
+
+              <div class="mt-3 flex items-baseline justify-between">
+                <div>
+                  <div class="text-[11px] font-medium text-slate-500">Win Probability</div>
+                  <div class="text-2xl font-extrabold tabular-nums" style="color:${a.color};">
+                    ${prob.toFixed(1)}%
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[11px] font-medium text-slate-500">Projected Seats</div>
+                  <div class="text-xl font-extrabold text-slate-900 tabular-nums">${seats}</div>
+                </div>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 tabular-nums">
+                <span>Est. Vote Share</span>
+                <strong class="text-slate-900">${vote.toFixed(1)}%</strong>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".alliance-summary-card").forEach(card => {
+          card.addEventListener("click", () => {
+            const key = card.getAttribute("data-card-leader");
+            filters.leader = filters.leader === key ? "ALL" : key;
+            currentPage = 1;
+            renderAllianceCards();
+            renderTableFilters();
+            renderConstituencyTable();
+            document.getElementById("constituency-matrix-section").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        // Stacked Majority Bar
+        document.getElementById("majority-stacked-bar").innerHTML = ALLIANCES.map(a => {
+          const s = rec.seats[a.key] || 0;
+          const pct = (s / 403) * 100;
+          return `<div style="width:${pct}%; background:${a.color};" class="h-full transition-all duration-300" title="${a.label}: ${s} seats (${pct.toFixed(1)}%)"></div>`;
+        }).join("");
       }
 
       function renderTimelineChart() {
         const svg = document.getElementById("timeline-svg");
+        const hist = state.history;
+        if (!hist || hist.length === 0) return;
+
         const W = 920, H = 310;
         const pad = { top: 20, right: 24, bottom: 34, left: 48 };
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
+        const isSeats = chartMode === "seats";
 
-        const isSeats = chartMetric === "seats";
-        document.getElementById("timeline-chart-title").textContent =
-          `Auto-Scaling Multi-Party ${isSeats ? "Seat Projection" : "Probability"} Timeline (${timelineSeries.length} intervals plotted)`;
+        document.getElementById("chart-section-heading").textContent =
+          `📈 Auto-Scaling Multi-Party ${isSeats ? "Seat Projection" : "Probability"} Timeline (${hist.length} intervals)`;
+
+        const seriesMap = {
+          "NDA": hist.map(h => isSeats ? h.nda_seats : h.nda_prob),
+          "SP+": hist.map(h => isSeats ? h.sp_seats : h.sp_prob),
+          "BSP": hist.map(h => isSeats ? h.bsp_seats : (h.bsp_prob || 1.8)),
+          "ASP + AIMIM": hist.map(h => isSeats ? h.asp_seats : (h.asp_prob || 2.2)),
+          "Others / IND": hist.map(h => isSeats ? h.oth_seats : (h.oth_prob || 1.0))
+        };
 
         let minY = 0;
         let maxY = isSeats ? 260 : 100;
 
-        if (chartScaleMode === "auto") {
-          const vals = [];
-          timelineSeries.forEach(pt => {
-            ALLIANCES.forEach(a => vals.push(isSeats ? pt.seats[a.key] : pt.probs[a.key]));
-          });
-          const lo = Math.min(...vals);
-          const hi = Math.max(...vals);
-          minY = Math.max(0, Math.floor(lo - (isSeats ? 10 : 4)));
+        if (chartZoom === "auto") {
+          const allVals = Object.values(seriesMap).flat();
+          const lo = Math.min(...allVals);
+          const hi = Math.max(...allVals);
+          minY = Math.max(0, Math.floor(lo - (isSeats ? 12 : 4)));
           maxY = Math.min(isSeats ? 403 : 100, Math.ceil(hi + (isSeats ? 12 : 5)));
-          if (maxY - minY < (isSeats ? 28 : 12)) {
-            maxY = Math.min(isSeats ? 403 : 100, minY + (isSeats ? 28 : 12));
+          if (maxY - minY < (isSeats ? 30 : 12)) {
+            maxY = Math.min(isSeats ? 403 : 100, minY + (isSeats ? 30 : 12));
           }
         }
 
-        const xAt = idx => pad.left + (idx / Math.max(1, timelineSeries.length - 1)) * plotW;
+        const xAt = idx => pad.left + (idx / Math.max(1, hist.length - 1)) * plotW;
         const yAt = val => pad.top + plotH - ((val - minY) / Math.max(1, maxY - minY)) * plotH;
 
-        let out = "";
-        for (let s = 0; s <= 5; s++) {
-          const v = minY + ((maxY - minY) / 5) * s;
-          const y = yAt(v);
-          out += `
+        let svgHtml = "";
+        for (let i = 0; i <= 5; i++) {
+          const val = minY + ((maxY - minY) / 5) * i;
+          const y = yAt(val);
+          svgHtml += `
             <line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />
             <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="11" font-family="Inter, sans-serif">
-              ${isSeats ? Math.round(v) : v.toFixed(0) + "%"}
+              ${isSeats ? Math.round(val) : val.toFixed(0) + "%"}
             </text>
           `;
         }
 
-        if (isSeats && 202 >= minY && 202 <= maxY) {
-          const yMaj = yAt(202);
-          out += `
-            <line x1="${pad.left}" y1="${yMaj}" x2="${W - pad.right}" y2="${yMaj}" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5,4" />
-            <text x="${W - pad.right - 4}" y="${yMaj - 5}" text-anchor="end" fill="#0f172a" font-size="10" font-weight="700">202 Majority</text>
+        // Majority Reference Line (50% or 202 Seats)
+        const refVal = isSeats ? 202 : 50;
+        if (refVal >= minY && refVal <= maxY) {
+          const refY = yAt(refVal);
+          svgHtml += `
+            <line x1="${pad.left}" y1="${refY}" x2="${W - pad.right}" y2="${refY}" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5,4" />
+            <text x="${W - pad.right - 4}" y="${refY - 5}" text-anchor="end" fill="#0f172a" font-size="10" font-weight="700">
+              ${isSeats ? "202 Majority" : "50% Majority Odds"}
+            </text>
           `;
         }
 
-        const step = Math.max(1, Math.floor(timelineSeries.length / 6));
-        timelineSeries.forEach((pt, idx) => {
-          if (idx % step === 0 || idx === timelineSeries.length - 1) {
-            out += `
+        const step = Math.max(1, Math.floor(hist.length / 6));
+        hist.forEach((h, idx) => {
+          if (idx % step === 0 || idx === hist.length - 1) {
+            svgHtml += `
               <text x="${xAt(idx)}" y="${H - 10}" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="Inter, sans-serif">
-                ${pt.time}
+                ${h.time}
               </text>
             `;
           }
         });
 
         ALLIANCES.forEach(a => {
-          const coords = timelineSeries.map((pt, idx) => {
-            const val = isSeats ? pt.seats[a.key] : pt.probs[a.key];
-            return `${xAt(idx).toFixed(1)},${yAt(val).toFixed(1)}`;
-          });
-          out += `<polyline fill="none" stroke="${a.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(" ")}" />`;
-          timelineSeries.forEach((pt, idx) => {
-            const val = isSeats ? pt.seats[a.key] : pt.probs[a.key];
-            const isLast = idx === timelineSeries.length - 1;
-            out += `<circle cx="${xAt(idx).toFixed(1)}" cy="${yAt(val).toFixed(1)}" r="${isLast ? 4.5 : 2.5}" fill="${a.color}" stroke="#ffffff" stroke-width="1.5" />`;
+          const vals = seriesMap[a.key];
+          const pts = vals.map((v, idx) => `${xAt(idx).toFixed(1)},${yAt(v).toFixed(1)}`);
+          svgHtml += `<polyline fill="none" stroke="${a.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />`;
+          vals.forEach((v, idx) => {
+            const isLast = idx === vals.length - 1;
+            svgHtml += `<circle cx="${xAt(idx).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="${isLast ? 4.5 : 2.5}" fill="${a.color}" stroke="#ffffff" stroke-width="1.5" />`;
           });
         });
 
-        out += `<line id="svg-hover-line" x1="0" y1="${pad.top}" x2="0" y2="${H - pad.bottom}" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" visibility="hidden" />`;
-        svg.innerHTML = out;
+        svgHtml += `<line id="chart-hover-guide" x1="0" y1="${pad.top}" x2="0" y2="${H - pad.bottom}" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" visibility="hidden" />`;
+        svg.innerHTML = svgHtml;
 
-        const container = document.getElementById("timeline-chart-container");
-        const tooltip = document.getElementById("timeline-tooltip");
-        const hoverLine = document.getElementById("svg-hover-line");
+        const wrapper = document.getElementById("chart-wrapper");
+        const tooltip = document.getElementById("chart-tooltip");
+        const guide = document.getElementById("chart-hover-guide");
 
-        container.onmousemove = e => {
+        wrapper.onmousemove = e => {
           const rect = svg.getBoundingClientRect();
           const relX = ((e.clientX - rect.left) / rect.width) * W;
           const clampedX = Math.max(pad.left, Math.min(W - pad.right, relX));
-          const idx = Math.round(((clampedX - pad.left) / plotW) * (timelineSeries.length - 1));
-          const pt = timelineSeries[idx];
-          if (!pt) return;
+          const idx = Math.round(((clampedX - pad.left) / plotW) * (hist.length - 1));
+          const h = hist[idx];
+          if (!h) return;
 
           const cx = xAt(idx);
-          hoverLine.setAttribute("x1", cx);
-          hoverLine.setAttribute("x2", cx);
-          hoverLine.setAttribute("visibility", "visible");
+          guide.setAttribute("x1", cx);
+          guide.setAttribute("x2", cx);
+          guide.setAttribute("visibility", "visible");
 
           tooltip.classList.remove("hidden");
-          const leftOffset = (e.clientX - rect.left > rect.width * 0.65)
+          const leftPos = (e.clientX - rect.left > rect.width * 0.65)
             ? (e.clientX - rect.left - 270)
             : (e.clientX - rect.left + 14);
-          tooltip.style.left = Math.max(8, leftOffset) + "px";
+          tooltip.style.left = Math.max(8, leftPos) + "px";
           tooltip.style.top = "14px";
 
           tooltip.innerHTML = `
             <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-2">
-              <span class="font-bold text-slate-100">${pt.time}</span>
-              <span class="text-[10px] text-blue-300 font-semibold">403 Seats</span>
+              <span class="font-bold text-slate-100">${h.time}</span>
+              <span class="text-[10px] text-orange-300 font-semibold">403 Seats</span>
             </div>
-            <div class="text-[11px] text-slate-300 mb-2">${pt.note}</div>
             <div class="space-y-1 tabular-nums">
-              ${ALLIANCES.map(a => `
-                <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5 font-semibold" style="color:${a.color};">
-                    <span class="w-2 h-2 rounded-full" style="background:${a.color};"></span>${a.label}
-                  </span>
-                  <span class="text-slate-100 font-semibold">${pt.probs[a.key].toFixed(1)}% <span class="text-slate-400">(${pt.seats[a.key]})</span></span>
-                </div>
-              `).join("")}
+              <div class="flex justify-between"><span class="text-[#fb923c] font-semibold">NDA</span><span>${h.nda_prob.toFixed(1)}% (${h.nda_seats})</span></div>
+              <div class="flex justify-between"><span class="text-[#f87171] font-semibold">SP+</span><span>${h.sp_prob.toFixed(1)}% (${h.sp_seats})</span></div>
+              <div class="flex justify-between"><span class="text-[#60a5fa] font-semibold">BSP</span><span>${(h.bsp_prob || 1.8).toFixed(1)}% (${h.bsp_seats})</span></div>
+              <div class="flex justify-between"><span class="text-[#4ade80] font-semibold">ASP+AIMIM</span><span>${(h.asp_prob || 2.2).toFixed(1)}% (${h.asp_seats})</span></div>
+              <div class="flex justify-between"><span class="text-[#94a3b8] font-semibold">Others / IND</span><span>${(h.oth_prob || 1.0).toFixed(1)}% (${h.oth_seats})</span></div>
             </div>
           `;
         };
 
-        container.onmouseleave = () => {
-          hoverLine.setAttribute("visibility", "hidden");
+        wrapper.onmouseleave = () => {
+          guide.setAttribute("visibility", "hidden");
           tooltip.classList.add("hidden");
         };
       }
 
-      /* =========================================================================
-       * 6. RENDER ALLIANCE CARDS, TELEMETRY, DEMOGRAPHICS & 403-SEAT MATRIX
-       * ========================================================================= */
-      function renderAll(appendTimeline = false, note = "Live JSON Refresh") {
-        const summary = computeBottomUpSummary();
+      function renderTelemetryAndRegions() {
+        const t = state.telemetry;
+        const avgX = state.seats.length
+          ? (state.seats.reduce((acc, s) => acc + s.x_idx, 0) / state.seats.length).toFixed(1)
+          : "61.4";
+        const avgGround = state.seats.length
+          ? (state.seats.reduce((acc, s) => acc + s.ground_idx, 0) / state.seats.length).toFixed(1)
+          : "62.8";
 
-        document.getElementById("reconcile-pill").textContent = `✓ ${summary.totalSeats} / 403 Seats Verified`;
-        document.getElementById("bar-total-seats").textContent = summary.totalSeats;
+        const cards = [
+          {
+            title: "Published Opinion Polls",
+            weight: t.opinion_polls_weight,
+            metric: "SCORE & Vote Vibe",
+            desc: "Anchored to SCORE Intelligence UP Poll (Nov 2026) & Vote Vibe Tracker 1 (Aug 2026)."
+          },
+          {
+            title: "Twitter / X Sentiment Index",
+            weight: t.twitter_x_weight,
+            metric: `${avgX} / 100 Avg`,
+            desc: "Live constituency-level hashtag velocity & sentiment polarity across 75 districts."
+          },
+          {
+            title: "Ground Constituency Reports",
+            weight: t.ground_reports_weight,
+            metric: `${avgGround} / 100 Avg`,
+            desc: "Local booth mobilization, candidate incumbency & regional agrarian/urban pulse."
+          },
+          {
+            title: "Demographic & Caste Swing",
+            weight: t.demographic_swing_weight,
+            metric: "403-Seat Matrix",
+            desc: "Caste, religion & Urban / Semi-Urban / Rural turnout elasticity model."
+          }
+        ];
 
-        // 5 Alliance Cards
-        const grid = document.getElementById("alliance-cards-grid");
-        grid.innerHTML = ALLIANCES.map(a => {
-          const seats = summary.seatCounts[a.key];
-          const vote  = summary.voteShares[a.key];
-          const prob  = summary.winProbs[a.key];
-          const active = tableFilters.leader === a.key;
-
-          return `
-            <div data-alliance-card="${a.key}" class="alliance-card cursor-pointer bg-white rounded-xl border ${active ? "border-blue-500 ring-2 ring-blue-100" : "border-slate-200"} border-t-4 ${a.topBorder} p-4 shadow-2xs hover:shadow-md transition">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="text-sm font-extrabold text-slate-900">${a.label}</div>
-                  <div class="text-[11px] text-slate-500 line-clamp-1" title="${a.subtitle}">${a.subtitle}</div>
-                </div>
-                <span class="px-2 py-0.5 rounded-md border text-xs font-bold tabular-nums ${a.badgeCls}">
-                  ${prob.toFixed(1)}%
-                </span>
-              </div>
-              <div class="mt-3 flex items-baseline justify-between">
-                <div class="text-2xl font-extrabold tabular-nums" style="color:${a.color};">
-                  ${seats} <span class="text-xs font-semibold text-slate-500">Seats</span>
-                </div>
-                <div class="text-xs font-semibold text-slate-700 tabular-nums">
-                  ${vote.toFixed(1)}% Vote
-                </div>
-              </div>
-              <div class="mt-2.5 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full rounded-full transition-all duration-300" style="width:${Math.min(100, (seats / 240) * 100)}%; background:${a.color};"></div>
-              </div>
+        document.getElementById("telemetry-weights-grid").innerHTML = cards.map(c => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-md tabular-nums">
+                Weight: ${c.weight}%
+              </span>
+              <span class="text-[11px] font-bold text-slate-700 tabular-nums">${c.metric}</span>
             </div>
-          `;
-        }).join("");
+            <div class="text-xs font-bold text-slate-900 mt-2">${c.title}</div>
+            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${c.desc}</p>
+          </div>
+        `).join("");
 
-        grid.querySelectorAll(".alliance-card").forEach(el => {
-          el.addEventListener("click", () => {
-            const key = el.getAttribute("data-alliance-card");
-            tableFilters.leader = tableFilters.leader === key ? "ALL" : key;
-            currentPage = 1;
-            renderFilterControls(summary);
-            renderConstituencyTable();
-            document.getElementById("constituency-matrix-section").scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-        });
+        // Compute regional alliance seat counts directly from state.seats
+        const regionNames = ["West UP & Rohilkhand", "Awadh & Central UP", "Bundelkhand", "Purvanchal"];
+        document.getElementById("regional-split-bars").innerHTML = regionNames.map(reg => {
+          const regSeats = state.seats.filter(s => s.region === reg);
+          const tot = regSeats.length || 1;
+          const counts = { "NDA": 0, "SP+": 0, "BSP": 0, "ASP + AIMIM": 0, "Others / IND": 0 };
+          regSeats.forEach(s => { counts[s.leader] = (counts[s.leader] || 0) + 1; });
 
-        // Stacked Seat Bar
-        document.getElementById("seat-stacked-bar").innerHTML = ALLIANCES.map(a => {
-          const pct = (summary.seatCounts[a.key] / 403) * 100;
-          return `<div style="width:${pct}%; background:${a.color};" class="h-full transition-all duration-300" title="${a.label}: ${summary.seatCounts[a.key]} seats (${pct.toFixed(1)}%)"></div>`;
-        }).join("");
-
-        // Timeline Update
-        if (appendTimeline) {
-          timelineSeries.push({
-            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-            note,
-            seats: { ...summary.seatCounts },
-            probs: { ...summary.winProbs }
-          });
-          if (timelineSeries.length > 26) timelineSeries.shift();
-        } else if (timelineSeries.length > 0) {
-          timelineSeries[timelineSeries.length - 1].seats = { ...summary.seatCounts };
-          timelineSeries[timelineSeries.length - 1].probs = { ...summary.winProbs };
-        }
-
-        renderTimelineChart();
-        renderFactorTelemetry();
-        renderSentimentFeed();
-        renderFilterControls(summary);
-        renderConstituencyTable();
-      }
-
-      function renderFactorTelemetry() {
-        document.getElementById("factor-telemetry-grid").innerHTML = factorTelemetry.map(f => {
-          const neg = f.delta.startsWith("-");
-          const badgeCls = neg ? "bg-red-50 text-red-700 border-red-200" : "bg-emerald-50 text-emerald-700 border-emerald-200";
           return `
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Weight: ${f.weight}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border tabular-nums ${badgeCls}">${f.delta}</span>
+            <div class="rounded-xl border border-slate-200 p-3 bg-white">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-slate-800">${reg}</span>
+                <span class="font-semibold text-slate-500 tabular-nums">${regSeats.length} Seats</span>
               </div>
-              <div class="text-xs font-bold text-slate-900 mt-2">${f.title}</div>
-              <div class="flex items-baseline gap-1.5 mt-1">
-                <span class="text-lg font-extrabold text-slate-900 tabular-nums">${f.score.toFixed(1)}</span>
-                <span class="text-[11px] text-slate-500">/ 100 Signal Index</span>
+              <div class="w-full h-2 rounded-full overflow-hidden flex bg-slate-100 mb-1.5">
+                ${ALLIANCES.map(a => `<div style="width:${(counts[a.key] / tot) * 100}%; background:${a.color};"></div>`).join("")}
               </div>
-              <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${f.note}</p>
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-600 tabular-nums">
+                <span class="font-semibold text-[#ea580c]">NDA: ${counts["NDA"]}</span>
+                <span class="font-semibold text-[#dc2626]">SP+: ${counts["SP+"]}</span>
+                <span class="text-[#2563eb]">BSP: ${counts["BSP"]}</span>
+                <span class="text-[#16a34a]">ASP: ${counts["ASP + AIMIM"]}</span>
+                <span class="text-slate-500">OTH: ${counts["Others / IND"]}</span>
+              </div>
             </div>
           `;
         }).join("");
       }
 
       function renderSentimentFeed() {
-        document.getElementById("sentiment-feed-container").innerHTML = sentimentFeed.map(item => `
+        const list = document.getElementById("sentiment-feed-list");
+        if (!state.sentimentFeed || state.sentimentFeed.length === 0) {
+          list.innerHTML = `<div class="text-xs text-slate-500 p-3">Waiting for live telemetry items...</div>`;
+          return;
+        }
+
+        list.innerHTML = state.sentimentFeed.map(item => `
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-900 text-white">${item.tag}</span>
-                <span class="text-[11px] font-semibold text-slate-700">${item.region}</span>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${item.pillCls}">${item.pill}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded bg-slate-900 text-white">
+                ${item.source || "AI Sync"}
+              </span>
+              <span class="text-[10px] text-slate-500 tabular-nums">${item.time || ""}</span>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">${item.text}</p>
-            <div class="text-[10px] text-slate-400 mt-1">${item.time}</div>
+            <div class="text-[11px] font-bold text-orange-700 mb-0.5">${item.tag || "#UP2027"}</div>
+            <p class="text-xs text-slate-700 leading-relaxed">${item.text || ""}</p>
           </div>
         `).join("");
       }
 
+      function renderPollsTable() {
+        const vs = state.reconciled.voteShare;
+        const sc = state.reconciled.seats;
+
+        const rows = [
+          {
+            source: "SCORE Intelligence UP Opinion Poll",
+            window: "Nov 2026",
+            nda: "43.4%",
+            sp: "38.9%",
+            bsp: "7.2%",
+            asp: "5.4%",
+            oth: "5.1%",
+            note: "NDA 226–242 · SP+ 148–164 · BSP 3–7 · ASP+AIMIM 4–8 · Others 2–4"
+          },
+          {
+            source: "Vote Vibe — State Vibe Tracker 1",
+            window: "Aug 2026",
+            nda: "41.8%",
+            sp: "38.7%",
+            bsp: "5.2%",
+            asp: "4.0%",
+            oth: "10.3% (Undecided)",
+            note: "Competitive battleground in West UP & Purvanchal; jobs & inflation top issues"
+          },
+          {
+            source: "WorkInFlow Live Blended 403-Seat Tracker",
+            window: `Live (${state.updatedDisplay})`,
+            nda: `${vs["NDA"].toFixed(1)}%`,
+            sp: `${vs["SP+"].toFixed(1)}%`,
+            bsp: `${vs["BSP"].toFixed(1)}%`,
+            asp: `${vs["ASP + AIMIM"].toFixed(1)}%`,
+            oth: `${vs["Others / IND"].toFixed(1)}%`,
+            note: `Reconciled: NDA ${sc["NDA"]} · SP+ ${sc["SP+"]} · BSP ${sc["BSP"]} · ASP+AIMIM ${sc["ASP + AIMIM"]} · OTH ${sc["Others / IND"]} (Total 403)`,
+            highlight: true
+          }
+        ];
+
+        document.getElementById("polls-comparison-tbody").innerHTML = rows.map(r => `
+          <tr class="${r.highlight ? "bg-orange-50/50 font-semibold" : "hover:bg-slate-50/80"}">
+            <td class="py-2.5 px-3.5 font-bold text-slate-900">${r.source}</td>
+            <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${r.window}</td>
+            <td class="py-2.5 px-3 font-bold text-[#ea580c]">${r.nda}</td>
+            <td class="py-2.5 px-3 font-bold text-[#dc2626]">${r.sp}</td>
+            <td class="py-2.5 px-3 font-semibold text-[#2563eb]">${r.bsp}</td>
+            <td class="py-2.5 px-3 font-semibold text-[#16a34a]">${r.asp}</td>
+            <td class="py-2.5 px-3 font-semibold text-[#475569]">${r.oth}</td>
+            <td class="py-2.5 px-3.5 text-slate-600">${r.note}</td>
+          </tr>
+        `).join("");
+      }
+
       function renderDemographicMatrix() {
+        const areas = state.reconciled.areas;
         const matrices = {
           caste: [
-            { group: "Upper Caste (Brahmin, Thakur, Vaishya, Kayastha)", share: "~20%", NDA: 73, SP: 16, BSP: 4, ASP: 2, OTH: 5 },
-            { group: "Yadav (OBC)", share: "~9%", NDA: 12, SP: 81, BSP: 3, ASP: 1, OTH: 3 },
-            { group: "Kurmi / Koeri (Maurya, Kushwaha, Shakya, Saini)", share: "~12%", NDA: 57, SP: 31, BSP: 5, ASP: 3, OTH: 4 },
-            { group: "Jat / Gujjar (Western UP Belt)", share: "~4%", NDA: 59, SP: 32, BSP: 4, ASP: 2, OTH: 3 },
-            { group: "Rajbhar / Nishad / Other Non-Yadav OBC", share: "~20%", NDA: 54, SP: 30, BSP: 7, ASP: 3, OTH: 6 },
-            { group: "Jatav (Scheduled Caste)", share: "~11%", NDA: 19, SP: 22, BSP: 45, ASP: 11, OTH: 3 },
-            { group: "Non-Jatav SC (Pasi, Valmiki, Kori, Khatik)", share: "~10%", NDA: 49, SP: 32, BSP: 11, ASP: 5, OTH: 3 }
+            { segment: "Upper Caste / Savarna (Brahmin, Thakur, Vaishya, Kayastha)", weight: "~20% Electorate", nda: 73, sp: 16, bsp: 4, asp: 2, oth: 5 },
+            { segment: "Yadav (OBC)", weight: "~9% Electorate", nda: 12, sp: 81, bsp: 3, asp: 1, oth: 3 },
+            { segment: "Non-Yadav OBC (Kurmi, Maurya, Kushwaha, Shakya, Rajbhar, Nishad)", weight: "~32% Electorate", nda: 56, sp: 30, bsp: 6, asp: 3, oth: 5 },
+            { segment: "Jatav (Scheduled Caste)", weight: "~11% Electorate", nda: 19, sp: 22, bsp: 45, asp: 11, oth: 3 },
+            { segment: "Non-Jatav Dalit (Pasi, Valmiki, Kori, Khatik, Kol)", weight: "~10% Electorate", nda: 49, sp: 32, bsp: 11, asp: 5, oth: 3 },
+            { segment: "Jat (Western UP Belt)", weight: "~2% Electorate", nda: 61, sp: 31, bsp: 3, asp: 2, oth: 3 },
+            { segment: "Muslim (All Regions)", weight: "~19% Electorate", nda: 8, sp: 75, bsp: 4, asp: 11, oth: 2 }
           ],
           religion: [
-            { group: "Hindu (Overall Electorate)", share: "~80%", NDA: 51, SP: 30, BSP: 8, ASP: 4, OTH: 7 },
-            { group: "Muslim (Overall Electorate)", share: "~19%", NDA: 8, SP: 75, BSP: 4, ASP: 11, OTH: 2 },
-            { group: "Sikh / Others (Terai, Rohilkhand & Urban)", share: "~1%", NDA: 53, SP: 32, BSP: 5, ASP: 3, OTH: 7 }
+            { segment: "Hindu (Statewide Electorate)", weight: "~80% Electorate", nda: 51, sp: 30, bsp: 8, asp: 4, oth: 7 },
+            { segment: "Muslim (Statewide Electorate)", weight: "~19% Electorate", nda: 8, sp: 75, bsp: 4, asp: 11, oth: 2 },
+            { segment: "Sikh / Jain / Buddhist / Others", weight: "~1% Electorate", nda: 53, sp: 32, bsp: 5, asp: 3, oth: 7 }
           ],
           area: [
-            { group: "Urban Constituencies (Metro & Corporation Cities)", share: "42 Seats", NDA: 54, SP: 33, BSP: 5, ASP: 3, OTH: 5 },
-            { group: "Semi-Urban Constituencies (District Towns & Nagar Palikas)", share: "88 Seats", NDA: 44, SP: 39, BSP: 7, ASP: 5, OTH: 5 },
-            { group: "Rural Constituencies (Agrarian & Block Belts)", share: "273 Seats", NDA: 40, SP: 41, BSP: 8, ASP: 6, OTH: 5 }
+            { segment: "Urban Constituencies (Metro & Municipal Corporations)", weight: `${areas.Urban} Seats`, nda: 52, sp: 34, bsp: 8, asp: 3, oth: 3 },
+            { segment: "Semi-Urban Constituencies (District Headquarters & Towns)", weight: `${areas["Semi-Urban"]} Seats`, nda: 45, sp: 39, bsp: 10, asp: 3, oth: 3 },
+            { segment: "Rural Constituencies (Agrarian & Block Belts)", weight: `${areas.Rural} Seats`, nda: 42, sp: 42, bsp: 11, asp: 3, oth: 2 }
           ]
         };
 
         const rows = matrices[activeDemoTab] || matrices.caste;
-        document.getElementById("demographic-table-wrapper").innerHTML = `
+        document.getElementById("demographic-matrix-wrapper").innerHTML = `
           <table class="min-w-full text-left text-xs border-collapse">
             <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
               <tr>
-                <th class="py-2.5 px-3.5">Demographic Segment</th>
-                <th class="py-2.5 px-3">Electorate / Seat Weight</th>
+                <th class="py-2.5 px-3.5">Demographic Group</th>
+                <th class="py-2.5 px-3">Electorate / Seat Share</th>
                 <th class="py-2.5 px-3 text-[#ea580c]">NDA %</th>
                 <th class="py-2.5 px-3 text-[#dc2626]">SP+ %</th>
                 <th class="py-2.5 px-3 text-[#2563eb]">BSP %</th>
-                <th class="py-2.5 px-3 text-[#0d9488]">ASP (KR) + AIMIM %</th>
-                <th class="py-2.5 px-3 text-[#7c3aed]">Others / IND %</th>
-                <th class="py-2.5 px-3.5 min-w-[180px]">Vote Share Bar</th>
+                <th class="py-2.5 px-3 text-[#16a34a]">ASP + AIMIM %</th>
+                <th class="py-2.5 px-3 text-[#475569]">Others / IND %</th>
+                <th class="py-2.5 px-3.5 min-w-[180px]">Vote Share Split</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 tabular-nums">
               ${rows.map(r => `
                 <tr class="hover:bg-slate-50/80">
-                  <td class="py-2.5 px-3.5 font-semibold text-slate-900">${r.group}</td>
-                  <td class="py-2.5 px-3 text-slate-500">${r.share}</td>
-                  <td class="py-2.5 px-3 font-bold text-[#ea580c]">${r.NDA}%</td>
-                  <td class="py-2.5 px-3 font-bold text-[#dc2626]">${r.SP}%</td>
-                  <td class="py-2.5 px-3 font-semibold text-[#2563eb]">${r.BSP}%</td>
-                  <td class="py-2.5 px-3 font-semibold text-[#0d9488]">${r.ASP}%</td>
-                  <td class="py-2.5 px-3 font-semibold text-[#7c3aed]">${r.OTH}%</td>
+                  <td class="py-2.5 px-3.5 font-semibold text-slate-900">${r.segment}</td>
+                  <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap">${r.weight}</td>
+                  <td class="py-2.5 px-3 font-bold text-[#ea580c]">${r.nda}%</td>
+                  <td class="py-2.5 px-3 font-bold text-[#dc2626]">${r.sp}%</td>
+                  <td class="py-2.5 px-3 font-semibold text-[#2563eb]">${r.bsp}%</td>
+                  <td class="py-2.5 px-3 font-semibold text-[#16a34a]">${r.asp}%</td>
+                  <td class="py-2.5 px-3 font-semibold text-[#475569]">${r.oth}%</td>
                   <td class="py-2.5 px-3.5">
                     <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-100">
-                      <div style="width:${r.NDA}%; background:#f97316;" title="NDA ${r.NDA}%"></div>
-                      <div style="width:${r.SP}%; background:#ef4444;" title="SP+ ${r.SP}%"></div>
-                      <div style="width:${r.BSP}%; background:#2563eb;" title="BSP ${r.BSP}%"></div>
-                      <div style="width:${r.ASP}%; background:#0d9488;" title="ASP+AIMIM ${r.ASP}%"></div>
-                      <div style="width:${r.OTH}%; background:#7c3aed;" title="Others ${r.OTH}%"></div>
+                      <div style="width:${r.nda}%; background:#f97316;" title="NDA ${r.nda}%"></div>
+                      <div style="width:${r.sp}%; background:#ef4444;" title="SP+ ${r.sp}%"></div>
+                      <div style="width:${r.bsp}%; background:#2563eb;" title="BSP ${r.bsp}%"></div>
+                      <div style="width:${r.asp}%; background:#16a34a;" title="ASP+AIMIM ${r.asp}%"></div>
+                      <div style="width:${r.oth}%; background:#64748b;" title="Others ${r.oth}%"></div>
                     </div>
                   </td>
                 </tr>
@@ -1500,12 +1387,12 @@
       }
 
       /* =========================================================================
-       * 7. FILTER CONTROLS, PAGINATION & 403-SEAT TABLE
+       * 6. 403-SEAT MATRIX FILTERS, PAGINATION, SORTING & CSV EXPORT
        * ========================================================================= */
-      function buildPill(group, value, label, active) {
+      function makeFilterPill(group, val, label, active) {
         return `
-          <button type="button" data-fgroup="${group}" data-fval="${value}"
-            class="seat-filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+          <button type="button" data-fg="${group}" data-fv="${val}"
+            class="matrix-pill px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
               active ? "bg-slate-900 text-white shadow-2xs" : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
             }">
             ${label}
@@ -1513,50 +1400,300 @@
         `;
       }
 
-      function renderFilterControls(summary) {
-        document.getElementById("region-filter-row").innerHTML =
-          buildPill("region", "ALL", "All Regions (403)", tableFilters.region === "ALL") +
-          buildPill("region", "West UP & Rohilkhand", `West UP & Rohilkhand (${summary.regionCounts["West UP & Rohilkhand"]})`, tableFilters.region === "West UP & Rohilkhand") +
-          buildPill("region", "Purvanchal", `Purvanchal (${summary.regionCounts["Purvanchal"]})`, tableFilters.region === "Purvanchal") +
-          buildPill("region", "Awadh & Central UP", `Awadh & Central UP (${summary.regionCounts["Awadh & Central UP"]})`, tableFilters.region === "Awadh & Central UP") +
-          buildPill("region", "Bundelkhand", `Bundelkhand (${summary.regionCounts["Bundelkhand"]})`, tableFilters.region === "Bundelkhand");
+      function renderTableFilters() {
+        const rec = state.reconciled;
+        document.getElementById("filter-region-pills").innerHTML =
+          makeFilterPill("region", "ALL", "All Regions (403)", filters.region === "ALL") +
+          makeFilterPill("region", "West UP & Rohilkhand", `West UP & Rohilkhand (${rec.regions["West UP & Rohilkhand"]})`, filters.region === "West UP & Rohilkhand") +
+          makeFilterPill("region", "Awadh & Central UP", `Awadh & Central UP (${rec.regions["Awadh & Central UP"]})`, filters.region === "Awadh & Central UP") +
+          makeFilterPill("region", "Bundelkhand", `Bundelkhand (${rec.regions["Bundelkhand"]})`, filters.region === "Bundelkhand") +
+          makeFilterPill("region", "Purvanchal", `Purvanchal (${rec.regions["Purvanchal"]})`, filters.region === "Purvanchal");
 
-        document.getElementById("category-filter-row").innerHTML =
-          buildPill("category", "ALL", "All Categories (403)", tableFilters.category === "ALL") +
-          buildPill("category", "GEN", `GEN (${summary.catCounts.GEN})`, tableFilters.category === "GEN") +
-          buildPill("category", "SC", `SC (${summary.catCounts.SC})`, tableFilters.category === "SC") +
-          buildPill("category", "ST", `ST (${summary.catCounts.ST})`, tableFilters.category === "ST");
+        document.getElementById("filter-cat-pills").innerHTML =
+          makeFilterPill("category", "ALL", "All Cat (403)", filters.category === "ALL") +
+          makeFilterPill("category", "GEN", `GEN (${rec.categories.GEN})`, filters.category === "GEN") +
+          makeFilterPill("category", "SC", `SC (${rec.categories.SC})`, filters.category === "SC") +
+          makeFilterPill("category", "ST", `ST (${rec.categories.ST})`, filters.category === "ST");
 
-        document.getElementById("area-filter-row").innerHTML =
-          buildPill("areaType", "ALL", "All Areas", tableFilters.areaType === "ALL") +
-          buildPill("areaType", "Urban", `Urban (${summary.areaCounts.Urban})`, tableFilters.areaType === "Urban") +
-          buildPill("areaType", "Semi-Urban", `Semi-Urban (${summary.areaCounts["Semi-Urban"]})`, tableFilters.areaType === "Semi-Urban") +
-          buildPill("areaType", "Rural", `Rural (${summary.areaCounts.Rural})`, tableFilters.areaType === "Rural");
+        document.getElementById("filter-area-pills").innerHTML =
+          makeFilterPill("area_type", "ALL", "All Areas", filters.area_type === "ALL") +
+          makeFilterPill("area_type", "Urban", `Urban (${rec.areas.Urban})`, filters.area_type === "Urban") +
+          makeFilterPill("area_type", "Semi-Urban", `Semi-Urban (${rec.areas["Semi-Urban"]})`, filters.area_type === "Semi-Urban") +
+          makeFilterPill("area_type", "Rural", `Rural (${rec.areas.Rural})`, filters.area_type === "Rural");
 
-        document.getElementById("leader-filter-row").innerHTML =
-          buildPill("leader", "ALL", "All Leaders (403)", tableFilters.leader === "ALL") +
-          buildPill("leader", "NDA", `NDA (${summary.seatCounts.NDA})`, tableFilters.leader === "NDA") +
-          buildPill("leader", "SP", `SP+ (${summary.seatCounts.SP})`, tableFilters.leader === "SP") +
-          buildPill("leader", "BSP", `BSP (${summary.seatCounts.BSP})`, tableFilters.leader === "BSP") +
-          buildPill("leader", "ASP", `ASP+AIMIM (${summary.seatCounts.ASP})`, tableFilters.leader === "ASP") +
-          buildPill("leader", "OTH", `Others / IND (${summary.seatCounts.OTH})`, tableFilters.leader === "OTH");
+        document.getElementById("filter-leader-pills").innerHTML =
+          makeFilterPill("leader", "ALL", "All Leaders (403)", filters.leader === "ALL") +
+          makeFilterPill("leader", "NDA", `NDA (${rec.seats["NDA"]})`, filters.leader === "NDA") +
+          makeFilterPill("leader", "SP+", `SP+ (${rec.seats["SP+"]})`, filters.leader === "SP+") +
+          makeFilterPill("leader", "BSP", `BSP (${rec.seats["BSP"]})`, filters.leader === "BSP") +
+          makeFilterPill("leader", "ASP + AIMIM", `ASP+AIMIM (${rec.seats["ASP + AIMIM"]})`, filters.leader === "ASP + AIMIM") +
+          makeFilterPill("leader", "Others / IND", `Others / IND (${rec.seats["Others / IND"]})`, filters.leader === "Others / IND");
 
-        document.querySelectorAll(".seat-filter-pill").forEach(btn => {
+        document.querySelectorAll(".matrix-pill").forEach(btn => {
           btn.addEventListener("click", () => {
-            const g = btn.getAttribute("data-fgroup");
-            const v = btn.getAttribute("data-fval");
-            tableFilters[g] = v;
+            const g = btn.getAttribute("data-fg");
+            const v = btn.getAttribute("data-fv");
+            filters[g] = v;
             currentPage = 1;
-            renderFilterControls(computeBottomUpSummary());
+            renderAllianceCards();
+            renderTableFilters();
             renderConstituencyTable();
           });
         });
       }
 
       function renderConstituencyTable() {
-        const query = tableFilters.search.trim().toLowerCase();
-        const filtered = constituencies.filter(c => {
-          if (tableFilters.region !== "ALL" && c.region !== tableFilters.region) return false;
-          if (tableFilters.category !== "ALL" && c.category !== tableFilters.category) return false;
-          if (tableFilters.areaType !== "ALL" && c.areaType !== tableFilters.areaType) return false;
-      
+        const q = filters.search.trim().toLowerCase();
+        const filtered = state.seats.filter(s => {
+          if (filters.region !== "ALL" && s.region !== filters.region) return false;
+          if (filters.category !== "ALL" && s.category !== filters.category) return false;
+          if (filters.area_type !== "ALL" && s.area_type !== filters.area_type) return false;
+          if (filters.leader !== "ALL" && s.leader !== filters.leader) return false;
+          if (q) {
+            const hay = `${s.id} ${s.name} ${s.district} ${s.region}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          const k = sortState.key;
+          const va = a[k];
+          const vb = b[k];
+          if (typeof va === "string") {
+            return sortState.dir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
+          }
+          return sortState.dir === "asc" ? va - vb : vb - va;
+        });
+
+        const totalFiltered = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const slice = showAllRows
+          ? filtered
+          : filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+        const fromIdx = totalFiltered === 0 ? 0 : (showAllRows ? 1 : (currentPage - 1) * pageSize + 1);
+        const toIdx = totalFiltered === 0 ? 0 : (showAllRows ? totalFiltered : Math.min(totalFiltered, currentPage * pageSize));
+
+        document.getElementById("table-count-label").innerHTML =
+          `Showing <strong class="text-slate-900">${fromIdx}–${toIdx}</strong> of <strong class="text-slate-900">${totalFiltered}</strong> matching seats (Total UP Assembly: 403)`;
+
+        const pagEl = document.getElementById("table-pagination");
+        if (showAllRows || totalPages <= 1) {
+          pagEl.innerHTML = "";
+        } else {
+          pagEl.innerHTML = `
+            <button id="pg-prev-btn" type="button" ${currentPage === 1 ? "disabled" : ""} class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold disabled:opacity-40 hover:bg-slate-100 cursor-pointer">← Prev</button>
+            <span class="px-2 font-semibold text-slate-700 tabular-nums">Page ${currentPage} / ${totalPages}</span>
+            <button id="pg-next-btn" type="button" ${currentPage === totalPages ? "disabled" : ""} class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold disabled:opacity-40 hover:bg-slate-100 cursor-pointer">Next →</button>
+          `;
+          const pBtn = document.getElementById("pg-prev-btn");
+          const nBtn = document.getElementById("pg-next-btn");
+          if (pBtn) pBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderConstituencyTable(); } };
+          if (nBtn) nBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderConstituencyTable(); } };
+        }
+
+        const badgeStyles = {
+          "NDA": "bg-orange-50 text-orange-700 border-orange-200",
+          "SP+": "bg-red-50 text-red-700 border-red-200",
+          "BSP": "bg-blue-50 text-blue-700 border-blue-200",
+          "ASP + AIMIM": "bg-emerald-50 text-emerald-700 border-emerald-200",
+          "Others / IND": "bg-slate-100 text-slate-700 border-slate-300"
+        };
+
+        document.getElementById("seats-table-tbody").innerHTML = slice.map(s => {
+          const bCls = badgeStyles[s.leader] || "bg-slate-100 text-slate-700 border-slate-200";
+          const tight = s.margin < 2.5;
+          return `
+            <tr class="hover:bg-slate-50/90">
+              <td class="py-2 px-3 font-semibold text-slate-500">${s.id}</td>
+              <td class="py-2 px-3 font-bold text-slate-900 whitespace-nowrap">${s.name}</td>
+              <td class="py-2 px-3 text-slate-700 whitespace-nowrap">${s.district}</td>
+              <td class="py-2 px-3 text-slate-500 whitespace-nowrap">${s.region}</td>
+              <td class="py-2 px-2.5 font-semibold text-slate-700">${s.category}</td>
+              <td class="py-2 px-2.5 text-slate-600 whitespace-nowrap">${s.area_type}</td>
+              <td class="py-2 px-2.5 text-right text-slate-600">${s.x_idx.toFixed(1)}</td>
+              <td class="py-2 px-2.5 text-right text-slate-600">${s.ground_idx.toFixed(1)}</td>
+              <td class="py-2 px-2.5 text-right ${s.leader === "NDA" ? "text-[#ea580c] font-bold" : "text-slate-700 font-medium"}">${s.nda.toFixed(1)}%</td>
+              <td class="py-2 px-2.5 text-right ${s.leader === "SP+" ? "text-[#dc2626] font-bold" : "text-slate-700 font-medium"}">${s.sp.toFixed(1)}%</td>
+              <td class="py-2 px-2.5 text-right ${s.leader === "BSP" ? "text-[#2563eb] font-bold" : "text-slate-600"}">${s.bsp.toFixed(1)}%</td>
+              <td class="py-2 px-2.5 text-right ${s.leader === "ASP + AIMIM" ? "text-[#16a34a] font-bold" : "text-slate-600"}">${s.asp_aimim.toFixed(1)}%</td>
+              <td class="py-2 px-2.5 text-right ${s.leader === "Others / IND" ? "text-[#475569] font-bold" : "text-slate-600"}">${s.oth.toFixed(1)}%</td>
+              <td class="py-2 px-2.5 text-right font-semibold text-slate-800">${s.win_prob.toFixed(1)}%</td>
+              <td class="py-2 px-3 whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded-md border text-[11px] font-bold ${bCls}">${s.leader}</span>
+              </td>
+              <td class="py-2 px-3 text-right font-bold ${tight ? "text-amber-600" : "text-slate-800"}">+${s.margin.toFixed(1)}%</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function download403Csv() {
+        const headers = [
+          "Seat_No", "Constituency", "District", "Region", "Category", "Area_Type",
+          "X_Poll_Idx", "Ground_Idx", "NDA_Pct", "SP_Plus_Pct", "BSP_Pct",
+          "ASP_AIMIM_Pct", "Others_IND_Pct", "Win_Prob_Pct", "Leader", "Margin_Pct"
+        ];
+        const lines = [headers.join(",")];
+
+        for (const s of state.seats) {
+          lines.push([
+            s.id,
+            `"${s.name}"`,
+            `"${s.district}"`,
+            `"${s.region}"`,
+            s.category,
+            s.area_type,
+            s.x_idx.toFixed(1),
+            s.ground_idx.toFixed(1),
+            s.nda.toFixed(1),
+            s.sp.toFixed(1),
+            s.bsp.toFixed(1),
+            s.asp_aimim.toFixed(1),
+            s.oth.toFixed(1),
+            s.win_prob.toFixed(1),
+            `"${s.leader}"`,
+            s.margin.toFixed(1)
+          ].join(","));
+        }
+
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `UP_2027_403_Seats_Live_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      /* =========================================================================
+       * 7. EVENT LISTENERS & LIVE TIMER LOOP
+       * ========================================================================= */
+      const btn2m = document.getElementById("btn-interval-2m");
+      const btn4m = document.getElementById("btn-interval-4m");
+
+      btn2m.addEventListener("click", () => {
+        refreshIntervalSec = 120;
+        countdownSec = 120;
+        btn2m.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+        btn4m.className = "px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      });
+
+      btn4m.addEventListener("click", () => {
+        refreshIntervalSec = 240;
+        countdownSec = 240;
+        btn4m.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+        btn2m.className = "px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      });
+
+      document.getElementById("btn-sync-now").addEventListener("click", () => {
+        countdownSec = refreshIntervalSec;
+        fetchLiveJsonWithFallback();
+      });
+
+      const btnProb = document.getElementById("btn-mode-prob");
+      const btnSeats = document.getElementById("btn-mode-seats");
+
+      btnProb.addEventListener("click", () => {
+        chartMode = "prob";
+        btnProb.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+        btnSeats.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        renderTimelineChart();
+      });
+
+      btnSeats.addEventListener("click", () => {
+        chartMode = "seats";
+        btnSeats.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+        btnProb.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        renderTimelineChart();
+      });
+
+      const btnZoomAuto = document.getElementById("btn-zoom-auto");
+      const btnZoomFull = document.getElementById("btn-zoom-full");
+
+      btnZoomAuto.addEventListener("click", () => {
+        chartZoom = "auto";
+        btnZoomAuto.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+        btnZoomFull.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        renderTimelineChart();
+      });
+
+      btnZoomFull.addEventListener("click", () => {
+        chartZoom = "full";
+        btnZoomFull.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+        btnZoomAuto.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        renderTimelineChart();
+      });
+
+      document.querySelectorAll(".demo-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDemoTab = btn.getAttribute("data-demo-tab");
+          document.querySelectorAll(".demo-tab-btn").forEach(b => {
+            b.className = b === btn
+              ? "demo-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition cursor-pointer"
+              : "demo-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+          });
+          renderDemographicMatrix();
+        });
+      });
+
+      const btnShowAll = document.getElementById("btn-show-all-rows");
+      btnShowAll.addEventListener("click", () => {
+        showAllRows = !showAllRows;
+        btnShowAll.textContent = showAllRows ? "Paginate (50 / Page)" : "Show All 403 Rows";
+        renderConstituencyTable();
+      });
+
+      document.getElementById("seat-search-input").addEventListener("input", e => {
+        filters.search = e.target.value;
+        currentPage = 1;
+        renderConstituencyTable();
+      });
+
+      document.getElementById("btn-clear-filters").addEventListener("click", () => {
+        filters = { region: "ALL", category: "ALL", area_type: "ALL", leader: "ALL", search: "" };
+        document.getElementById("seat-search-input").value = "";
+        currentPage = 1;
+        renderAllianceCards();
+        renderTableFilters();
+        renderConstituencyTable();
+      });
+
+      document.querySelectorAll(".sort-col").forEach(th => {
+        th.addEventListener("click", () => {
+          const key = th.getAttribute("data-sort");
+          if (sortState.key === key) {
+            sortState.dir = sortState.dir === "asc" ? "desc" : "asc";
+          } else {
+            sortState.key = key;
+            sortState.dir = ["id", "name", "district", "region", "category", "area_type", "leader"].includes(key) ? "asc" : "desc";
+          }
+          renderConstituencyTable();
+        });
+      });
+
+      document.getElementById("btn-download-csv").addEventListener("click", download403Csv);
+
+      setInterval(() => {
+        countdownSec--;
+        if (countdownSec <= 0) {
+          countdownSec = refreshIntervalSec;
+          fetchLiveJsonWithFallback();
+        }
+        const mm = String(Math.floor(countdownSec / 60)).padStart(2, "0");
+        const ss = String(countdownSec % 60).padStart(2, "0");
+        document.getElementById("countdown-display").textContent = `${mm}:${ss}`;
+      }, 1000);
+
+      // Start initial live JSON fetch immediately on page load
+      fetchLiveJsonWithFallback();
+    })();
+  </script>
+</body>
+</html>
+```
