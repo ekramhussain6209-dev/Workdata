@@ -1,22 +1,22 @@
 {
-  "updated_at": "05 Dec 2026, 07:21 PM IST",
+  "updated_at": "05 Dec 2026, 08:12 PM IST",
   "source_engine": "Gemini AI + Google Search Grounding + Multi-Factor Model",
   "factors": {
-    "opinion_poll_swing": 1.99,
-    "twitter_x_swing": 0.42,
-    "ground_report_swing": 2.53,
-    "caste_swing": 0.36,
-    "religion_swing": -1.56,
-    "income_swing": 0.33
+    "opinion_poll_swing": 1.79,
+    "twitter_x_swing": 0.52,
+    "ground_report_swing": 2.49,
+    "caste_swing": 0.55,
+    "religion_swing": -1.22,
+    "income_swing": 0.16
   },
   "current": {
-    "time": "19:21",
-    "ts": 1796478707659,
+    "time": "20:12",
+    "ts": 1796481733915,
     "probs": {
-      "BJP": 61.5,
-      "INC": 31.8,
-      "UKD": 4.0,
-      "OTH": 2.7
+      "BJP": 61.4,
+      "INC": 32.7,
+      "UKD": 4.1,
+      "OTH": 1.8
     },
     "seats": {
       "BJP": 45,
@@ -878,6 +878,28 @@
         "INC": 31.8,
         "UKD": 4.0,
         "OTH": 2.7
+      },
+      "seats": {
+        "BJP": 45,
+        "INC": 21,
+        "UKD": 1,
+        "OTH": 3
+      },
+      "votes": {
+        "BJP": 43.5,
+        "INC": 36.2,
+        "UKD": 6.3,
+        "OTH": 14.0
+      }
+    },
+    {
+      "time": "20:12",
+      "ts": 1796481733915,
+      "probs": {
+        "BJP": 61.4,
+        "INC": 32.7,
+        "UKD": 4.1,
+        "OTH": 1.8
       },
       "seats": {
         "BJP": 45,
