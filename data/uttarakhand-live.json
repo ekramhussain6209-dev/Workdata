@@ -1,22 +1,22 @@
 {
-  "updated_at": "05 Dec 2026, 10:45 PM IST",
+  "updated_at": "05 Dec 2026, 11:41 PM IST",
   "source_engine": "Gemini AI + Google Search Grounding + Multi-Factor Model",
   "factors": {
-    "opinion_poll_swing": 2.02,
-    "twitter_x_swing": 0.49,
-    "ground_report_swing": 3.02,
-    "caste_swing": 1.13,
-    "religion_swing": -1.46,
-    "income_swing": 0.48
+    "opinion_poll_swing": 2.29,
+    "twitter_x_swing": 0.4,
+    "ground_report_swing": 3.21,
+    "caste_swing": 1.04,
+    "religion_swing": -1.48,
+    "income_swing": 0.71
   },
   "current": {
-    "time": "22:45",
-    "ts": 1796490940251,
+    "time": "23:41",
+    "ts": 1796494312973,
     "probs": {
-      "BJP": 62.5,
-      "INC": 31.2,
+      "BJP": 63.2,
+      "INC": 31.4,
       "UKD": 3.9,
-      "OTH": 2.4
+      "OTH": 1.5
     },
     "seats": {
       "BJP": 46,
@@ -25,10 +25,10 @@
       "OTH": 3
     },
     "votes": {
-      "BJP": 43.7,
-      "INC": 36.0,
-      "UKD": 6.5,
-      "OTH": 13.8
+      "BJP": 43.8,
+      "INC": 35.9,
+      "UKD": 6.3,
+      "OTH": 14.0
     }
   },
   "ai_summary": "Live multi-factor baseline calibrated with Vote Vibe & Matrize Uttarakhand survey trackers.",
@@ -978,6 +978,28 @@
         "INC": 36.0,
         "UKD": 6.5,
         "OTH": 13.8
+      }
+    },
+    {
+      "time": "23:41",
+      "ts": 1796494312973,
+      "probs": {
+        "BJP": 63.2,
+        "INC": 31.4,
+        "UKD": 3.9,
+        "OTH": 1.5
+      },
+      "seats": {
+        "BJP": 46,
+        "INC": 20,
+        "UKD": 1,
+        "OTH": 3
+      },
+      "votes": {
+        "BJP": 43.8,
+        "INC": 35.9,
+        "UKD": 6.3,
+        "OTH": 14.0
       }
     }
   ]
